@@ -6,6 +6,8 @@
   yfinance（非官方 Yahoo 接口，可能限流或失效）：
       uv run python -m tools.data --yf GC=F      # 黄金期货
       uv run python -m tools.data --yf BTC-USD
+  看一段历史并画图（PNG 默认存到 data/plots/，不进 git）：
+      uv run python -m tools.data DEXJPUS --start 2024-06-01 --end 2024-09-30 --plot --mark 2024-07-31,2024-08-05
 
 常用 FRED 序列（第 1–2 周会用）：
   DGS30 30Y 美债 | DGS10 10Y | DFII10 10Y 实际利率(TIPS) | SOFR 担保隔夜融资利率
@@ -25,6 +27,7 @@ from pathlib import Path
 import pandas as pd
 
 CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "cache"
+PLOT_DIR = CACHE_DIR.parent / "plots"
 FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}"
 DEFAULT_MAX_AGE_HOURS = 12
 
@@ -95,14 +98,63 @@ def yf_close(ticker: str, period: str = "5y", max_age_hours: float = DEFAULT_MAX
     return s.rename(ticker)
 
 
+def window(s: pd.Series, start: pd.Timestamp | None = None, end: pd.Timestamp | None = None) -> pd.Series:
+    """截取 [start, end]（含两端）并去掉缺失值；不给边界就是整段。"""
+    return s.loc[start:end].dropna()
+
+
+def plot(s: pd.Series, path: Path, marks: list[pd.Timestamp] | None = None) -> Path:
+    """画折线图存成 PNG；marks 里落在数据范围内的日期画红色竖线。"""
+    from matplotlib.figure import Figure  # 延迟导入；用 Figure 而不是 pyplot，不需要图形界面
+
+    fig = Figure(figsize=(10, 4))
+    ax = fig.subplots()
+    ax.plot(s.index, s.to_numpy(), linewidth=1.2)
+    for m in marks or []:
+        if s.index.min() <= m <= s.index.max():
+            ax.axvline(m, color="red", linestyle="--", linewidth=1)
+            ax.annotate(m.strftime("%Y-%m-%d"), (m, 1), xycoords=("data", "axes fraction"),
+                        rotation=90, va="top", ha="right", fontsize=8, color="red")
+    ax.set_title(str(s.name))
+    ax.grid(alpha=0.3)
+    fig.tight_layout()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=120)
+    return path
+
+
+def _date(text: str) -> pd.Timestamp:
+    try:
+        return pd.Timestamp(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"不是合法日期：{text!r}（例：2024-08-05）") from None
+
+
+def _dates(text: str) -> list[pd.Timestamp]:
+    return [_date(x.strip()) for x in text.split(",") if x.strip()]
+
+
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="拉 FRED / yfinance 数据并显示最近几行")
+    p = argparse.ArgumentParser(description="拉 FRED / yfinance 数据，显示最近几行，可截取时间段并画图")
     p.add_argument("series", help="FRED 序列名，或配合 --yf 的行情代码")
     p.add_argument("--yf", action="store_true", help="用 yfinance 拉行情")
-    p.add_argument("-n", type=int, default=10, help="显示最近 n 行")
+    p.add_argument("-n", type=int, default=10, help="显示（时间段内）最近 n 行")
+    p.add_argument("--start", type=_date, help="起始日期（含），如 2024-06-01")
+    p.add_argument("--end", type=_date, help="结束日期（含），如 2024-09-30")
+    p.add_argument("--plot", nargs="?", const="", metavar="PNG",
+                   help="画折线图并保存；不写路径时存到 data/plots/<序列>.png")
+    p.add_argument("--mark", type=_dates, default=[], metavar="日期,日期",
+                   help="在图上用竖线标出这些日期，逗号分隔")
     args = p.parse_args(argv)
-    s = yf_close(args.series) if args.yf else fred(args.series)
-    print(s.dropna().tail(args.n).to_string())
+    raw = yf_close(args.series) if args.yf else fred(args.series)
+    s = window(raw, args.start, args.end)
+    if s.empty:
+        print(f"[data] {args.series} 在 {args.start} ~ {args.end} 之间没有数据", file=sys.stderr)
+        return 1
+    print(s.tail(args.n).to_string())
+    if args.plot is not None:
+        path = Path(args.plot) if args.plot else PLOT_DIR / f"{_cache_path(args.series).stem}.png"
+        print(f"\n图已保存：{plot(s, path, args.mark)}")
     return 0
 
 
