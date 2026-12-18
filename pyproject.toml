@@ -1,0 +1,24 @@
+[project]
+name = "finance-30d"
+version = "0.1.0"
+description = "金融新手 → 进阶交易者：30 天边练边学（美股 / 黄金 / BTC）"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "backtesting>=0.6.6",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+    "yfinance>=1.9.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
