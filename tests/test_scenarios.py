@@ -4,6 +4,7 @@ import pytest
 
 SCENARIOS = [
     "d01_bank_basics",
+    "d02_bond_duration",
     "d02_nonbank_plumbing",
     "d03_exporter_forward",
     "d04_japanese_bank_fx_swap",
@@ -51,3 +52,24 @@ def test_fed_purchase_is_an_asset_swap_for_the_bank():
     bank = lg.entity("商业银行")
     assert bank.get("assets", "美联储准备金") == 40  # ⑤ RRP 抽走 60
     assert bank.get("equity", "股本") == 100
+
+
+def test_bond_duration_scenario_rate_shock_hurts_long_duration_more():
+    """利率上行 +100bp 时，30Y 长债基金跌幅显著大于 2Y 短债基金，杠杆银行权益受重创。"""
+    from scenarios import d02_bond_duration as d2b
+
+    lg = d2b.main()
+    short_fund = lg.entity("短债基金(2Y)")
+    long_fund = lg.entity("长债基金(30Y)")
+    bank = lg.entity("商业银行(10Y杠杆)")
+
+    # 第 2 笔为 +100bp 冲击，记录其权益变动
+    shock_tx = next(tx for tx in lg.history if "+100bp" in tx.description)
+    shock_pnl = {
+        leg.entity: leg.amount
+        for leg in shock_tx.legs
+        if leg.side == "equity"
+    }
+    assert shock_pnl["长债基金(30Y)"] < shock_pnl["短债基金(2Y)"] < 0
+    assert abs(shock_pnl["商业银行(10Y杠杆)"]) > 5.0  # 10 股本里亏掉一半以上
+    assert short_fund.total("equity") > 0 and long_fund.total("equity") > 0 and bank.total("equity") > 0

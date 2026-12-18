@@ -1,59 +1,55 @@
-# 30 天路线图（最小通路）
+# 30 天路线图（轻代码、对话优先 + 后台确定性引擎）
 
-> 每天 1–1.5 小时。每周 6 天学习加 1 天复盘。
-> 路线是：**先懂钱怎么流动 → 再懂三种资产怎么定价 → 再学交易工具和风控 → 最后小额实盘**。每一步都有可检查的产出。
+> 每天 45–60 分钟，每周 6 天主课 + 1 天复盘。零手写代码负担：每天遵循 **15 分钟直观短讲义 → 一句话 `开始 DXX 对练` → 5 分钟 3 题验收**。
+> 路线逻辑：**先懂货币管道与利率锚 → 再懂三大资产定价与预期差 → 再建华尔街双层交易与风控系统 → 最后通过 4 场历史盲测与当下例程检验纪律**。
 
+```text
+第 1 周（D01–D07） 货币管道与利率锚    复式记账 + 久期直觉 + 美联储管道 + 汇率与套息
+        ↓
+第 2 周（D08–D14） 三大资产定价与预期差  美股 / 黄金 / BTC 驱动因子 + Priced-in + 宏观评分表 v1
+        ↓
+第 3 周（D15–D21） 双层交易与风控系统    工具选型 + 交易成本 + 相关性缩仓 + 回测审计 → 《交易计划 v1》
+        ↓
+第 4 周（D22–D30） 历史盲测与实盘例程    4 场极端行情盲测 + 当下市场推演 + 校准统计 → 《交易计划 v2》
 ```
-第 1 周  货币管道          看懂"利率 + 汇率"这条主线
-   ↓
-第 2 周  资产定价          美股 / 黄金 / BTC 分别对哪些宏观变量敏感
-   ↓
-第 3 周  交易工具箱        品种、成本、仓位、回测，写出《交易计划 v1》
-   ↓
-第 4 周  小额实盘          按计划执行，复盘的是"有没有守规则"
-```
 
-| 天 | 主题 | 练习 | 产出 / 验收 |
+| 天 | 主题 | AI 后台引擎 / 脚本 | 每日产出与验收 |
 |---|---|---|---|
-| **第 1 周** | **货币管道** · [详细](../lessons/week1-money-plumbing/00-outline.md) | | |
-| D1 | 会计视角：贷款创造存款、准备金、RRP | `scenarios.d01_bank_basics` | 手记 5 笔账，与脚本对照 |
-| D2 | 美联储管道与非银：TGA、RRP、准备金（选做：国债期现基差交易） | 角色扮演场景 1 + `d02` + FRED 数据 | FSB 数据核实结论 |
-| D3 | 出口商锁汇：CIP、远期、期权、银行如何对冲 | 场景 2 + `d03` | 三种即期情形对比表 |
-| D4 | 日资银行借美元：FX swap、基差、对冲成本 | 场景 3 + `d04` | 基差、对冲成本参数表 |
-| D5 | 有美元债的公司：货币错配与 CCS | 场景 4 + `d05` | 一个真实案例的资产负债表解读 |
-| D6 | 日元套息、日本央行、30Y 美债 | 场景 5 + `d06` + USDJPY 图 | 2024-08 事件时间线 |
-| D7 | 复盘 | 10 道自测 + 美元流动图 | 宏观仪表盘 v0 + 第一份预测 |
-| **第 2 周** | **资产定价** · [详细](../lessons/week2-asset-pricing.md) | | |
-| D8 | 利率曲线与股票估值 | 贴现率敏感度计算 | 长端利率 +1% 对估值的影响 |
-| D9 | 美股结构：指数、盈利 vs 流动性、被动资金 | 拆解标普 500 前十大权重 | 一页美股结构笔记 |
-| D10 | 黄金：实际利率、美元、央行购金、避险 | 用 GRAM 框架解释近一年金价 | 金价驱动因素拆解 |
-| D11 | BTC：流动性、ETF 资金流、减半、杠杆 | 看资金费率与 ETF 流入 | BTC 驱动因素清单 |
-| D12 | 跨资产：宏观状态与相关性 | 四象限归类 | 每种状态下三者的预期表现 |
-| D13 | Python 数据管道 | 拉数据，算 60 日滚动相关性 | 相关性图 + 结论 |
-| D14 | 复盘 | 预测打分 | 宏观仪表盘 v1 |
-| **第 3 周** | **交易工具箱** · [详细](../lessons/week3-trading-toolkit.md) | | |
-| D15 | 交易品种：个股 / ETF / 期货 / 永续合约 | 列成本与风险对比表 | 选定三个品种的交易工具 |
-| D16 | 市场微结构：订单、点差、滑点、交易时段 | 模拟下单（纸面） | 交易成本估算 |
-| D17 | 技术分析作为可检验的假设 | 用数据检验一个形态 | 一条被证伪或证实的规则 |
-| D18 | 仓位与风险：1% 规则、ATR 止损、R 倍数 | 仓位计算器 | 仓位计算函数 |
-| D19 | 回测陷阱：未来函数、过拟合、幸存者偏差 | 故意造一个过拟合策略 | 陷阱检查清单 |
-| D20 | 回测一个简单趋势策略 | backtesting.py | 三个品种的回测报告 |
-| D21 | 复盘 | 写交易计划 | 《交易计划 v1》 |
-| **第 4 周** | **小额实盘（你本人下单）** · [详细](../lessons/week4-live-practice.md) | | |
-| D22 | 日志模板、检查清单、事件日历 | 填一次完整的下单前检查 | 检查清单 + 本周事件日历 |
-| D23 | 每周宏观例程 | 更新仪表盘与预测 | 仪表盘 v2 |
-| D24–D28 | 按计划小额执行，每天收盘后复盘 | `journal/trades.csv` | 每天一条复盘，违规次数 |
-| D29 | 统计日志：胜率、期望值、平均 R、违规次数 | 计算并打分预测 | 统计表 + 校准结果 |
-| D30 | 总复盘 + 下一个 60 天计划 | — | 《30 天复盘》+ 新计划 |
+| **第 1 周** | **货币管道与利率锚** · [大纲](../lessons/week1-money-plumbing/00-outline.md) · [便携提示词](../lessons/week1-money-plumbing/roleplay-prompts.md) | AI 角色：对手方与复式记账会计 | |
+| [D01](../lessons/week1-money-plumbing/day01.md) | 钱是谁的负债：贷款创造存款与准备金边界 | `scenarios.d01_bank_basics` | 理解流动性分层与三大资产关系 + 3 题验收 |
+| [D02](../lessons/week1-money-plumbing/day02.md) | 利率与债券价格直觉（基础缓冲课）：贴现、票息、久期与反向变动 | `scenarios.d02_bond_duration` + `tools.pricing bond` | 理解 30Y 美债上行如何压制纳指与黄金 + 3 题验收 |
+| [D03](../lessons/week1-money-plumbing/day03.md) | 美联储流动性管道：TGA、ON RRP 与净流动性【可选进阶：国债期现基差】 | `scenarios.d02_nonbank_plumbing` + `tools.data` | 核实净流动性对 BTC 与美股的顺逆风传导 |
+| [D04](../lessons/week1-money-plumbing/day04.md) | 汇率与远期锁汇：出口商锁汇、CIP 利差合成定价 | `scenarios.d03_exporter_forward` + `tools.fx` | 掌握远期价非预测本质及美元强弱对黄金/跨国美股影响 |
+| [D05](../lessons/week1-money-plumbing/day05.md) | 离岸美元与货币错配：表外 FX Swap 与美元债错配【可选进阶：交叉货币基差 −30bp 与 CCS 追保】 | `scenarios.d04_japanese_bank_fx_swap` + `d05_corporate_usd_debt` | 理解海外机构美债需求变化与汇率→信用风险传导 |
+| [D06](../lessons/week1-money-plumbing/day06.md) | 套息交易与去杠杆反身性：2024-08 日元套息平仓链条 | `scenarios.d06_yen_carry_trade` + `tools.data DEXJPUS/DGS30` | 理解杠杆平仓期风险资产同步下跌机制 |
+| [D07](../lessons/week1-money-plumbing/day07.md) | 第 1 周复盘：全球美元流动图 + 周度宏观状态表 v0 + 首份概率预测 | `tools.data` + `journal/predictions.md` | 全球美元流动图 + 状态表 v0 + 首份可证伪预测 |
+| **第 2 周** | **三大资产定价与预期差** · [大纲](../lessons/week2-asset-pricing/00-outline.md) | AI 角色：苏格拉底定价导师 | |
+| [D08](../lessons/week2-asset-pricing/day08.md) | 美股（上）：无风险利率、股权风险溢价（ERP）与现金流久期敏感度 | `tools.pricing dcf` | 近期价值股 vs 远期成长股利率敏感度对比 |
+| [D09](../lessons/week2-asset-pricing/day09.md) | 美股（下）：市值加权集中度、EPS 增长与估值扩张拆解、回购与被动资金 | `tools.pricing`（回报拆解） | 美股指数回报来源拆解与集中度风险笔记 |
+| [D10](../lessons/week2-asset-pricing/day10.md) | 黄金：10Y 实际利率（TIPS）、美元信用、央行购金与 2022 年后定价权重变化 | `tools.pricing corr --split 2022-01-01` + `tools.data DFII10` | 黄金定价机制切换实证结论 |
+| [D11](../lessons/week2-asset-pricing/day11.md) | BTC：全球流动性弹性、现货 ETF 资金流、减半周期与永续合约资金费率 | `tools.data --yf BTC-USD` | BTC 驱动因子与杠杆拥挤度观测清单 |
+| [D12](../lessons/week2-asset-pricing/day12.md) | 预期差与仓位拥挤度（华尔街核心课）：Priced-in、事件催化与止损踩踏 | `tools.pricing surprise` | 判断「利好兑现反跌」与「利空出尽反涨」的框架 |
+| [D13](../lessons/week2-asset-pricing/day13.md) | 跨资产宏观状态与动态相关性：增长×通胀×流动性状态表 + 60 日滚动相关性 | `tools.pricing corr` | 压力期跨资产相关性收敛实证与状态矩阵 |
+| [D14](../lessons/week2-asset-pricing/day14.md) | 第 2 周复盘：预测校准打分 + 检验课程工作假设 + 周度宏观状态评分表 v1 | `tools.pricing regime` + `tools.risk brier` | 输出本周总风险预算档位（100%/70%/40%/20%） |
+| **第 3 周** | **华尔街双层交易与风控系统** · [大纲](../lessons/week3-trading-toolkit/00-outline.md) | AI 角色：投委会反方质询官与回测审计员 | |
+| [D15](../lessons/week3-trading-toolkit/day15.md) | 交易工具选型：ETF（SPY/QQQ/GLD/IBIT）、期货、现货与永续合约边界 | 对练对比与质询 | 选定美股/黄金/BTC 三大标的的新手友好交易工具 |
+| [D16](../lessons/week3-trading-toolkit/day16.md) | 市场微结构与真实交易成本：买卖价差、滑点、跳空时段止损单成交偏差 | 成本与滑点敏感度核算 | 三大标的往返真实摩擦成本清单 |
+| [D17](../lessons/week3-trading-toolkit/day17.md) | 价格信号作为可检验假设：趋势与突破规则在三大标的上的收益分布检验 | `tools.backtest hypothesis` | 三大标的 200 日均线状态下的收益/波动率实证 |
+| [D18](../lessons/week3-trading-toolkit/day18.md) | 相关性折算仓位与风险管理：单笔 1% 规则、ATR 止损、R 倍数与自动缩仓 | `tools.risk size` | 掌握相关性趋近 1 时的自动缩仓计算与风控上限 |
+| [D19](../lessons/week3-trading-toolkit/day19.md) | 回测审计与六大陷阱：100 组均线参数扫描过拟合与样本外退化实测 | `tools.backtest overfit` | 回测防坑审计清单与样本外退化证据 |
+| [D20](../lessons/week3-trading-toolkit/day20.md) | 双层策略回测：宏观风险预算档位 + 同一套趋势/ATR 规则三标的对比 | `tools.backtest run` | 三大标的统一参数回测报告（对比买入持有） |
+| [D21](../lessons/week3-trading-toolkit/day21.md) | 第 3 周复盘：定稿《交易计划 v1》 | `journal/trading-plan.md` | 填完含宏观档位、入出场、相关性缩仓与熔断的 v1 计划 |
+| **第 4 周** | **历史极端行情盲测与交易员例程** · [大纲](../lessons/week4-live-practice/00-outline.md) | AI 角色：历史盲测主持人与风控官 | |
+| [D22](../lessons/week4-live-practice/day22.md) | 战前准备：下单前 5 项风控清单、重大事件规避日历与历史盲测协议 | `tools.replay --list-scenarios` + `tools.risk breaker` | 熟悉盲测硬规则与 5 项下单前检查 |
+| [D23](../lessons/week4-live-practice/day23.md) | 历史盲测一（2020-02~04 美元流动性危机）：压力期相关性缩仓与熔断检验 | `tools.replay --as-of` + `--settle` | 完成 5 节点盲测与危机风控复盘 |
+| [D24](../lessons/week4-live-practice/day24.md) | 历史盲测二（2022-01~10 激进加息股债双杀）：逆风降仓与过滤抄底检验 | `tools.replay --as-of` + `--settle` | 完成 5 节点盲测，检验是否忍住逆势抄底 |
+| [D25](../lessons/week4-live-practice/day25.md) | 历史盲测三（2024-07~08 日元套息平仓冲击）：汇率预警与跳空风控检验 | `tools.replay --as-of` + `--settle` | 完成 5 节点盲测，检验事件日规避与跳空处理 |
+| [D26](../lessons/week4-live-practice/day26.md) | 历史盲测四（2023-10~2024-03 流动性顺风趋势期）：持仓耐心与跟踪止损 | `tools.replay --as-of` + `--settle` | 完成 5 节点盲测，检验顺风趋势持仓纪律 |
+| [D27](../lessons/week4-live-practice/day27.md) | 当下市场每周宏观例程：拉取最新数据更新宏观状态表 v2 与周度预测 | `tools.data` + `tools.pricing regime` | 最新宏观状态评分表 v2 + 本周预测 |
+| [D28](../lessons/week4-live-practice/day28.md) | 当下市场交易计划推演：接受 AI 投委会反方质询并记录开仓/空仓决策 | `tools.risk size` + `journal/trades.csv` | 一份经受反方质询的真实行情决策记录 |
+| [D29](../lessons/week4-live-practice/day29.md) | 绩效与纪律统计：交易次数、胜率、平均 R、期望值、违规次数与 Brier 校准 | `tools.risk stats` + `tools.risk brier` | 盲测与实操绩效统计表 + 预测校准报告 |
+| [D30](../lessons/week4-live-practice/day30.md) | 30 天总复盘与《交易计划 v2》：认知对比、规则修订依据与 60 天进阶路线 | `journal/trading-plan.md` | 《30 天总复盘》+《交易计划 v2》+ 60 天计划 |
 
-## 每天的固定结构（科学方法）
-1. **问题**：今天要回答的 2–3 个问题，先写下自己现在的答案（预测）。
-2. **推导 / 角色扮演**：和 AI 过家家，每一步都更新资产负债表。
-3. **计算**：用 `tools/` 或 `scenarios/` 复算，对照 AI 有没有记错。
-4. **验证**：用真实数据（FRED / 行情）检查结论在现实里是否成立。
-5. **复述**：费曼法，用 5 句话讲给外行听。
-6. **闪卡**：写 3 张，第二天开头复习。
-
-## 不做什么（最小通路）
-- 30 天内不学：期权希腊字母的推导、高频、机器学习选股、链上深度分析、复杂量化框架。
-- 不追新闻、不看喊单。信息输入只有：本仓库课程、固定的 2–3 个频道、每周的仪表盘数据。
+## 不做什么（最小通路原则）
+- 30 天内不引入：期权希腊字母数学推导、高频微观做市、机器学习选股、复杂链上数据挖掘、第三方重型回测框架。
+- 拒绝追逐碎片化财经新闻与外部喊单；信息输入严格限定于本仓库课程、固定宏观数据面板与每周一次的例程更新。

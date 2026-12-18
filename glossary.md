@@ -1,34 +1,44 @@
 # 术语表
 
-| 中文 | 英文 | 一句话 | 在资产负债表上的位置 |
+| 中文 | 英文 | 一句话解释 | 在资产负债表或交易框架中的位置 |
 |---|---|---|---|
-| 准备金 | Reserves | 银行在央行的存款，用于银行间结算 | 央行的负债，银行的资产 |
-| 存款 | Deposit | 银行对存款人的欠款 | 银行的负债 |
-| 逆回购便利 | ON RRP (Overnight Reverse Repo) | 货基等非银把现金借给美联储并收取利息 | 美联储的负债，货基的资产 |
-| 财政部一般账户 | TGA (Treasury General Account) | 美国财政部在美联储的存款账户 | 美联储的负债 |
-| 回购 | Repo | 用债券作抵押的短期借款 | 借方：负债；贷方：资产 |
-| SOFR | Secured Overnight Financing Rate | 美元隔夜回购利率基准，取代了 LIBOR | — |
-| 欧洲美元 / 离岸美元 | Eurodollar | 美国境外银行体系中的美元存款与借贷 | 境外银行的美元负债 |
-| 外汇掉期 | FX swap | 近端即期换汇，远端按约定价格换回 | 近端进表，远端在表外 |
-| 外汇远期 | FX forward | 约定未来某日按某价格换汇 | 名义本金在表外，公允价值进表 |
-| 交叉货币基差互换 | Cross-currency basis swap (CCS) | 长期限的货币互换，定期交换两种货币的利息 | 同上 |
-| 交叉货币基差 | Cross-currency basis | 实际远期与 CIP 理论值的偏离；为负表示美元稀缺 | — |
-| 抛补利率平价 | Covered interest parity (CIP) | F = S × (1+r报价币·t)/(1+r基础币·t) | — |
-| 远期点 | Forward points | 远期价与即期价之差 | — |
-| 对冲成本 | Hedging cost | 持有外币资产并卖出远期的年化成本 | — |
-| 货币错配 | Currency mismatch | 收入或资产与负债的币种不一致 | — |
-| 央行流动性互换额度 | Central bank liquidity swap lines | 美联储向主要外国央行提供美元 | 美联储资产：外币；负债：外国央行存款 |
-| FIMA 回购便利 | FIMA repo facility | 外国央行用美债向美联储回购借美元 | — |
-| 非银金融中介 | NBFI (non-bank financial intermediation) | 银行以外的金融机构：基金、保险、养老金、对冲基金等 | — |
-| 货币市场基金 | Money market fund (MMF) | 投资短期国债、回购、RRP 的基金 | 份额是货基的负债 |
-| 国债期现基差交易 | Treasury cash-futures basis trade | 现货国债多头 + 期货空头 + 回购融资；这里的"基差"是现货与期货的价差，和交叉货币基差无关 | — |
-| 套息交易 | Carry trade | 借低息货币，投资高息资产 | — |
-| 期限溢价 | Term premium | 持有长期债相对于滚动短期债所要求的额外补偿 | — |
-| 实际利率 | Real yield | 名义利率减去通胀预期，FRED 代码 DFII10 | — |
-| 股权风险溢价 | Equity risk premium (ERP) | 股票预期回报超出无风险利率的部分 | — |
-| 久期 | Duration | 价格对利率变化的敏感度 | — |
-| 资金费率 | Funding rate | 永续合约多空之间定期支付的费用，反映杠杆方向 | — |
-| 平均真实波幅 | ATR (Average True Range) | 衡量波动大小，常用来设止损 | — |
-| R 倍数 | R-multiple | 盈亏除以计划风险（1R） | — |
-| 期望值 | Expectancy | 每笔交易的平均 R | — |
-| Brier 分数 | Brier score | 概率预测的准确度，(p − 结果)² | — |
+| 准备金 | Reserves | 银行在央行的存款，用于银行间最终结算 | 央行的负债，银行的资产 |
+| 存款 | Deposit | 银行对存款人的欠款（贷款创造存款） | 银行的负债，存款人的资产 |
+| 逆回购便利 | ON RRP (Overnight Reverse Repo) | 货基等非银把现金借给美联储并收息的工具 | 美联储的负债，货基的资产 |
+| 财政部一般账户 | TGA (Treasury General Account) | 美国财政部在美联储的财政存款账户 | 美联储的负债 |
+| 回购 | Repo | 用国债等高评级债券作抵押的短期融资 | 借方：负债；贷方：资产 |
+| 担保隔夜融资利率 | SOFR (Secured Overnight Financing Rate) | 美元隔夜国债回购利率基准，取代了 LIBOR | 美元短端无风险融资锚 |
+| 欧洲美元 / 离岸美元 | Eurodollar | 美国境外银行体系创造和流通的美元存款与借贷 | 境外银行的美元负债 |
+| 久期 / 修正久期 | Duration / Modified Duration | 衡量债券或远期现金流对利率变动的敏感度 | 利率上行 1%，价格近似下跌「修正久期 %」 |
+| 凸性 | Convexity | 债券价格对利率变动的二阶曲率，跌时缓冲、涨时放大 | 长久期债券的价格非线性特征 |
+| 期限溢价 | Term Premium | 持有长期债相对滚动短期债所要求的额外收益率补偿 | 决定 10Y/30Y 美债长端斜率 |
+| 实际利率 | Real Yield | 名义利率减去市场隐含通胀预期（FRED 代码 `DFII10`） | 黄金与无息资产的核心机会成本 |
+| 外汇远期 | FX Forward | 约定未来某日按锁定价格交换两种货币 | 名义本金在表外，公允价值进表 |
+| 外汇掉期 | FX Swap | 近端即期换汇 + 远端按约定价格换回 | 近端进表，远端偿付义务在表外 |
+| 交叉货币基差互换 | Cross-Currency Basis Swap (CCS) | 长期限货币互换，定期交换两种货币本息 | 名义本金表外，保证金与公允价值进表 |
+| 交叉货币基差 | Cross-Currency Basis | 实际远期相对 CIP 理论值的偏离；越负表示离岸美元越稀缺 | 推高非美机构美元对冲成本 |
+| 抛补利率平价 | Covered Interest Parity (CIP) | $F = S \times \frac{1 + r_{\text{quote}} t}{1 + r_{\text{base}} t}$，远期价是套利合成成本 | 远期汇率定价基准 |
+| 远期点 | Forward Points | 远期价与即期价之差 $(F - S)$ | 反映两国利差与基差 |
+| 对冲成本 | Hedging Cost | 持有外币资产并卖出远期锁汇的年化成本 | 决定日本寿险等海外买家是否购入美债 |
+| 货币错配 | Currency Mismatch | 收入或资产与负债的币种不一致 | 汇率冲击下把汇率风险转化为信用违约风险 |
+| 央行流动性互换额度 | Central Bank Liquidity Swap Lines | 美联储向主要外国央行提供紧急美元的通道 | 美联储资产：外币；负债：外国央行存款 |
+| FIMA 回购便利 | FIMA Repo Facility | 外国央行用持有的美债向美联储回购换取美元 | 离岸美元流动性安全阀 |
+| 非银金融中介 | NBFI (Non-Bank Financial Intermediation) | 银行以外的金融机构：货基、对冲基金、保险、养老金等 | 无美联储准备金账户，依赖银行与回购融资 |
+| 货币市场基金 | Money Market Fund (MMF) | 投资短期国库券、回购与 RRP 的低波动基金 | 基金份额为货基的负债 |
+| 国债期现基差交易 | Treasury Cash-Futures Basis Trade | 买现货国债 + 卖国债期货 + 高杠杆回购融资 | 这里的「基差」指期现价差，与交叉货币基差无关 |
+| 套息交易 | Carry Trade | 借入低息货币（如日元），换汇投资高息风险资产 | 顺风自我强化，逆风去杠杆引发反身性踩踏 |
+| 股权风险溢价 | Equity Risk Premium (ERP) | 股票预期回报超出无风险国债收益率的补偿部分 | 股票贴现率 = 无风险利率 + ERP |
+| 预期差 / 充分定价 | Expectations Gap / Priced-in | 实际结果与市场事前已计入价格的预期之间的偏差 | 决定「利好兑现反跌」或「利空出尽反涨」 |
+| 抢跑预期 | Whisper Number | 市场真实交易仓位隐含的预期，常高于或低于官方一致预期 | 事件催化前定价锚 |
+| 仓位拥挤度 | Positioning Crowding | 同方向杠杆仓位高度集中（如极高资金费率、极端 COT 持仓） | 拥挤度极值期极易触发止损踩踏 |
+| 资金费率 | Funding Rate | 加密永续合约多空之间定期支付的锚定费用 | 正值越高说明多头杠杆越拥挤 |
+| 平均真实波幅 | ATR (Average True Range) | 衡量标的日均真实波动幅度的指标 | 用于设定波动率自适应止损距离与仓位 |
+| R 倍数 | R-Multiple | 单笔实际盈亏除以入场前预设的计划风险（1R） | 统一跨品种盈亏评估的尺度 |
+| 期望值 | Expectancy | 每笔交易长期平均赚取的 R 倍数 | 正期望值需要由胜率与盈亏比共同支撑 |
+| 相关性折算缩仓 | Correlation Haircut | 当多资产相关性上升时自动按折算系数压缩新开仓规模 | 防止压力期组合真实风险超标 |
+| 双层交易架构 | Two-Layer Strategy | Layer 1 宏观状态定总风险预算档位 + Layer 2 价格/ATR 规则管执行 | 解决逆风期硬扛与顺风期拿不住的问题 |
+| 未来函数 | Look-ahead Bias | 回测中使用了决策时刻尚未发生的未来信息（如用当日收盘价买当日开盘） | 导致回测虚假高收益的头号陷阱 |
+| 过拟合 / 样本外退化 | Overfitting / OOS Degradation | 过度扫描参数迎合历史噪声，导致样本外夏普与收益断崖式下滑 | 回测审计核心检查项 |
+| 熔断规则 | Circuit Breaker | 单日亏损达 −2R 或单周达 −5R 时强制停止开新仓 | 阻断情绪化报复交易的硬风控 |
+| 历史盲测 | Historical Replay | 用 `--as-of` 硬截断未来数据，逐节点还原历史极端行情做实操决策 | 在不动真钱前提下检验交易计划与纪律 |
+| 布里尔分数 | Brier Score | 概率预测准确度评分：$\frac{1}{N}\sum(p_i - o_i)^2$，0.25 为抛硬币基准，越低越好 | 用于校准宏观判断的置信度 |
