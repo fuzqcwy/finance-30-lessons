@@ -1,6 +1,6 @@
-"""D4 你是一家要融资、要付息的非美上市公司：发美元债、发人民币债、还是发美元债 + 交叉货币互换（CCS）？
+"""D5 你是一家要融资、要付息的非美上市公司：发美元债、发人民币债、还是发美元债 + 交叉货币互换（CCS）？
 
-运行：uv run python -m scenarios.d04_corporate_usd_debt
+运行：uv run python -m scenarios.d05_corporate_usd_debt
 单位：百万；利率、汇率都是示例数字。三家公司除融资方式外完全相同，收入都是人民币。
 """
 

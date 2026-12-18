@@ -1,7 +1,7 @@
 """D6 日元套息交易：借日元 → 换美元 → 买美国资产；日元升值 + 资产下跌 → 被迫去杠杆。
 
 运行：uv run python -m scenarios.d06_yen_carry_trade
-单位：百万（示例数字，汇率路径参考 2024 年 7–8 月：约 161 → 142）
+单位：亿（与角色扮演场景 5 一致；示例数字，汇率路径参考 2024 年 7–8 月：约 161 → 142）
 """
 
 from tools import fx
@@ -30,7 +30,7 @@ def main() -> Ledger:
     ])
 
     jpy = 100 * S0
-    lg.step("借 15,000 日元（利率 0.5%）：贷款创造日元存款", [
+    lg.step("借 15,000 亿日元（利率 0.5%）：贷款创造日元存款", [
         A("对冲基金", "日元存款", jpy, "JPY"), L("对冲基金", "日元借款", jpy, "JPY"),
         A("日资银行", "贷款（对冲基金）", jpy), L("日资银行", "对冲基金存款", jpy),
     ])
@@ -38,12 +38,12 @@ def main() -> Ledger:
         A("对冲基金", "日元存款", -jpy, "JPY"), A("对冲基金", "美元现金", 100),
         L("日资银行", "对冲基金存款", -jpy), L("日资银行", "外汇对手方存款", jpy),
     ])
-    lg.step("买 120 美国资产（美股/美债）", [
+    lg.step("买 120 亿美元美国资产（美股/美债）", [
         A("对冲基金", "美元现金", -120), A("对冲基金", "美国资产组合", 120),
     ], show=["对冲基金"])
 
     be = fx.breakeven_spot(S0, R_JPY, R_USD_ASSET, 1.0)
-    print(f"> 杠杆 {leverage(lg):.1f}x。一年套息收益约 {fx.carry_trade_pnl(jpy, R_JPY, R_USD_ASSET, S0, S0, 1.0) / S0:.2f} 百万美元，"
+    print(f"> 杠杆 {leverage(lg):.1f}x。一年套息收益约 {fx.carry_trade_pnl(jpy, R_JPY, R_USD_ASSET, S0, S0, 1.0) / S0:.2f} 亿美元，"
           f"但只要 USDJPY 跌破 {be:.1f}（日元升值 {1 - be / S0:.1%}）就把一年的利差全部亏掉。\n")
 
     lg.fx_move("JPY", 1 / S1, f"日本央行加息 + 美国数据转弱：USDJPY {S0:.0f} → {S1:.0f}，日元负债变重",

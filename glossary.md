@@ -21,7 +21,7 @@
 | FIMA 回购便利 | FIMA repo facility | 外国央行用美债向美联储回购借美元 | — |
 | 非银金融中介 | NBFI (non-bank financial intermediation) | 银行以外的金融机构：基金、保险、养老金、对冲基金等 | — |
 | 货币市场基金 | Money market fund (MMF) | 投资短期国债、回购、RRP 的基金 | 份额是货基的负债 |
-| 基差交易 | Treasury basis trade | 现货国债多头 + 期货空头 + 回购融资 | — |
+| 国债期现基差交易 | Treasury cash-futures basis trade | 现货国债多头 + 期货空头 + 回购融资；这里的"基差"是现货与期货的价差，和交叉货币基差无关 | — |
 | 套息交易 | Carry trade | 借低息货币，投资高息资产 | — |
 | 期限溢价 | Term premium | 持有长期债相对于滚动短期债所要求的额外补偿 | — |
 | 实际利率 | Real yield | 名义利率减去通胀预期，FRED 代码 DFII10 | — |

@@ -23,7 +23,7 @@
 | MacroVoices #548 Jeff Snider：Eurodollar System Overview | 一集讲清他的框架 | ✅ https://macrovoices.com/podcast-transcripts/548-jeff-snider-eurodollar-system-overview |
 | Zoltan Pozsar《Global Money Notes》（Credit Suisse 时期） | 货币市场管道的深度研究，进阶读 | 网上可搜到 PDF |
 
-## 3. 非银金融（第 1 周 D5）
+## 3. 非银金融（第 1 周 D2）
 | 资源 | 要点 | 链接 |
 |---|---|---|
 | FSB《Global Monitoring Report on NBFI 2026》 | 2025 年末非银 298.1 万亿美元，占 52.5%，增速 9.7% vs 银行 4.8% | ✅ https://www.fsb.org/2026/12/global-monitoring-report-on-nonbank-financial-intermediation-2026/ |

@@ -2,7 +2,7 @@
 
 交易对象：**美股、黄金、BTC**。学习方法：**AI 角色扮演 + 资产负债表记账 + 真实数据验证**。
 
-> 现在的市场主线就是**利率预期 + 汇率预期**。普通人盯财报 EPS，大资金看的是 30Y 美债、美日利差、日元融资成本和日本央行。
+> 本课程的工作假设（是观点，不是定论，D14 用数据检验）：近几年市场的一条主线是**利率预期 + 汇率预期**。个股财报（EPS）当然重要，但指数层面的大波动常常由 30Y 美债、美日利差、日元融资成本和日本央行驱动。
 > 所以第一课不从 K 线开始，而是从"钱怎么流动"开始：你扮演非美银行、出口商或有美元债的公司，让 AI 扮演对手方，**每完成一笔交易就更新所有相关方的资产负债表**。
 
 ⚠️ 本仓库是个人学习材料，**不构成投资建议**。第 4 周的实盘由你自己决定、自己下单，金额以"亏光也不影响生活"为限。
@@ -13,6 +13,7 @@ uv sync                                         # 安装依赖（Python 3.12，�
 uv run pytest                                   # 跑测试
 uv run python -m scenarios.d01_bank_basics      # 第 1 天的记账场景
 uv run python -m tools.data DGS30               # 拉 30 年期美债收益率（FRED）
+uv run python -m tools.data DGS30 --start 2024-06-01 --end 2024-09-30 --plot   # 截一段历史并画图
 ```
 
 ## 路线
@@ -39,7 +40,7 @@ uv run python -m tools.data DGS30               # 拉 30 年期美债收益率�
 roadmap/      30 天计划、资源清单
 lessons/      每周课程（第 1 周已展开；第 2–4 周进入时再展开）
 scenarios/    第 1 周角色扮演的可重放记账脚本（d01–d06）
-tools/        ledger.py 多主体复式记账 · fx.py 远期/对冲/套息 · data.py FRED/yfinance 拉数
+tools/        ledger.py 多主体复式记账 · fx.py 远期/对冲/套息 · data.py FRED/yfinance 拉数与画图
 notebooks/    探索与画图
 journal/      每日日志、预测日志、交易记录（trades.csv）
 tests/        工具与场景的测试
