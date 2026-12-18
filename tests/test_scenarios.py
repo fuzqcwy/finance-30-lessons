@@ -4,6 +4,7 @@ import pytest
 
 SCENARIOS = [
     "d01_bank_basics",
+    "d01_contrasts",
     "d02_bond_duration",
     "d02_nonbank_plumbing",
     "d03_exporter_forward",
@@ -73,3 +74,35 @@ def test_bond_duration_scenario_rate_shock_hurts_long_duration_more():
     assert shock_pnl["长债基金(30Y)"] < shock_pnl["短债基金(2Y)"] < 0
     assert abs(shock_pnl["商业银行(10Y杠杆)"]) > 5.0  # 10 股本里亏掉一半以上
     assert short_fund.total("equity") > 0 and long_fund.total("equity") > 0 and bank.total("equity") > 0
+
+
+def test_d01_contrasts_reserves_only_move_with_fed_liabilities():
+    """D01 补充对照实验：准备金总量只在美联储负债结构变化时才变。"""
+    from scenarios import d01_contrasts as dc
+
+    lg = dc.main()
+    fed = lg.entity("美联储")
+
+    def total_reserves(tx_prefix: str) -> float:
+        # 截至某一笔（含）为止，美联储负债端两家银行准备金之和
+        legs = [leg for tx in lg.history[: dc.step_index(lg, tx_prefix) + 1] for leg in tx.legs]
+        return sum(
+            leg.amount for leg in legs
+            if leg.entity == "美联储" and leg.account.startswith("准备金")
+        )
+
+    # ① 从非银买债：准备金 +100，且非银的银行存款也 +100（与 d01 ① 从银行买债不同）
+    assert total_reserves("①") == 150  # 期初银行B 50 + 本笔 100
+    assert lg.entity("养老金").get("assets", "银行存款（银行A）") == 70  # ② 转走 30 后
+    # ② 跨行转账：准备金在 A、B 之间搬家，总量不变
+    assert total_reserves("②") == 150
+    # ③④ 放贷创造存款、还贷消灭存款，准备金不变
+    assert total_reserves("④") == 150
+    assert lg.entity("居民").get("liabilities", "银行贷款") == 30
+    # ⑥ 货基买银行存单：存款变存单，准备金不变
+    assert total_reserves("⑥") == 150
+    assert lg.entity("银行A").get("liabilities", "存单 CD（货基）") == 20
+    # ⑦ 居民取现：准备金变成流通中现钞，准备金总量 −10
+    assert total_reserves("⑦") == 140
+    assert fed.get("liabilities", "流通中现钞") == 10
+    assert fed.total("liabilities") == 150  # 美联储资产不变 → 负债总额不变，只是换了结构

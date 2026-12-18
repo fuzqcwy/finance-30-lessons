@@ -42,7 +42,7 @@ uv run python -m tools.replay --list-scenarios                         # 查看�
 ```text
 roadmap/      30 天重排课表、学习资源清单
 lessons/      四周全部展开的 D01–D30 讲义（week1–week4 四个目录）
-scenarios/    第 1 周可重放复式记账场景脚本（d01_bank_basics、d02_bond_duration 及 d02–d06）
+scenarios/    第 1 周可重放复式记账场景脚本（d01_bank_basics、d01_contrasts、d02_bond_duration 及 d02–d06）
 tools/        确定性后台引擎：
                 ledger.py   多主体复式记账与平衡校验
                 fx.py       CIP 远期、交叉货币基差、对冲成本与套息损益
