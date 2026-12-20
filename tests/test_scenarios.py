@@ -177,3 +177,53 @@ def test_totals_tracker_reserve_identity_holds_every_step(name, banks):
     else:
         assert [r["准备金总量"] for r in rows] == [50, 150, 150, 150, 150, 150, 150, 140]
         assert [r["活期存款总量"] for r in rows] == [0, 100, 100, 150, 130, 130, 110, 100]
+
+
+def test_d01_extras_all_subscenarios_balance_and_verify_core_claims(capsys):
+    """D01 进阶深挖脚本：4 大模块全部平衡，且精确复现讲义引用的关键数字。"""
+    from scenarios import d01_extras as de
+
+    ledgers = de.main()
+    assert capsys.readouterr().out
+    for name, lg in ledgers.items():
+        for ent in lg.entities:
+            assert lg.is_balanced(ent), (name, ent)
+
+    # 01 篇：2x Margin 强平后权益 3,000 vs 无杠杆 6,500；银行坏账核销 12 → 权益 −2 但仍有 10 准备金
+    assert ledgers["margin"].entity("投资者(无杠杆)").total("equity") == pytest.approx(6_500)
+    assert ledgers["margin"].entity("投资者(2x杠杆)").total("equity") == pytest.approx(3_000)
+    assert ledgers["margin"].entity("投资者(2x杠杆)").total("liabilities") == pytest.approx(0)
+    assert ledgers["insolvency"].entity("银行(坏账核销)").total("equity") == pytest.approx(-2)
+    assert ledgers["insolvency"].entity("银行(坏账核销)").get("assets", "美联储准备金") == pytest.approx(10)
+    assert ledgers["insolvency"].entity("银行(流动性挤兑)").total("equity") == pytest.approx(5)
+    assert ledgers["insolvency"].entity("银行(流动性挤兑)").get("assets", "美联储准备金") == pytest.approx(0)
+
+    # 02 篇：日终净额轧差仅划转 30；稳定币问题行减值 10 后发行方权益 −2，体系准备金始终 108
+    assert ledgers["netting"].entity("Chase").get("assets", "美联储准备金") == pytest.approx(70)
+    assert ledgers["netting"].entity("BofA").get("assets", "美联储准备金") == pytest.approx(130)
+    assert ledgers["stablecoin"].entity("发行方").total("equity") == pytest.approx(-2)
+    assert ledgers["stablecoin"].account_total("assets", "准备金") == pytest.approx(108)
+
+    # 03 篇：放贷外流耗尽本行准备金但体系总量 160 不变；纯 QE 居民净资产 100 不变，财政直达增至 200
+    assert ledgers["outflow"].entity("银行A").get("assets", "美联储准备金") == pytest.approx(0)
+    assert ledgers["outflow"].account_total("assets", "准备金") == pytest.approx(160)
+    assert ledgers["qe_only"].entity("居民").total("equity") == pytest.approx(100)
+    assert ledgers["fiscal_direct"].entity("居民").total("equity") == pytest.approx(200)
+
+    # 04 篇：货基四选一，CD 和私人回购不减准备金（150），新发 T-bill 和 ON RRP 减准备金至 90，且恒等式成立
+    expected_res = {
+        "A 买银行存单(CD)": (150, 40, 50, 0),
+        "B 私人回购借给对冲基金": (150, 100, 50, 0),
+        "C 买财政部新发国库券(进 TGA)": (90, 40, 110, 0),
+        "D 放进美联储 ON RRP": (90, 40, 50, 60),
+    }
+    for label, (exp_res, exp_dep, exp_tga, exp_rrp) in expected_res.items():
+        lg = ledgers[label]
+        fed = lg.entity("美联储")
+        res = lg.account_total("assets", "准备金", ["商业银行"])
+        dep = lg.account_total("liabilities", "存款", ["商业银行"])
+        tga = fed.get("liabilities", "TGA（财政部）")
+        rrp = fed.get("liabilities", "ON RRP（货基）")
+        assert (res, dep, tga, rrp) == (exp_res, exp_dep, exp_tga, exp_rrp), label
+        assert res == pytest.approx(fed.total("assets") - tga - rrp), label
+

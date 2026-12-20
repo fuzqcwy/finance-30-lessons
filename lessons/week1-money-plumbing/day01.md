@@ -2,7 +2,7 @@
 
 > 预计时长：★ 快速通道 60 分钟 · 完整通道约 2.5 小时（可分 2–3 次学完）· 零手写代码 · AI 角色：对手方与复式记账会计 · 产出记录：[今日日志](../../journal/daily/D01.md)（模板：[TEMPLATE.md](../../journal/daily/TEMPLATE.md)）
 >
-> 本篇是 D01 的**主文**，从零会计基础讲起，自成体系。[D01 深挖讲义](day01-extras/README.md)只放题库、真实数据和扩展资源，学完本篇再按需选读。
+> 本篇是 D01 的**主文**，从零会计基础讲起，自成体系。[D01 进阶深挖讲义](day01-extras/README.md)是独立可读的进阶模块（杠杆强平与资不抵债、净额轧差与稳定币脱锚、QE vs 财政直达、私人回购与利率走廊，每篇含 3 道递进题与新闻排雷），学完本篇后按周末路径或薄弱子技能选读。
 
 ---
 
@@ -779,8 +779,9 @@ flowchart LR
 
 | 想继续深挖 | 去哪里 |
 |---|---|
-| 每个模块的额外题库、更多误区 | [深挖讲义 01–04](day01-extras/README.md) |
-| QE 期间准备金的真实数据（FRED `WRESBAL`） | [深挖 03](day01-extras/03-loans-create-deposits-and-qe.md) |
-| ON RRP 从 0 到 2.55 万亿再回到接近 0 的真实数据，以及留到 D03 揭晓的谜题 | [深挖 04](day01-extras/04-mmf-repo-and-on-rrp.md) |
-| 对练之后的综合自测（7 笔预测表、8 道误区判断、费曼检验） | [深挖 05](day01-extras/05-self-test-and-trading-links.md) |
-| 论文、公开课、书、YouTube、X、GitHub 资源（每周只挑 1–2 个） | [深挖讲义导读 · 资源总表](day01-extras/README.md) |
+| 杠杆强平（2x Margin）、资不抵债 vs 流动性枯竭、银行 vs 科技公司报表读法 | [进阶 01](day01-extras/01-balance-sheet-basics.md) |
+| 跨行日终净额轧差、稳定币资产负债表与 2023-03 USDC 脱锚复盘 | [进阶 02](day01-extras/02-money-hierarchy-reserves-vs-deposits.md) |
+| 放贷外流约束、`WRESBAL` vs `BUSLOANS` 反驳货币乘数、纯 QE vs 财政补贴直达 | [进阶 03](day01-extras/03-loans-create-deposits-and-qe.md) |
+| 私人回购与 Haircut、利率走廊与 2019-09 SOFR 飙升至 5.25%、ON RRP 真实数据与 D03 谜题 | [进阶 04](day01-extras/04-mmf-repo-and-on-rrp.md) |
+| 对练后的综合自测（7 笔预测表、8 道误区、3 条新闻话术排雷、个人持仓审计清单与费曼检验） | [进阶 05](day01-extras/05-self-test-and-trading-links.md) |
+| 双学习路径（周末两段通读 / 按 S1–S7 跳读）、`scenarios/d01_extras.py` 校验命令与扩展资源总表 | [D01 进阶深挖导读](day01-extras/README.md) |
