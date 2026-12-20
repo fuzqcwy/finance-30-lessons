@@ -4,7 +4,7 @@
 >
 > 本周 AI 角色：**对手方与复式记账会计（Counterparty & Accountant）**。学习者无需手写代码，直接对当前仓库 AI 发送 `开始 D01 对练` 至 `开始 D07 对练` 即可启动后台引擎（`tools/ledger.py`、`tools/fx.py`、`tools/pricing.py`、`scenarios/`）。外部 AI 用户请使用 [便携复制版提示词](roleplay-prompts.md)。
 
-配套入口：[便携复制版提示词](roleplay-prompts.md) · [第 1 周闪卡](flashcards.md) · [记账场景脚本](../../scenarios/) · [D01 补充讲义（零基础）](day01-extras/README.md)
+配套入口：[便携复制版提示词](roleplay-prompts.md) · [第 1 周闪卡](flashcards.md) · [记账场景脚本](../../scenarios/) · 零基础补充讲义：[D01](day01-extras/README.md) · [D02](day02-extras/README.md) · [D03](day03-extras/README.md) · [D04](day04-extras/README.md) · [D05](day05-extras/README.md) · [D06](day06-extras/README.md) · [D07](day07-extras/README.md)
 
 ---
 

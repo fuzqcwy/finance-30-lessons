@@ -112,7 +112,7 @@ day01 第 ④ 笔：居民用 60 存款买货基，只是银行的负债从「�
 uv run python -m tools.data RRPONTSYD --start 2021-01-01 --plot
 ```
 
-**🤔 留给你的谜题（D03 揭晓）**：2022 年底到 2025 年底，ON RRP 减少了约 2.4 万亿美元。按本篇的逻辑，准备金应该增加约 2.4 万亿，实际上准备金却基本持平（3.02 → 2.96 万亿）。少掉的那部分去哪了？提示：回到 [02](02-money-hierarchy-reserves-vs-deposits.md) 的公式「准备金 ≈ 美联储资产 − 现钞 − TGA − ON RRP」，想想这几年美联储资产在做什么（QE 还是 QT？），TGA 又发生了什么变化。
+**🤔 留给你的谜题（D03 揭晓）**：2022 年底到 2025 年底，ON RRP 减少了约 2.4 万亿美元。按本篇的逻辑，准备金应该增加约 2.4 万亿，实际上准备金却基本持平（3.02 → 2.96 万亿）。少掉的那部分去哪了？提示：回到 [02](02-money-hierarchy-reserves-vs-deposits.md) 的公式「准备金 ≈ 美联储资产 − 现钞 − TGA − ON RRP」，想想这几年美联储资产在做什么（QE 还是 QT？），TGA 又发生了什么变化。答案见 [D03 补充讲义 02](../day03-extras/02-reading-the-fed-balance-sheet.md)。
 
 ---
 
