@@ -62,3 +62,26 @@ def test_render_markdown_lists_entities_and_items():
     lg.post("放贷创造存款", [A("银行", "贷款", 100), L("银行", "存款", 100)])
     md = lg.render_markdown()
     assert "银行" in md and "贷款" in md and "存款" in md
+
+
+def test_account_total_sums_matching_accounts_across_entities():
+    lg = Ledger(rates={"USD": 1.0})
+    for name in ["美联储", "银行A", "银行B"]:
+        lg.add_entity(name)
+    lg.post("期初", [
+        A("美联储", "国债", 150), L("美联储", "准备金（银行A）", 100), L("美联储", "准备金（银行B）", 50),
+        A("银行A", "美联储准备金", 100), E("银行A", "股本", 100),
+        A("银行B", "美联储准备金", 50), E("银行B", "股本", 50),
+    ])
+    assert lg.account_total("assets", "准备金") == pytest.approx(150)
+    assert lg.account_total("assets", "准备金", ["银行A"]) == pytest.approx(100)
+    assert lg.account_total("liabilities", "准备金", ["美联储"]) == pytest.approx(150)
+    assert lg.account_total("liabilities", "存款") == 0
+
+
+def test_account_total_converts_to_usd_and_rejects_unknown_side():
+    lg = make_ledger()
+    lg.post("借日元买美元资产", [A("日资银行", "美债", 100, "USD"), L("日资银行", "日元借款", 15_000, "JPY")])
+    assert lg.account_total("liabilities", "借款") == pytest.approx(100)  # 15,000 JPY ≈ 100 USD
+    with pytest.raises(ValueError):
+        lg.account_total("income", "借款")

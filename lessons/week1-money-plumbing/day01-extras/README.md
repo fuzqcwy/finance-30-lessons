@@ -1,83 +1,56 @@
-# D01 补充讲义 · 导读与阅读路径
+# D01 深挖讲义 · 导读
 
 > 适用对象：**会计零基础**、做过基金 / 股票 / 黄金 / BTC 交易、生活在美国、目标是「自己做交易决策」的学习者（画像见 [learner-profile.md](../../../roadmap/learner-profile.md)）。
-> 定位：补齐读 [day01.md](../day01.md) 前必须有的**最小背景**，专门拆解三个卡点：**准备金 vs 存款**、**贷款创造存款 / QE**、**货基与 ON RRP**。
-> 原则：不加新主题，只把 day01 里已经出现的概念讲透；所有账表数字由 `tools/ledger.py` 跑出，标注「示例」。
+> 定位：**主文是 [day01.md](../day01.md)**，它从零会计基础讲起，已吸收本目录原先的核心讲解（资产负债表、货币分层、贷款创造存款与 QE、货基与 ON RRP）。本目录只放 day01 之外的东西：**额外题库、真实数据、综合自测和扩展资源**。
+> 原则：不加新主题；所有账表数字由 `tools/ledger.py` 跑出，标注「示例」。
 
 ---
 
-## 1. 这套补充讲义解决什么问题
+## 1. 和 day01 模块的对应关系
 
-day01 默认你已经会看资产负债表（Balance Sheet），所以一上来就是「美联储资产 +100、负债 +100」。如果你没学过会计，会出现「每个字都认识，但连起来不懂」。根源只有一个：**还没有建立「每一笔钱都同时是某人的资产和另一个人的负债」这个视角**。
-
-补充讲义按依赖关系排序，每篇只解决一个问题：
-
-| # | 文档 | 解决的问题 | 对应 day01 段落 | 精读时长 |
+| # | 文档 | 对应 day01 模块 | 这里有什么（day01 没有的） | 什么时候做 |
 |---|---|---|---|---|
-| 01 | [资产负债表与复式记账](01-balance-sheet-basics.md) | 资产、负债、权益是什么？为什么一笔交易至少动两个科目？ | 全篇的前提 | 25 分钟 |
-| 02 | [钱的分层：准备金 vs 存款](02-money-hierarchy-reserves-vs-deposits.md) | 为什么美元有「两种钱」？为什么普通人和基金没有准备金？ | §1「三层货币金字塔」 | 25 分钟 |
-| 03 | [贷款创造存款与 QE](03-loans-create-deposits-and-qe.md) | 银行凭什么「凭空」放贷？央行买债到底改变了什么？ | §2 第 ①② 笔 | 30 分钟 |
-| 04 | [货币基金、回购与 ON RRP](04-mmf-repo-and-on-rrp.md) | 货基是什么？「逆回购」谁借给谁？为什么叫「抽水」？ | §2 第 ④⑤ 笔 | 30 分钟 |
-| 05 | [综合自测、误区清单与交易连接](05-self-test-and-trading-links.md) | 我真的懂了吗？这些机制和我的交易决策有什么关系？ | §3 验收 + 传导路径 | 30 分钟 |
+| 01 | [资产负债表 · 题库](01-balance-sheet-basics.md) | [M1](../day01.md#m1) | 会改变权益的交易（收入、盈亏、坏账核销）；Beancount 等记账资源 | 学完 M1 隔一天 |
+| 02 | [钱的分层 · 题库](02-money-hierarchy-reserves-vs-deposits.md) | [M2](../day01.md#m2)、[M6](../day01.md#m6) | 行内转账、日终轧差、买稳定币三道题；货币层级理论资源 | 学完 M2 隔一天 |
+| 03 | [贷款创造存款与 QE · 深挖](03-loans-create-deposits-and-qe.md) | [M3](../day01.md#m3)、[M4](../day01.md#m4) | QE 期间准备金真实数据（WRESBAL）；误区对照表；英格兰银行论文 | 周末 |
+| 04 | [货基与 ON RRP · 深挖](04-mmf-repo-and-on-rrp.md) | [M5](../day01.md#m5) | ON RRP 与准备金真实数据；**留到 D03 揭晓的谜题** | 周末 |
+| 05 | [综合自测与交易连接](05-self-test-and-trading-links.md) | 全部 + [M7](../day01.md#m7) | 7 笔预测表、8 道误区判断、费曼检验、和 D03 / D07 / D14 的连接 | `开始 D01 对练` 之后，最好隔一天 |
+
+## 2. 推荐用法
+
+1. **工作日**：只学 [day01.md](../day01.md)（★ 快速通道 60 分钟，或完整通道分 2–3 次）。
+2. **周末**（约 60–80 分钟）：
+   - 闭卷做 01–04 的额外题库，每篇 5–10 分钟。做题是提取练习，比重读讲义更能记牢。
+   - 读 03、04 的真实数据，带着 04 的谜题进入 D03。
+   - 做 05 综合自测，错题记进 [journal/daily/D01.md](../../../journal/daily/D01.md)。
+   - 从下面的资源总表**只挑 1 个**看。
+3. 也可以对仓库 AI 说「**考我 D01 的准备金和 ON RRP**」，用 socratic-tutor 苏格拉底式追问代替自己做题。
+
+### 概念地图：day01 的每个术语在哪里讲
+
+| 术语 | 英文 | day01 模块 | 深挖 |
+|---|---|---|---|
+| 资产 / 负债 / 权益、资产 = 负债 + 权益 | Asset / Liability / Equity | M1 | 01 |
+| 复式记账、T 型账户 | Double-Entry Bookkeeping / T-account | M1 | 01 |
+| 存款 | Deposit | M1（个人视角）、M2（银行视角） | 02 |
+| 准备金、准备金账户 | Reserves / Reserve Account | M2、M6 | 02 |
+| 中央银行、美联储 | Central Bank / Federal Reserve | M2 | 02 |
+| 现钞 | Currency | M2、M6 | 02 |
+| 非银金融机构 | NBFI (Non-Bank Financial Intermediation) | M2、M5 | 04 |
+| 贷款创造存款、还贷消灭存款 | Loans Create Deposits | M3 | 03 |
+| 资本充足率、流动性要求 | Capital Ratio / Liquidity Requirement | M3 | 03 |
+| 量化宽松（QE）、资产互换 | Quantitative Easing / Asset Swap | M4 | 03 |
+| 准备金利率 | IORB (Interest on Reserve Balances) | M3、M5 | 03、04 |
+| 货币市场基金（货基） | Money Market Fund (MMF) | M5 | 04 |
+| 回购 / 逆回购、隔夜逆回购便利 | Repo / Reverse Repo / ON RRP | M5 | 04 |
+| 存单 | Certificate of Deposit (CD) | M5 | 04 |
+| RRP 抽水 / 放水 | RRP Drain / Release | M5、M6 | 04 |
+| 财政部一般账户（预告，D03 主讲） | TGA (Treasury General Account) | M6 | 04、05 |
+| 零对手方风险资产（黄金、BTC） | No Counterparty Risk | M7 | 05 |
 
 ---
 
-## 2. 推荐阅读路径（与 day01 正课交织）
-
-你选择了「工作日读正课、周末集中补充」，因此给出**周末集中版**作为主路线；如果某天时间充裕，也可以用「穿插版」。
-
-### 路线 A · 周末集中版（推荐，约 2.5 小时，分两段）
-
-**周六上午（约 80 分钟）：先补地基，再读正课**
-
-1. 读 [01 资产负债表](01-balance-sheet-basics.md)，做完文末 3 道自测题。**过关标准**：能不看讲义，画出「你从银行取 100 美元现金」时你和银行两张表的变化。
-2. 读 [02 钱的分层](02-money-hierarchy-reserves-vs-deposits.md)。**过关标准**：能说清 Zelle 转账时，「你的存款」和「银行的准备金」各自怎么动。
-3. 读 [day01.md](../day01.md) §1（三层金字塔），此时应当能顺畅读懂。
-4. 读 [03 贷款创造存款与 QE](03-loans-create-deposits-and-qe.md)，然后读 day01 §2 的第 ①②③ 笔。
-5. 读 [04 货基与 ON RRP](04-mmf-repo-and-on-rrp.md)，然后读 day01 §2 的第 ④⑤ 笔和「三条反直觉规律」。
-
-**周六下午或周日（约 70 分钟）：对练 + 验收 + 扩展**
-
-6. 对仓库 AI 发送 **`开始 D01 对练`**，完成 25–40 分钟的角色扮演。
-7. 让 AI 跑一遍对照实验：`uv run python -m scenarios.d01_contrasts`（或直接说「跑一下 D01 对照实验」），对照 [05](05-self-test-and-trading-links.md) 里的预测题逐笔核对。
-8. 做 [05 综合自测](05-self-test-and-trading-links.md)，错题记录到 `journal/daily/D01.md`。
-9. 从每篇文末的「扩展资源」里**只挑 1 个**看（推荐顺序见下一节），不要贪多。
-
-### 路线 B · 穿插版（单日 90 分钟）
-
-`01 → day01 §1 → 02 → 03 → day01 §2 ①②③ → 04 → day01 §2 ④⑤ → 开始 D01 对练 → 05`
-
-### 每篇的统一读法（苏格拉底式）
-
-每篇都以 **「🤔 先猜」** 开头。请**先写下你的答案再往下读**，哪怕是瞎猜。答案折叠在 `<details>` 里。研究反复表明：先预测、再对答案，比直接读结论记得牢得多；猜错的那一刻恰恰是学习发生的时候（见仓库 [methods/](../../../methods/) 里的学习方法）。
-
----
-
-## 3. 概念地图：day01 的每个术语在哪里讲
-
-| day01 术语 | 英文 | 在哪篇讲 |
-|---|---|---|
-| 资产 / 负债 / 权益、资产 = 负债 + 权益 | Asset / Liability / Equity | 01 |
-| 复式记账、T 型账户 | Double-Entry Bookkeeping / T-account | 01 |
-| 存款 | Deposit | 01（个人视角）、02（银行视角） |
-| 准备金、准备金账户 | Reserves / Reserve Account | 02 |
-| 中央银行、美联储 | Central Bank / Federal Reserve | 02 |
-| 现钞 | Currency | 02、03 |
-| 非银金融机构 | NBFI (Non-Bank Financial Intermediation) | 02、04 |
-| 贷款创造存款、还贷消灭存款 | Loans Create Deposits | 03 |
-| 资本充足率、流动性要求 | Capital Ratio / Liquidity Requirement | 03 |
-| 量化宽松（QE）、资产互换 | Quantitative Easing / Asset Swap | 03 |
-| 准备金利率 | IORB (Interest on Reserve Balances) | 03、04 |
-| 货币市场基金（货基） | Money Market Fund (MMF) | 04 |
-| 回购 / 逆回购、隔夜逆回购便利 | Repo / Reverse Repo / ON RRP | 04 |
-| 存单 | Certificate of Deposit (CD) | 04 |
-| RRP 抽水 / 放水 | RRP Drain / Release | 04 |
-| 财政部一般账户（预告，D03 主讲） | TGA (Treasury General Account) | 04、05 |
-| 零对手方风险资产（黄金、BTC） | No Counterparty Risk | 05 |
-
----
-
-## 4. 扩展资源总表（只挑 1–2 个，不要全看）
+## 3. 扩展资源总表（只挑 1–2 个，不要全看）
 
 图例：✅ = 2026-12-18 检索确认链接存在；🔎 = YouTube / X 搜索链接（具体视频或账号请自行甄别）；⚠️ = 来自已有知识、未逐条核实。
 
@@ -95,10 +68,4 @@ day01 默认你已经会看资产负债表（Balance Sheet），所以一上来�
 
 ---
 
-## 5. 学完 D01 你应该能做到
-
-- [ ] 给任意一笔交易画出所有相关主体的资产负债表变化，并校验「资产 = 负债 + 权益」。
-- [ ] 一句话说清：存款是**银行**的负债，准备金是**美联储**的负债，现钞也是**美联储**的负债。
-- [ ] 判断一笔交易会不会改变**银行体系的准备金总量**，并说出理由。
-- [ ] 解释为什么「RRP 余额下降」和「准备金上升」常被市场解读为流动性放水（D03 会细化）。
-- [ ] 对自己持有的每一样资产，说出它是**谁的负债**（或不是任何人的负债）。
+学完 D01 应该能做到的 5 件事，见 [day01 页首](../day01.md)。

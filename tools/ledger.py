@@ -127,6 +127,22 @@ class Ledger:
         except KeyError:
             raise KeyError(f"未知主体: {name}") from None
 
+    def account_total(self, side: str, keyword: str, entities: list[str] | None = None) -> float:
+        """按科目名关键词汇总某一侧的余额（折算为美元），例如所有银行资产端的「准备金」。
+
+        entities 为 None 时汇总全部主体。用于观察体系总量（准备金总量、存款总量等）。
+        """
+        if side not in SIDES:
+            raise ValueError(f"未知的 side: {side}")
+        names = entities if entities is not None else list(self.entities)
+        total = 0.0
+        for name in names:
+            ent = self.entity(name)
+            for (account, ccy), amount in ent.items[side].items():
+                if keyword in account:
+                    total += amount * self.rates[ccy]
+        return total
+
     def is_balanced(self, name: str) -> bool:
         ent = self.entity(name)
         scale = max(1.0, ent.total("assets"))

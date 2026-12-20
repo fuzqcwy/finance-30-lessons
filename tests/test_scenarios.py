@@ -5,6 +5,8 @@ import pytest
 SCENARIOS = [
     "d01_bank_basics",
     "d01_contrasts",
+    "d01_invariant",
+    "d01_holdings",
     "d02_bond_duration",
     "d02_nonbank_plumbing",
     "d03_exporter_forward",
@@ -106,3 +108,72 @@ def test_d01_contrasts_reserves_only_move_with_fed_liabilities():
     assert total_reserves("⑦") == 140
     assert fed.get("liabilities", "流通中现钞") == 10
     assert fed.total("liabilities") == 150  # 美联储资产不变 → 负债总额不变，只是换了结构
+
+
+def test_d01_invariant_rejects_one_sided_entries(capsys):
+    """复式记账是不变式：只记一条腿、或两个主体都只记资产，都会被引擎拒绝并回滚。"""
+    from scenarios import d01_invariant as di
+
+    lg = di.main()
+    out = capsys.readouterr().out
+    assert out.count("引擎拒绝") == 2
+    assert len(lg.history) == 1  # 只有改正后的那笔过账成功
+    assert lg.entity("商业银行").get("liabilities", "存款（企业）") == 100
+
+
+def test_d01_decisions_branches_differ_only_in_who_holds_what():
+    """决策 1：留准备金 / 放贷 / 从非银买债 / 从银行买债，体系准备金总量都不变，权益都不变。"""
+    from scenarios import d01_decisions as dd
+
+    branches = dd.branches()
+    assert set(branches) == {"A 留着准备金", "B 放贷给企业", "C 从养老金买国债", "D 从银行B 买国债"}
+    for name, lg in branches.items():
+        for ent in lg.entities:
+            assert lg.is_balanced(ent), (name, ent)
+        assert lg.account_total("assets", "准备金") == 200, name  # 本行 100 + 银行B 100
+        assert lg.entity("商业银行").get("equity", "股本") == 100, name
+
+    def deposits(name: str) -> float:
+        return branches[name].account_total("liabilities", "存款")
+
+    assert deposits("A 留着准备金") == 0
+    assert deposits("B 放贷给企业") == 100      # 贷款创造存款
+    assert deposits("C 从养老金买国债") == 100  # 从非银买债也创造存款
+    assert deposits("D 从银行B 买国债") == 0    # 银行间买卖只搬准备金
+    bank_d = branches["D 从银行B 买国债"].entity("商业银行")
+    assert bank_d.get("assets", "美联储准备金") == 0
+    assert branches["B 放贷给企业"].entity("商业银行").get("assets", "美联储准备金") == 100
+
+
+def test_d01_holdings_self_custody_btc_is_nobodys_liability():
+    from scenarios import d01_holdings as dh
+
+    lg = dh.main()
+    you = lg.entity("你")
+    assert you.get("assets", "自托管 BTC") == 1000
+    assert lg.entity("交易所").get("liabilities", "欠客户 BTC") == 0
+    # 入金交易所只是让准备金在两家银行之间搬家
+    assert lg.account_total("assets", "准备金") == 1000
+
+
+@pytest.mark.parametrize("name,banks", [
+    ("d01_bank_basics", ["商业银行"]),
+    ("d01_contrasts", ["银行A", "银行B"]),
+])
+def test_totals_tracker_reserve_identity_holds_every_step(name, banks):
+    """准备金总量 = 美联储资产 − 现钞 − TGA − ON RRP − 美联储权益，每一步都成立。"""
+    from scenarios._tracker import replay_totals
+
+    lg = importlib.import_module(f"scenarios.{name}").main()
+    rows = replay_totals(lg, banks)
+    assert len(rows) == len(lg.history)
+    for row in rows:
+        assert row["准备金总量"] == pytest.approx(
+            row["美联储资产"] - row["流通中现钞"] - row["TGA"] - row["ON RRP"] - row["美联储权益"]
+        ), row["笔"]
+    if name == "d01_bank_basics":
+        assert [r["准备金总量"] for r in rows] == [0, 100, 100, 100, 100, 40]
+        assert [r["活期存款总量"] for r in rows] == [0, 0, 100, 100, 100, 40]
+    else:
+        assert [r["准备金总量"] for r in rows] == [50, 150, 150, 150, 150, 150, 150, 140]
+        assert [r["活期存款总量"] for r in rows] == [0, 100, 100, 150, 130, 130, 110, 100]

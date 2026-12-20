@@ -4,6 +4,7 @@
 单位：百万美元（示例数字）
 """
 
+from scenarios._tracker import render_totals
 from tools.ledger import A, E, L, Ledger
 
 
@@ -51,6 +52,7 @@ def main() -> Ledger:
 - 准备金只能在美联储账户之间流动；非银没有准备金账户，只能持有银行存款或直接放 RRP。
 - ⑤ 非银把现金从银行挪到 RRP，银行准备金从 100 掉到 40——这就是"RRP 抽水 / 放水"的会计含义。
 """)
+    print(render_totals(lg, banks=["商业银行"]))
     return lg
 
 

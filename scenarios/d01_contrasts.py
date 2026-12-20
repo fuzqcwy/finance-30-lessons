@@ -11,6 +11,7 @@
   D. 准备金总量只在美联储负债「换结构」时才变：取现（⑦）把准备金变成流通中现钞。
 """
 
+from scenarios._tracker import render_totals
 from tools.ledger import A, E, L, Ledger
 
 
@@ -81,6 +82,7 @@ def main() -> Ledger:
 - ⑦ 美联储资产不变（150），负债总额也不变（150），只是 准备金 150 → 140、现钞 0 → 10。
   准备金总量只会因美联储资产变化（买债 / 缩表）或负债换结构（现钞、TGA、ON RRP）而变化。
 """)
+    print(render_totals(lg, banks=["银行A", "银行B"]))
     return lg
 
 
