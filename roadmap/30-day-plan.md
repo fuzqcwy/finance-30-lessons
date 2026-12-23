@@ -1,6 +1,6 @@
-# 30 天路线图（轻代码、对话优先 + 后台确定性引擎）
+# 30 课路线图（轻代码、对话优先 + 后台确定性引擎）
 
-> 每天 45–60 分钟，每周 6 天主课 + 1 天复盘。零手写代码负担：每天遵循 **15 分钟直观短讲义 → 一句话 `开始 DXX 对练` → 5 分钟 3 题验收**。
+> 30 课不等于 30 个日历天。**第 1 周**必修 20 次、每次 25–55 分钟，按每周 9 次约 2.2 周，用 `开始 DXX 第 N 段` 一段一段学，顺序见 [第 1 周大纲](../lessons/week1-money-plumbing/00-outline.md#path)。**第 2–4 周**目前每课 1 次、45–60 分钟：短讲义 → `开始 DXX 对练` → 3 题验收（时长待实测）。零手写代码。
 > 路线逻辑：**先懂货币管道与利率锚 → 再懂三大资产定价与预期差 → 再建华尔街双层交易与风控系统 → 最后通过 4 场历史盲测与当下例程检验纪律**。
 
 ```text
@@ -20,10 +20,10 @@
 | [D02](../lessons/week1-money-plumbing/day02.md) | 利率与债券价格直觉（基础缓冲课）：贴现、票息、久期与反向变动 | `scenarios.d02_bond_duration` + `tools.pricing bond` | 理解 30Y 美债上行如何压制纳指与黄金 + 3 题验收 |
 | [D03](../lessons/week1-money-plumbing/day03.md) | 美联储流动性管道：TGA、谁买国债、QT 对账与回购【🔍 国债期现基差】 | `scenarios.d03_fed_plumbing` + `d03_who_buys_bills` + `d03_qt_rolloff` + `d01_fed_h41` + `d03_extras` | 核实净流动性对 BTC 与美股的顺逆风传导 |
 | [D04](../lessons/week1-money-plumbing/day04.md) | 汇率与远期锁汇：读报价、CIP 三步合成、远期不是预测、三种锁汇方案与表外 | `scenarios.d04_exporter_forward` + `d04_forward_not_forecast` + `d04_hedge_choices` + `d04_my_fx_exposure` + `d04_extras` | 掌握远期价非预测本质及美元强弱对黄金/跨国美股影响 |
-| [D05](../lessons/week1-money-plumbing/day05.md) | 离岸美元与货币错配：离岸美元三层、表外 FX Swap、对冲成本与基差、货币错配、美联储互换额度（分 4 段学） | `scenarios.d05_offshore_layers`、`d05_japanese_bank_fx_swap`、`d05_lifer_choices`、`d05_corporate_usd_debt`、`d05_swap_line`、`d05_dollar_stress`、`d05_extras` | 理解海外机构美债需求变化与汇率→信用风险传导 |
-| [D06](../lessons/week1-money-plumbing/day06.md) | 套息交易与去杠杆反身性：杠杆与保证金、套息损益、加息与日元、反身性、2024-08 时间线（分 4 段学） | `scenarios.d06_carry_choices`、`d06_yen_carry_trade`、`d06_deleveraging`、`d06_real_cases`、`d06_margin_account` | 算出自己账户的触线跌幅；说清被迫减仓怎样互相放大 |
-| [D07](../lessons/week1-money-plumbing/day07.md) | 宏观状态表 v0 + 首份概率预测：读数、对账、布里尔分数、基础概率（分 3 段学） | `scenarios.d07_dashboard`、`d07_forecasts` + `journal/predictions.md` | 状态表 v0 + 4 条可证伪预测 |
-| [周末复习](../lessons/week1-money-plumbing/week1-review.md) | 第 1 周边学边练：诊断 → 补漏 → 综合案例 → 10 题总自测（分 4 段，可跳段） | `scenarios.w1_review_shock` | 全球美元流动图 + 总自测 8/10 + 错题重测表 |
+| [D05](../lessons/week1-money-plumbing/day05.md) | 离岸美元与货币错配：离岸美元三层、表外 FX Swap、对冲成本与基差、货币错配、美联储互换额度 | `scenarios.d05_offshore_layers`、`d05_japanese_bank_fx_swap`、`d05_lifer_choices`、`d05_corporate_usd_debt`、`d05_swap_line`、`d05_dollar_stress`、`d05_extras` | 理解海外机构美债需求变化与汇率→信用风险传导 |
+| [D06](../lessons/week1-money-plumbing/day06.md) | 套息交易与去杠杆反身性：杠杆与保证金、套息损益、加息与日元、反身性、2024-08 时间线 | `scenarios.d06_carry_choices`、`d06_yen_carry_trade`、`d06_deleveraging`、`d06_real_cases`、`d06_margin_account` | 算出自己账户的触线跌幅；说清被迫减仓怎样互相放大 |
+| [D07](../lessons/week1-money-plumbing/day07.md) | 宏观状态表 v0 + 首份概率预测：读数、对账、布里尔分数、基础概率 | `scenarios.d07_dashboard`、`d07_forecasts` + `journal/predictions.md` | 状态表 v0 + 4 条可证伪预测 |
+| [周末复习](../lessons/week1-money-plumbing/week1-review.md) | 第 1 周边学边练：诊断 → 按错题补漏 → 综合案例（必修 2 次）；+7 天做 10 题总自测 | `scenarios.w1_review_shock` | 全球美元流动图 + 必修诊断 9/11 + 错题重测表 |
 | **第 2 周** | **三大资产定价与预期差** · [大纲](../lessons/week2-asset-pricing/00-outline.md) | AI 角色：苏格拉底定价导师 | |
 | [D08](../lessons/week2-asset-pricing/day08.md) | 美股（上）：无风险利率、股权风险溢价（ERP）与现金流久期敏感度 | `tools.pricing dcf` | 近期价值股 vs 远期成长股利率敏感度对比 |
 | [D09](../lessons/week2-asset-pricing/day09.md) | 美股（下）：市值加权集中度、EPS 增长与估值扩张拆解、回购与被动资金 | `tools.pricing`（回报拆解） | 美股指数回报来源拆解与集中度风险笔记 |
@@ -52,5 +52,5 @@
 | [D30](../lessons/week4-live-practice/day30.md) | 30 天总复盘与《交易计划 v2》：认知对比、规则修订依据与 60 天进阶路线 | `journal/trading-plan.md` | 《30 天总复盘》+《交易计划 v2》+ 60 天计划 |
 
 ## 不做什么（最小通路原则）
-- 30 天内不引入：期权希腊字母数学推导、高频微观做市、机器学习选股、复杂链上数据挖掘、第三方重型回测框架。
+- 30 课内不引入：期权希腊字母数学推导、高频微观做市、机器学习选股、复杂链上数据挖掘、第三方重型回测框架。
 - 拒绝追逐碎片化财经新闻与外部喊单；信息输入严格限定于本仓库课程、固定宏观数据面板与每周一次的例程更新。
