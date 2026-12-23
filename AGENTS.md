@@ -40,3 +40,9 @@
 - Python 依赖由 uv 管理：`uv run pytest`、`uv run python -m scenarios.<name>`、`uv run python -m tools.<module> ...`。
 - 改动 `tools/` 时先写或更新 `tests/` 里的集成测试（不使用 Mock）。
 - 本机的 `ls` 可能被 alias 成交互式命令而卡住，列文件时用 `find`。
+
+## Git 工作方式
+- 默认直接在当前工作区、当前分支（包括 `main`）上完成任务，不新建 worktree 或分支；只有用户明确要求时才例外。本条优先于各类 skill 或工具自带的「先建分支 / worktree」默认流程。
+- 任务完成并通过相关验证后，直接 commit 当前任务相关的改动，无需再次询问；提交信息由 AI 拟定，沿用现有风格（如 `docs: …`、`fix: …`、`chore: …`），互不相关的改动拆成多个 commit。
+- 只按路径暂存本次任务的文件，不用 `git add -A`；工作区里原有的或与任务无关的改动保持原样，并在收尾时说明。
+- 不自动 push；push、改写历史（amend、rebase、reset 等）需用户明确要求。
