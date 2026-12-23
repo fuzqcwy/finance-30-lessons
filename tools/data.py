@@ -11,7 +11,8 @@
 
 常用 FRED 序列（第 1–2 周会用）：
   DGS30 30Y 美债 | DGS10 10Y | DFII10 10Y 实际利率(TIPS) | SOFR 担保隔夜融资利率
-  RRPONTSYD 隔夜逆回购余额 | WTREGEN 财政部 TGA | WRESBAL 银行准备金
+  RRPONTSYD 隔夜逆回购余额 | WTREGEN 财政部 TGA（周均值）| WRESBAL 银行准备金（周均值）
+  对账用周三时点值，和 WALCL 同口径：WRBWFRBL 准备金 | WDTGAL TGA | WCICL 现钞 | WLRRAOL ON RRP
   DEXJPUS USDJPY | DTWEXBGS 广义美元指数 | IRSTCI01JPM156N 日本短期利率
 """
 

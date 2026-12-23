@@ -12,7 +12,7 @@
 
 | 天数 | 讲义 | 核心维度 | 后台确定性引擎 | 对三大资产的核心传导 |
 |---|---|---|---|---|
-| **D01** | [钱是谁的负债](day01.md) | 资产负债表、贷款创造存款、准备金边界 | `scenarios.d01_bank_basics` | 货币分层与信用扩张如何驱动风险资产流动性 |
+| **D01** | [钱是谁的负债](day01.md) | 资产负债表、贷款创造存款、准备金边界（**分 4 段学，每段 40–60 分钟**） | `scenarios.d01_bank_basics` | 货币分层与信用扩张如何驱动风险资产流动性 |
 | **D02** | [利率与债券价格直觉](day02.md) | 贴现、票息、修正久期、正凸性、杠杆错配 | `scenarios.d02_bond_duration` + `tools.pricing bond` | 30Y 美债收益率上行为何同步压制纳指与黄金 |
 | **D03** | [美联储流动性管道](day03.md) | 准备金、TGA、谁买国债、QT 对账与回购【🔍 国债期现基差】 | `scenarios.d03_fed_plumbing` + `d03_who_buys_bills` + `d03_qt_rolloff` + `d01_fed_h41` + `d03_extras` | 美元净流动性抽水/放水对 BTC 与美股的顺逆风 |
 | **D04** | [汇率与远期锁汇](day04.md) | 读报价、CIP 三步合成、远期不是预测、三种锁汇方案与表外 | `scenarios.d04_exporter_forward` + `d04_forward_not_forecast` + `d04_hedge_choices` + `d04_my_fx_exposure` + `d04_extras` | 美元强弱如何影响黄金计价与跨国美股 EPS |

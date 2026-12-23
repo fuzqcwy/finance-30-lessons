@@ -58,7 +58,7 @@ $$\text{杠杆} = \frac{\text{总资产}}{\text{净值}} = \frac{\text{净值} +
 | 术语 | 英文 | 含义 | 你可能见过的样子 |
 |---|---|---|---|
 | 保证金 | Margin | 你自己出的那部分钱（净值） | 券商 margin 账户里的 equity |
-| 维持保证金 | Maintenance Margin | 净值占资产的最低比例；低于它就要补钱 | 美国券商融资常见 25%–30% 以上（以你的券商规则为准） |
+| 维持保证金 | Maintenance Margin | 净值占资产的最低比例；低于它就要补钱 | FINRA 下限 25%，券商常要求 30% 以上（以你的券商规则为准） |
 | 追加保证金 | Margin Call | 通知你补钱或减仓 | 券商发来的 margin call 邮件 |
 | 强制平仓 | Forced Liquidation | 你不补钱，对方直接替你卖 | 加密永续合约（Perpetual）的「爆仓」 |
 
@@ -76,6 +76,35 @@ uv run python -m scenarios.d06_yen_carry_trade
 | 第 7 笔 | 追保：杠杆必须回到 6 倍，最多只能持有 8.37 × 6 ≈ 50.2 | **50.2** | 8.37 | 6.0x |
 
 为了回到 6 倍，基金必须**卖掉 63.8 亿美元的美国资产，换成日元还债**。这一步是被迫的，不管它觉得市场会不会反弹。
+
+### 3.1 你的券商账户版本：2 倍 Margin 买 SPY
+
+美股 Margin 有两条线，常被混为一谈：
+
+| 规则 | 管什么 | 数字 |
+|---|---|---|
+| **Reg T**（美联储） | **开仓时**最多借多少 | 初始保证金 50%，即最多 2 倍杠杆 |
+| **FINRA Rule 4210** | **持仓期间**权益不能低于市值的多少 | 维持保证金 25% 是下限，券商自己的要求通常更高 |
+
+**🤔 先猜**：自有 10,000，再借 10,000，买 20,000 SPY。SPY 跌多少会触到 25% 的线？跌到触线后被强平，再反弹回原价，你还剩多少？
+
+<details><summary>看答案</summary>
+
+跌约 **33.3%** 触线。下表是跌 35% 时被强平的情形（示例数字，美元，`uv run python -m scenarios.d06_margin_account`）：
+
+| 情景 | 无杠杆净资产 | 2x 杠杆净资产 | 权益 ÷ 市值 | 状态 |
+|---|---:|---:|---:|---|
+| 建仓 | 10,000 | 10,000 | 50.0% | 安全 |
+| SPY 跌 25% | 7,500 | 5,000 | 33.3% | 未触线 |
+| SPY 累计跌 35% | 6,500 | 3,000 | **23.1%** | **触线** |
+| 强平后 SPY 反弹回原价 | **10,000** | **3,000** | — | 反弹与你无关 |
+
+无杠杆的人等到了反弹，2 倍杠杆的人已经不在场。这叫**路径依赖（Path Dependence）**：终点相同，走法不同，结局不同。
+</details>
+
+券商要求更高时，触线更早：维持保证金 30% 时跌 28.6% 触线，40% 时跌 16.7% 就触线。
+
+> ⚠️ 表里假设一次卖光，是简化。现实中券商可能只卖到重新达标；多数 Margin 协议也允许券商**不通知、不等你补钱**就卖。以你自己的协议为准。来源：[FINRA Rule 4210](https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210)、[SEC 投资者公告：Margin 账户](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/understanding-margin-accounts-investor-bulletin)（2026-12-23 检索）。
 
 ## 4. 你在加密市场见过的版本
 
