@@ -21,8 +21,9 @@
 | [D03](../lessons/week1-money-plumbing/day03.md) | 美联储流动性管道：TGA、谁买国债、QT 对账与回购【🔍 国债期现基差】 | `scenarios.d03_fed_plumbing` + `d03_who_buys_bills` + `d03_qt_rolloff` + `d01_fed_h41` + `d03_extras` | 核实净流动性对 BTC 与美股的顺逆风传导 |
 | [D04](../lessons/week1-money-plumbing/day04.md) | 汇率与远期锁汇：读报价、CIP 三步合成、远期不是预测、三种锁汇方案与表外 | `scenarios.d04_exporter_forward` + `d04_forward_not_forecast` + `d04_hedge_choices` + `d04_my_fx_exposure` + `d04_extras` | 掌握远期价非预测本质及美元强弱对黄金/跨国美股影响 |
 | [D05](../lessons/week1-money-plumbing/day05.md) | 离岸美元与货币错配：离岸美元三层、表外 FX Swap、对冲成本与基差、货币错配、美联储互换额度（分 4 段学） | `scenarios.d05_offshore_layers`、`d05_japanese_bank_fx_swap`、`d05_lifer_choices`、`d05_corporate_usd_debt`、`d05_swap_line`、`d05_dollar_stress`、`d05_extras` | 理解海外机构美债需求变化与汇率→信用风险传导 |
-| [D06](../lessons/week1-money-plumbing/day06.md) | 套息交易与去杠杆反身性：2024-08 日元套息平仓链条 | `scenarios.d06_yen_carry_trade` + `tools.data DEXJPUS/DGS30` | 理解杠杆平仓期风险资产同步下跌机制 |
-| [D07](../lessons/week1-money-plumbing/day07.md) | 第 1 周复盘：全球美元流动图 + 周度宏观状态表 v0 + 首份概率预测 | `tools.data` + `journal/predictions.md` | 全球美元流动图 + 状态表 v0 + 首份可证伪预测 |
+| [D06](../lessons/week1-money-plumbing/day06.md) | 套息交易与去杠杆反身性：杠杆与保证金、套息损益、加息与日元、反身性、2024-08 时间线（分 4 段学） | `scenarios.d06_carry_choices`、`d06_yen_carry_trade`、`d06_deleveraging`、`d06_real_cases`、`d06_margin_account` | 算出自己账户的触线跌幅；说清被迫减仓怎样互相放大 |
+| [D07](../lessons/week1-money-plumbing/day07.md) | 宏观状态表 v0 + 首份概率预测：读数、对账、布里尔分数、基础概率（分 3 段学） | `scenarios.d07_dashboard`、`d07_forecasts` + `journal/predictions.md` | 状态表 v0 + 4 条可证伪预测 |
+| [周末复习](../lessons/week1-money-plumbing/week1-review.md) | 第 1 周边学边练：诊断 → 补漏 → 综合案例 → 10 题总自测（分 4 段，可跳段） | `scenarios.w1_review_shock` | 全球美元流动图 + 总自测 8/10 + 错题重测表 |
 | **第 2 周** | **三大资产定价与预期差** · [大纲](../lessons/week2-asset-pricing/00-outline.md) | AI 角色：苏格拉底定价导师 | |
 | [D08](../lessons/week2-asset-pricing/day08.md) | 美股（上）：无风险利率、股权风险溢价（ERP）与现金流久期敏感度 | `tools.pricing dcf` | 近期价值股 vs 远期成长股利率敏感度对比 |
 | [D09](../lessons/week2-asset-pricing/day09.md) | 美股（下）：市值加权集中度、EPS 增长与估值扩张拆解、回购与被动资金 | `tools.pricing`（回报拆解） | 美股指数回报来源拆解与集中度风险笔记 |

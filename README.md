@@ -18,7 +18,7 @@
 
 | 周次 | 主题 | AI 角色分工 | 入口 |
 |---|---|---|---|
-| **第 1 周（D01–D07）** | 货币管道与利率锚：资产负债表、久期、美联储管道、汇率与套息 | 对手方与复式记账会计 | [第 1 周大纲](lessons/week1-money-plumbing/00-outline.md) · [便携提示词](lessons/week1-money-plumbing/roleplay-prompts.md) · [闪卡](lessons/week1-money-plumbing/flashcards.md) |
+| **第 1 周（D01–D07）** | 货币管道与利率锚：资产负债表、久期、美联储管道、汇率与套息 | 对手方与复式记账会计 | [第 1 周大纲](lessons/week1-money-plumbing/00-outline.md) · [周末复习](lessons/week1-money-plumbing/week1-review.md) · [便携提示词](lessons/week1-money-plumbing/roleplay-prompts.md) · [闪卡](lessons/week1-money-plumbing/flashcards.md) |
 | **第 2 周（D08–D14）** | 三大资产定价与预期差：美股、黄金、BTC、Priced-in 与动态相关性 | 苏格拉底定价导师 | [第 2 周大纲](lessons/week2-asset-pricing/00-outline.md) |
 | **第 3 周（D15–D21）** | 华尔街双层交易与风控系统：工具、成本、相关性缩仓、回测审计 → 《交易计划 v1》 | 投委会反方质询官与回测审计员 | [第 3 周大纲](lessons/week3-trading-toolkit/00-outline.md) |
 | **第 4 周（D22–D30）** | 历史极端行情盲测（4 场）与交易员每周例程 → 《交易计划 v2》 | 历史盲测主持人与风控官 | [第 4 周大纲](lessons/week4-live-practice/00-outline.md) |
@@ -42,7 +42,7 @@ uv run python -m tools.replay --list-scenarios                         # 查看�
 ```text
 roadmap/      30 天重排课表、学习资源清单
 lessons/      四周全部展开的 D01–D30 讲义（week1–week4 四个目录）
-scenarios/    第 1 周可重放复式记账场景脚本（d01_bank_basics、d01_contrasts、d02_bond_duration 及 d02–d06）
+scenarios/    第 1 周可重放复式记账场景脚本（d01_bank_basics、d01_contrasts、d02_bond_duration 及 d02–d07、w1_review_shock）
 tools/        确定性后台引擎：
                 ledger.py   多主体复式记账与平衡校验
                 fx.py       CIP 远期、交叉货币基差、对冲成本与套息损益

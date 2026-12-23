@@ -154,7 +154,7 @@ uv run python -m scenarios.d05_swap_line
 
 如果某一句卡住，就回到对应的模块。也可以对仓库 AI 说「**考我 D05 的 FX Swap 和货币错配**」，AI 会逐题追问。
 
-把卡住的地方记进 `journal/daily/D05.md` 的「错题或卡壳点」，D07 复盘时优先重做。
+把卡住的地方记进 `journal/daily/D05.md` 的「错题或卡壳点」，做 [第 1 周复习](../week1-review.md) 时优先重做。
 
 ---
 

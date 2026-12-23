@@ -1,4 +1,4 @@
-"""D06 进阶 01：券商 Margin 账户。同样跌 35%，无杠杆和 2 倍杠杆的结局差在哪？
+"""D06 M2、进阶 01：券商 Margin 账户与永续合约。同样跌 35%，无杠杆和 2 倍杠杆的结局差在哪？
 
 运行：uv run python -m scenarios.d06_margin_account
 单位：美元，全部为示例数字。维持保证金按 FINRA Rule 4210 的 25% 下限，券商自己的要求通常更高。
@@ -12,6 +12,16 @@ def trigger_drop(leverage: float, maintenance: float) -> float:
     """标的从建仓价跌多少会触线：权益 / 市值 = maintenance。"""
     loan = 1 - 1 / leverage
     return 1 - loan / (1 - maintenance)
+
+
+def sale_to_restore(assets: float, loan: float, maintenance: float) -> float:
+    """不补钱、只靠卖出回到维持保证金，最少要卖多少（卖出所得全部还款，忽略费用）。"""
+    return max(0.0, assets - (assets - loan) / maintenance)
+
+
+def funding_drag(leverage: float, rate_per_8h: float, days: int = 365) -> float:
+    """永续合约资金费率（多头付）占保证金的比例：费率按名义仓位收，所以要乘杠杆。"""
+    return leverage * rate_per_8h * 3 * days
 
 
 def main() -> Ledger:
@@ -41,6 +51,10 @@ def main() -> Ledger:
         print(f"| {m:.0%} | {trigger_drop(2, m):.1%} |")
     a, b = lg.entity("投资者(无杠杆)").total("equity"), lg.entity("投资者(2x杠杆)").total("equity")
     print(f"\n- 累计跌 35% 后：无杠杆净资产 {a:,.0f}（仍持有 SPY）；2x 杠杆被强平后只剩 {b:,.0f} 现金，之后的反弹与它无关。")
+    print(f"- 券商若只卖到刚好达标（25%）：最少卖 {sale_to_restore(13_000, 10_000, 0.25):,.0f}，而不是全部 13,000。")
+    print("\n## 永续合约多头（维持保证金 0.5%，示例）\n\n| 杠杆 | 跌多少强平 | 资金费率 0.01%/8 小时，持有 30 天占保证金 |\n|---:|---:|---:|")
+    for k in (3, 5, 10, 20, 50):
+        print(f"| {k}x | {trigger_drop(k, 0.005):.2%} | {funding_drag(k, 0.0001, 30):.1%} |")
     return lg
 
 

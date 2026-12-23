@@ -1,6 +1,7 @@
 """讲义机械检查：时长、篇幅、链接、锚点、折叠、图示、场景引用。只查能机械判断的，内容对不对仍要人看。
 
-运行：uv run python .agents/skills/lesson-upgrade/scripts/lesson_lint.py D01 [D02 ...] [--root 仓库根]
+运行：uv run python .agents/skills/lesson-upgrade/scripts/lesson_lint.py D01 [D02 ... W1] [--root 仓库根]
+W1 表示第 1 周的复习章节 week1-review.md 及其 extras。
 退出码：有 ❌ 时为 1，只有 ⚠️ 时为 0。
 """
 
@@ -88,7 +89,7 @@ def check_file(path: Path, root: Path, tracked: set[str] | None) -> tuple[list[s
             errors.append(f"链接目标不存在：{target}")
         elif re.fullmatch(r"[a-z][a-z0-9-]*", anchor) and dest.suffix == ".md" and f'id="{anchor}"' not in dest.read_text(encoding="utf-8"):
             errors.append(f"锚点不存在：{target}")
-    for name in sorted(set(re.findall(r"scenarios[./](d\d\d_\w+)", text))):
+    for name in sorted(set(re.findall(r"scenarios[./]((?:d\d\d|w\d)_\w+)", text))):
         rel = f"scenarios/{name}.py"
         if not (root / rel).exists():
             errors.append(f"引用的脚本不存在：{rel}")
@@ -100,10 +101,11 @@ def check_file(path: Path, root: Path, tracked: set[str] | None) -> tuple[list[s
 
 
 def lint(day: str, root: Path) -> tuple[list[str], list[str]]:
-    num = day.upper().lstrip("D").zfill(2)
-    mains = sorted((root / "lessons").glob(f"week*/day{num}.md"))
+    code = day.upper()
+    stem = f"week{code[1:]}-review" if code.startswith("W") else f"day{code.lstrip('D').zfill(2)}"
+    mains = sorted((root / "lessons").glob(f"week*/{stem}.md"))
     if not mains:
-        return [f"找不到 day{num}.md"], []
+        return [f"找不到 {stem}.md"], []
     git = subprocess.run(["git", "-C", str(root), "ls-files", "scenarios"], capture_output=True, text=True)
     tracked = set(git.stdout.split()) if git.returncode == 0 else None
     main_file = mains[0]
@@ -111,7 +113,7 @@ def lint(day: str, root: Path) -> tuple[list[str], list[str]]:
     e, w = check_main(main_file.read_text(encoding="utf-8"))
     errors += [f"{main_file.name}: {x}" for x in e]
     warns += [f"{main_file.name}: {x}" for x in w]
-    extras = sorted((main_file.parent / f"day{num}-extras").glob("*.md"))
+    extras = sorted((main_file.parent / f"{stem}-extras").glob("*.md"))
     for f in [main_file, *extras]:
         e, w = check_file(f, root, tracked)
         if f != main_file and (k := f.read_text(encoding="utf-8").count("\n")) > MAX_FILE_LINES:
@@ -123,7 +125,7 @@ def lint(day: str, root: Path) -> tuple[list[str], list[str]]:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="讲义机械检查")
-    p.add_argument("days", nargs="+", help="例如 D01")
+    p.add_argument("days", nargs="+", help="例如 D01；复习章节用 W1")
     p.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[4])
     args = p.parse_args(argv)
     failed = False

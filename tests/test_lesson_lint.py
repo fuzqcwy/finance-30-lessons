@@ -51,6 +51,18 @@ def test_module_inside_last_session_is_not_charged_for_next_session():
     assert errors == []
 
 
+def test_week_review_is_linted_like_a_lesson(tmp_path):
+    """W1 = week1-review.md 及其 extras；w1_* 场景引用也要存在。"""
+    week = tmp_path / "lessons" / "week1-demo"
+    (week / "week1-review-extras").mkdir(parents=True)
+    (week / "week1-review.md").write_text(BAD.replace("d99_missing", "w1_missing"), encoding="utf-8")
+    (week / "week1-review-extras" / "01-long.md").write_text("行\n" * 501, encoding="utf-8")
+    text = "\n".join(lint.lint("W1", tmp_path)[0])
+    for expected in ["week1-review.md", "合计 10 分钟", "w1_missing", "501 行"]:
+        assert expected in text, expected
+    assert lint.lint("W2", tmp_path)[0] == ["找不到 week2-review.md"]
+
+
 def test_session_line_limit_is_500():
     """主文每段上限 500 行：正好 500 行不提醒，501 行提醒。"""
     head = "# 第 1 段 · 甲（约 10 分钟）\n## M0 · 甲（10 分钟）\n"
