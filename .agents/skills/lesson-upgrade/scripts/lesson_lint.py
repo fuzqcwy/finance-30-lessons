@@ -15,7 +15,7 @@ from urllib.parse import unquote
 
 MAX_FILE_LINES = 500  # 进阶篇单篇上限（用户 2026-12-23 确认）
 MAX_SESSION_MINUTES = 60  # 主文每段上限，对应工作日一次的学习时间
-MAX_SESSION_LINES = 300
+MAX_SESSION_LINES = 500  # 主文每段上限（用户 2026-12-23 从 300 放宽）；时长仍是硬约束
 MAX_TERMS = 6  # 每个模块首次出现的「**中文（English）**」术语数
 MAX_NODES = 12
 
@@ -41,8 +41,11 @@ def skippable_removed(block: str) -> str:
 def check_main(text: str) -> tuple[list[str], list[str]]:
     errors, warns = [], []
     sessions = blocks(text, SESSION_RE)
-    if not sessions and text.count("\n") > MAX_SESSION_LINES:
-        warns.append("主文没有「# 第 N 段 …（约 X 分钟）」：超过 60 分钟的主文应分段")
+    if not sessions:
+        minutes, lines = sum(int(x) for x in TIMED_RE.findall(text)), text.count("\n")
+        if minutes > MAX_SESSION_MINUTES or lines > MAX_SESSION_LINES:
+            warns.append(f"主文没有「# 第 N 段 …（约 X 分钟）」，但各模块合计 {minutes} 分钟、共 {lines} 行："
+                         f"超过 {MAX_SESSION_MINUTES} 分钟或 {MAX_SESSION_LINES} 行应分段")
     for m, body in sessions:
         n, claimed = m.group(1), int(m.group(2))
         actual = sum(int(x) for x in TIMED_RE.findall(body))

@@ -49,3 +49,18 @@ def test_module_inside_last_session_is_not_charged_for_next_session():
             "# 第 2 段 · 乙（约 15 分钟）\n**🔁 开场回忆（5 分钟，闭卷）**\n## M2 · 乙（10 分钟）\n🤔 ✅ 闭卷检查\n")
     errors, _ = lint.check_main(text)
     assert errors == []
+
+
+def test_session_line_limit_is_500():
+    """主文每段上限 500 行：正好 500 行不提醒，501 行提醒。"""
+    head = "# 第 1 段 · 甲（约 10 分钟）\n## M0 · 甲（10 分钟）\n"
+    assert lint.check_main(head + "行\n" * 498) == ([], [])
+    assert lint.check_main(head + "行\n" * 499)[1] == ["第 1 段 501 行，超过 500"]
+
+
+def test_unsegmented_lesson_is_flagged_by_time_or_length():
+    """没分段的主文：时长合计超过 60 分钟就提醒，不必等到行数超限。"""
+    timed = "## M0 · 甲（30 分钟）\n## M0 · 乙（{} 分钟）\n"
+    assert lint.check_main(timed.format(30) + "行\n" * 400) == ([], [])
+    assert "合计 65 分钟" in lint.check_main(timed.format(35))[1][0]
+    assert "501 行" in lint.check_main("行\n" * 501)[1][0]
