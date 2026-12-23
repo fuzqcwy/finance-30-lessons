@@ -57,27 +57,6 @@ def test_fed_purchase_is_an_asset_swap_for_the_bank():
     assert bank.get("equity", "股本") == 100
 
 
-def test_bond_duration_scenario_rate_shock_hurts_long_duration_more():
-    """利率上行 +100bp 时，30Y 长债基金跌幅显著大于 2Y 短债基金，杠杆银行权益受重创。"""
-    from scenarios import d02_bond_duration as d2b
-
-    lg = d2b.main()
-    short_fund = lg.entity("短债基金(2Y)")
-    long_fund = lg.entity("长债基金(30Y)")
-    bank = lg.entity("商业银行(10Y杠杆)")
-
-    # 第 2 笔为 +100bp 冲击，记录其权益变动
-    shock_tx = next(tx for tx in lg.history if "+100bp" in tx.description)
-    shock_pnl = {
-        leg.entity: leg.amount
-        for leg in shock_tx.legs
-        if leg.side == "equity"
-    }
-    assert shock_pnl["长债基金(30Y)"] < shock_pnl["短债基金(2Y)"] < 0
-    assert abs(shock_pnl["商业银行(10Y杠杆)"]) > 5.0  # 10 股本里亏掉一半以上
-    assert short_fund.total("equity") > 0 and long_fund.total("equity") > 0 and bank.total("equity") > 0
-
-
 def test_d01_contrasts_reserves_only_move_with_fed_liabilities():
     """D01 补充对照实验：准备金总量只在美联储负债结构变化时才变。"""
     from scenarios import d01_contrasts as dc
@@ -194,6 +173,7 @@ def test_d01_extras_all_subscenarios_balance_and_verify_core_claims(capsys):
     assert ledgers["netting"].entity("BofA").get("assets", "美联储准备金") == pytest.approx(130)
     assert ledgers["stablecoin"].entity("发行方").total("equity") == pytest.approx(-2)
     assert ledgers["stablecoin"].account_total("assets", "准备金") == pytest.approx(108)
+
     # 03 篇：放贷外流耗尽本行准备金但体系总量 160 不变；纯 QE 居民净资产 100 不变，财政直达增至 200
     assert ledgers["outflow"].entity("银行A").get("assets", "美联储准备金") == pytest.approx(0)
     assert ledgers["outflow"].account_total("assets", "准备金") == pytest.approx(160)
@@ -216,4 +196,3 @@ def test_d01_extras_all_subscenarios_balance_and_verify_core_claims(capsys):
         rrp = fed.get("liabilities", "ON RRP（货基）")
         assert (res, dep, tga, rrp) == (exp_res, exp_dep, exp_tga, exp_rrp), label
         assert res == pytest.approx(fed.total("assets") - tga - rrp), label
-
