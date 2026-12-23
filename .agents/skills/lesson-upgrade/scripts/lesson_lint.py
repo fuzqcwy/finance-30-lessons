@@ -1,4 +1,4 @@
-"""讲义机械检查：时长、篇幅、链接、锚点、折叠、图示、场景引用。只查能机械判断的，内容对不对仍要人看。
+"""讲义机械检查：时长、篇幅、表格密度、页首泄题、链接、锚点、折叠、图示、场景引用。只查能机械判断的，内容对不对仍要人看。
 
 运行：uv run python .agents/skills/lesson-upgrade/scripts/lesson_lint.py D01 [D02 ... W1] [--root 仓库根]
 W1 表示第 1 周的复习章节 week1-review.md 及其 extras。
@@ -17,14 +17,20 @@ from urllib.parse import unquote
 MAX_FILE_LINES = 500  # 进阶篇单篇上限（用户 2026-12-23 确认）
 MAX_SESSION_MINUTES = 60  # 主文每段上限，对应工作日一次的学习时间
 MAX_SESSION_LINES = 500  # 主文每段上限（用户 2026-12-23 从 300 放宽）；时长仍是硬约束
+MAX_SESSION_TABLES = 10  # 必修段表格上限；选修块不限
 MAX_TERMS = 6  # 每个模块首次出现的「**中文（English）**」术语数
 MAX_NODES = 12
 
-SESSION_RE = re.compile(r"^# 第 (\d+) 段.*?约 (\d+) 分钟", re.M)
+# 一级标题带「约 X 分钟」就是一块：「第 N 段」是必修，其余（选修、补漏等）是选修
+SESSION_RE = re.compile(r"^# ([^\n]+?)（约 (\d+) 分钟", re.M)
+REQUIRED_RE = re.compile(r"第 \d+ 段")
 MODULE_RE = re.compile(r"^## (M\d+)[^\n]*", re.M)
 TIMED_RE = re.compile(r"^(?:## |\*\*🔁)[^\n]*?(\d+) 分钟", re.M)
 TERM_RE = re.compile(r"\*\*[^*|\n]*（[^（）|\n]*[A-Za-z]{3}[^（）|\n]*）[^*|\n]*\*\*")
 LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
+TABLE_RE = re.compile(r"^\|(?: *:?-+:? *\|)+ *$", re.M)
+DETAILS_RE = re.compile(r"<details>.*?</details>", re.S)
+DECIMAL_RE = re.compile(r"(?<![\d.])\d+\.\d+(?![\d.])")
 FENCE_RE = re.compile(r"^```.*?^```", re.M | re.S)
 
 
@@ -47,18 +53,28 @@ def check_main(text: str) -> tuple[list[str], list[str]]:
         if minutes > MAX_SESSION_MINUTES or lines > MAX_SESSION_LINES:
             warns.append(f"主文没有「# 第 N 段 …（约 X 分钟）」，但各模块合计 {minutes} 分钟、共 {lines} 行："
                          f"超过 {MAX_SESSION_MINUTES} 分钟或 {MAX_SESSION_LINES} 行应分段")
+    else:
+        head = LINK_RE.sub("", text[:sessions[0][0].start()])
+        answers = set(DECIMAL_RE.findall("\n".join(DETAILS_RE.findall(text))))
+        if leaked := sorted(set(DECIMAL_RE.findall(head)) & answers):
+            warns.append(f"页首疑似泄题，这些数字又出现在折叠答案里：{'、'.join(leaked)}")
     for m, body in sessions:
-        n, claimed = m.group(1), int(m.group(2))
+        required, claimed = REQUIRED_RE.match(m.group(1)), int(m.group(2))
+        name = required.group() if required else f"「{m.group(1)}」"
         actual = sum(int(x) for x in TIMED_RE.findall(body))
         if actual != claimed:
-            errors.append(f"第 {n} 段标 {claimed} 分钟，但各模块合计 {actual} 分钟")
+            errors.append(f"{name}标 {claimed} 分钟，但各模块合计 {actual} 分钟")
+        if not required:
+            continue
         if claimed > MAX_SESSION_MINUTES:
-            errors.append(f"第 {n} 段 {claimed} 分钟，超过 {MAX_SESSION_MINUTES}")
+            errors.append(f"{name} {claimed} 分钟，超过 {MAX_SESSION_MINUTES}")
         if (k := body.count("\n")) > MAX_SESSION_LINES:
-            warns.append(f"第 {n} 段 {k} 行，超过 {MAX_SESSION_LINES}")
+            warns.append(f"{name} {k} 行，超过 {MAX_SESSION_LINES}")
+        if (k := len(TABLE_RE.findall(body))) > MAX_SESSION_TABLES:
+            warns.append(f"{name} {k} 张表，超过 {MAX_SESSION_TABLES}")
     for m, body in blocks(text, MODULE_RE):
         name = m.group(1)
-        body = body.split("\n# 第 ")[0]
+        body = re.split(r"^# [^\n]*约 \d+ 分钟", body, maxsplit=1, flags=re.M)[0]
         if name == "M0":
             continue
         for must in ("🤔", "✅ 闭卷检查"):

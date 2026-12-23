@@ -76,3 +76,31 @@ def test_unsegmented_lesson_is_flagged_by_time_or_length():
     assert lint.check_main(timed.format(30) + "行\n" * 400) == ([], [])
     assert "合计 65 分钟" in lint.check_main(timed.format(35))[1][0]
     assert "501 行" in lint.check_main("行\n" * 501)[1][0]
+
+
+def test_page_head_that_leaks_a_folded_answer_is_flagged():
+    """页首（第一段之前）出现的小数又出现在后文折叠答案里：疑似泄题。链接地址和正文未折叠的数字不算。"""
+    body = "# 第 1 段 · 甲（约 10 分钟）\n## M0 · 甲（10 分钟）\n正文 3.14\n<details><summary>看答案</summary>\n约 {}\n</details>\n"
+    leak = "- [ ] 算出 7.1644 的远期价 [图](a-0.70.md)\n"
+    warns = lint.check_main(leak + body.format("7.1644"))[1]
+    assert len(warns) == 1 and "疑似泄题" in warns[0] and "7.1644" in warns[0]
+    assert lint.check_main(leak + body.format("0.70，或 17.1644"))[1] == []
+    assert lint.check_main("π 约 3.14\n" + body.format("8.5"))[1] == []
+
+
+def test_dense_required_session_is_flagged_but_optional_is_not():
+    """必修段超过 10 张表提醒；选修块不限表数和时长，但标注时长仍要等于各模块之和。"""
+    table = "| 甲 | 乙 |\n|---|---:|\n| 1 | 2 |\n\n"
+    head = "# {}（约 10 分钟）\n## M0 · 甲（10 分钟）\n"
+    assert lint.check_main(head.format("第 1 段 · 甲") + table * 10) == ([], [])
+    assert lint.check_main(head.format("第 1 段 · 甲") + table * 11)[1] == ["第 1 段 11 张表，超过 10"]
+    assert lint.check_main(head.format("选修 · 甲") + table * 11) == ([], [])
+    long_optional = "# 选修 · 甲（约 70 分钟）\n## M0 · 甲（{} 分钟）\n"
+    assert lint.check_main(long_optional.format(70)) == ([], [])
+    assert lint.check_main(long_optional.format(60))[0] == ["「选修 · 甲」标 70 分钟，但各模块合计 60 分钟"]
+
+
+def test_optional_block_time_is_not_charged_to_the_required_session():
+    text = ("# 第 1 段 · 甲（约 10 分钟）\n## M1 · 甲（10 分钟）\n🤔 ✅ 闭卷检查\n"
+            "# 选修 · 乙（约 15 分钟）\n## M2 · 乙（15 分钟）\n🤔 ✅ 闭卷检查\n")
+    assert lint.check_main(text) == ([], [])
