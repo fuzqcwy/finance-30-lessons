@@ -68,7 +68,7 @@ def bond_shock_table(
     for y in years_list:
         p0 = bond_price(face, coupon_rate, ytm, y, freq)
         p_up = bond_price(face, coupon_rate, ytm + dy, y, freq)
-        p_dn = bond_price(face, coupon_rate, max(0.0, ytm - dy), y, freq)
+        p_dn = bond_price(face, coupon_rate, ytm - dy, y, freq)
         mod_d = modified_duration(face, coupon_rate, ytm, y, freq)
         rows.append({
             "years": y,

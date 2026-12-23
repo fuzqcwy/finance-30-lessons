@@ -121,3 +121,10 @@ def test_pricing_cli_end_to_end(tmp_path, capsys):
     rc5 = pricing.main(["corr", "--csv-a", str(p1), "--csv-b", str(p2), "--window", "20"])
     out5 = capsys.readouterr().out
     assert rc5 == 0 and "相关性" in out5
+
+
+def test_bond_shock_table_applies_the_full_down_shock_below_zero():
+    """低利率起点（0.5%）下行 100bp 要算到 −0.5%，不能悄悄截断成 0%（实际只冲击 50bp）。"""
+    row = pricing.bond_shock_table(face=100.0, coupon_rate=0.005, ytm=0.005, years_list=[10], shock_bps=100).iloc[0]
+    assert row["price_down"] == pytest.approx(pricing.bond_price(100.0, 0.005, -0.005, 10))
+    assert row["pct_change_down"] > -row["pct_change_up"] > 0  # 正凸性在负利率区间同样成立

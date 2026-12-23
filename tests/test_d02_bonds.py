@@ -1,6 +1,9 @@
 """D02 集成测试：主线银行、期限转换、挤兑三选项、持仓利率风险、真实案例与进阶篇数字。"""
 
+import importlib
+
 import pytest
+
 
 def test_bond_duration_scenario_rate_shock_hurts_long_duration_more():
     """利率上行 +100bp 时，30Y 长债基金跌幅显著大于 2Y 短债基金；重估只有持有人一方记账。"""
@@ -149,3 +152,22 @@ def test_tbill_quote_matches_treasury_auction():
     assert t["投资收益率"] == pytest.approx(0.04351, abs=5e-6)
     assert x.bank_rate_needed(0.04, 0.24, 0.0) == pytest.approx(0.04)  # 不收州税的州：没有差别
     assert x.bank_rate_needed(t["投资收益率"], 0.24, 0.09) == pytest.approx(0.0494, abs=5e-5)
+
+
+def test_one_year_breakeven_accounts_for_the_bond_getting_shorter():
+    """单只债券持有一年后剩余期限变短：2Y 能扛约 369bp，不是「收益率 ÷ 久期」的 183bp；30Y 两者接近。"""
+    from scenarios import d02_holdings as dh
+    from tools.pricing import bond_price
+
+    res = dh.analyse()
+    two, thirty, bill = (res[k]["单只持有一年bp"] for k in ["短期国债（2Y）", "长期国债（30Y）", "1 年期国库券（T-bill）"])
+    assert round(two) == 369 and round(thirty) == 29
+    assert bill is None  # 一年内到期，按面值兑付，没有价格风险
+    assert 3.5 + bond_price(100, 0.035, 0.035 + two / 10_000, 1) == pytest.approx(100, abs=1e-6)
+
+
+@pytest.mark.parametrize("name", [
+    "bond_duration", "breakeven", "extras", "holdings", "insolvency", "real_cases", "run_decisions"])
+def test_every_d02_script_prints_its_report(name, capsys):
+    importlib.import_module(f"scenarios.d02_{name}").main()
+    assert capsys.readouterr().out.strip()
