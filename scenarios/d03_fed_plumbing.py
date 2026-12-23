@@ -1,10 +1,12 @@
-"""D2 美联储管道与非银：发国债、RRP、TGA 各自怎么改变银行准备金（接着 D1 第 ⑤ 笔讲）。
+"""D03 美联储管道与非银：发国债、RRP、TGA 各自怎么改变银行准备金（接着 D01 第 ⑤ 笔讲）。
 第 4 笔是选做：对冲基金的国债期现基差交易要用到期货，D15 才系统讲。
 
-运行：uv run python -m scenarios.d02_nonbank_plumbing
+运行：uv run python -m scenarios.d03_fed_plumbing
+对应讲义：day03.md M1（TGA）、M3（恒等式）、M5（基差交易，选做）；末尾输出总量追踪表。
 单位：十亿美元（示例数字）
 """
 
+from scenarios._tracker import render_totals
 from tools.ledger import A, E, L, OFF, Ledger
 
 ALL = ["美联储", "商业银行", "财政部", "货币基金", "对冲基金", "一级交易商"]
@@ -60,13 +62,14 @@ def main() -> Ledger:
     ], show=["美联储", "商业银行"])
     r3 = reserves(lg)
 
+    print(render_totals(lg, banks=["商业银行"]))
     hf = lg.entity("对冲基金")
     print(f"""## 要点
 - 美联储负债 = 准备金 + TGA + RRP（+ 现金）。资产不变时，TGA 或 RRP 变大，准备金就必然变小。
 - 准备金：{r0:.0f} → 发国债 {r1:.0f} → RRP 回流 {r2:.0f} → 财政支出 {r3:.0f}。
 - （选做）国债期现基差交易让对冲基金用 {hf.total('equity'):.0f} 的净值撑起 {hf.get('assets', '国债现货'):.0f} 的国债（现实中常见 50 倍以上）；
   融资来自货基的回购。回购利率飙升或保证金上调 → 被迫抛国债（2020 年 3 月）。
-  注意：这里的"基差"是国债现货与期货的价差，和 D4 的"交叉货币基差"不是一回事。
+  注意：这里的"基差"是国债现货与期货的价差，和 D05 的"交叉货币基差"不是一回事。
 - 非银没有准备金账户，也没有最后贷款人兜底，所以在危机里要"找美元"。
 - 练习：查 FSB 报告原文，核实"非银贡献了银行业 26.3% 存款"这个说法是否成立、口径是什么。
 """)

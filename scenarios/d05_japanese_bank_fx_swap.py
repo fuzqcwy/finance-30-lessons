@@ -1,7 +1,9 @@
-"""D4 你是一家日资银行的资金部：用 FX swap 借美元买美债，然后日元升值。
-D3 已经推过 CIP 远期；FX swap = 近端一笔即期 + 远端一笔远期。
+"""D05 你是一家日资银行的资金部：用 FX swap 借美元买美债，然后日元升值。
+D04 已经推过 CIP 远期；FX swap = 近端一笔即期 + 远端一笔远期。
 
-运行：uv run python -m scenarios.d04_japanese_bank_fx_swap
+运行：uv run python -m scenarios.d05_japanese_bank_fx_swap
+     日元反而贬值到 160：uv run python -c "from scenarios import d05_japanese_bank_fx_swap as m; m.main(s1=160)"
+对应主文：M2（FX Swap 两条腿怎么记账）。
 单位：亿（与角色扮演场景 3 一致）；所有利率、汇率都是示例数字，练习时换成你查到的最新值。
 """
 
@@ -17,7 +19,7 @@ UST_YIELD = 0.045 # 买入的美债收益率
 S1 = 140.0        # 之后日元升值到 140
 
 
-def main() -> Ledger:
+def main(s1: float = S1) -> Ledger:
     lg = Ledger(rates={"USD": 1.0, "JPY": 1 / S0})
     lg.add_entity("日资银行", base="JPY")
     lg.add_entity("美资交易商", base="USD")
@@ -58,14 +60,15 @@ def main() -> Ledger:
           f"{fx.hedged_yield(0.035, S0, fwd, T):.2%}。对冲成本吃掉了大部分利差，"
           f"这就是对冲成本高时日本寿险减少买美债的原因。\n")
 
-    lg.fx_move("JPY", 1 / S1, f"日元升值：USDJPY {S0:.0f} → {S1:.0f}，美元资产按新汇率重估",
+    move = "日元升值" if s1 < S0 else "日元贬值"
+    lg.fx_move("JPY", 1 / s1, f"{move}：USDJPY {S0:.0f} → {s1:.0f}，美元资产按新汇率重估",
                show=["日资银行", "美资交易商"])
 
-    fwd1 = fx.forward_rate(S1, R_JPY, R_USD, T, basis=BASIS)
+    fwd1 = fx.forward_rate(s1, R_JPY, R_USD, T, basis=BASIS)
     mtm = usd_far * (fwd - fwd1)  # 日资银行锁定按 fwd 卖美元，市场远期只剩 fwd1（简化：忽略贴现）
     lg.step("远期合约按公允价值计量：表外名义本金不进表，但它的盈亏要进表", [
         A("日资银行", "衍生品公允价值", mtm), E("日资银行", "衍生品收益", mtm),
-        L("美资交易商", "衍生品公允价值", mtm / S1), E("美资交易商", "衍生品损失", -mtm / S1),
+        L("美资交易商", "衍生品公允价值", mtm / s1), E("美资交易商", "衍生品损失", -mtm / s1),
     ], show=["日资银行", "美资交易商"])
 
     jb = lg.entity("日资银行")
@@ -73,9 +76,9 @@ def main() -> Ledger:
     print(f"""## 要点
 - 近端交换让两张表同时变大：FX swap ≈ 以对方货币作抵押的互相借款。
 - 远端交付义务是表外的——BIS 估算这类表外美元债务超过 80 万亿美元。
-- 日元升值使美债资产缩水（汇兑损益），但远期合约的收益几乎完全抵消，净额 {net:,.1f} 亿日元。
+- 美债资产汇兑损益 {jb.get("equity", "汇兑损益"):+,.1f}、远期合约公允价值 {jb.get("equity", "衍生品收益"):+,.1f}，几乎完全抵消，净额 {net:+,.1f} 亿日元。
 - 对冲不是免费的：年化 {fx.hedge_cost(S0, fwd, T):.2%} 的成本取决于美日利差和基差。
-- 练习：让 AI 用同样的表，改走"日本央行通过美联储货币互换额度借美元，再转贷给日资银行"这条路。
+- 日本央行通过美联储互换额度借美元、再转贷给日资银行的那条路，见 scenarios.d05_swap_line。
 """)
     return lg
 

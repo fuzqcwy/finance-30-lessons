@@ -50,11 +50,11 @@ uv run python -c "eq = 120 - 15000/(150*0.96); print('⑤ 净值', round(eq, 2),
 | 1 | 贷款创造存款；准备金不变 | [D01-03](../day01-extras/03-loans-create-deposits-and-qe.md)、[D01-02](../day01-extras/02-money-hierarchy-reserves-vs-deposits.md) |
 | 2 | 长债 vs 短债的利率敏感度 | [D02-03](../day02-extras/03-duration-and-convexity.md) |
 | 3 | 10 倍杠杆银行 + 长债 = 挤兑 | [D02-04](../day02-extras/04-mark-to-market-and-leverage.md) |
-| 4 | TGA 上升挤出准备金 | [D03-01](../day03-extras/01-treasury-and-tga.md)、[D03-02](../day03-extras/02-reading-the-fed-balance-sheet.md) |
-| 5 | 远期是复制成本，不是预测 | [D04-02](../day04-extras/02-no-arbitrage-and-cip.md) |
-| 6 | 高息货币远期贴水 | [D04-02](../day04-extras/02-no-arbitrage-and-cip.md) |
-| 7 | FX Swap 的表外美元债务 | [D05-02](../day05-extras/02-fx-swap-and-swap-lines.md) |
-| 8 | 货币错配 → 信用违约 | [D05-04](../day05-extras/04-currency-mismatch.md) |
+| 4 | TGA 上升挤出准备金 | [D03 主文 M1、M3](../day03.md#m1) |
+| 5 | 远期是复制成本，不是预测 | [D04 主文 M2–M3](../day04.md#m2) |
+| 6 | 高息货币远期贴水 | [D04 主文 M3](../day04.md#m3) |
+| 7 | FX Swap 的表外美元债务 | [D05 主文 M2](../day05.md#m2)、[D05-02](../day05-extras/02-fx-swap-and-swap-lines.md) |
+| 8 | 货币错配 → 信用违约 | [D05 主文 M4](../day05.md#m4)、[D05-04](../day05-extras/04-currency-mismatch.md) |
 | 9 | 套息盈亏平衡：日元升值约 3.8% | [D06-02](../day06-extras/02-carry-trade-pnl.md) |
 | 10 | 去杠杆的反身性 | [D06-03](../day06-extras/03-reflexivity-and-2024-08.md) |
 

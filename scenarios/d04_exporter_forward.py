@@ -1,6 +1,8 @@
-"""D3 你是一家出口商的财务：3 个月后收 1,000 万美元，怎么锁汇？银行卖你远期后自己怎么对冲？
+"""D04 你是一家出口商的财务：3 个月后收 1,000 万美元，怎么锁汇？银行卖你远期后自己怎么对冲？
 
-运行：uv run python -m scenarios.d03_exporter_forward
+运行：uv run python -m scenarios.d04_exporter_forward
+     到期即期换成 7.50：uv run python -c "from scenarios import d04_exporter_forward as m; m.main(s1=7.50)"
+对应主文：M2（银行三步合成）、M5（表外与综合现金流）。
 单位：百万；所有利率、汇率都是示例数字。
 简化：远期合约不做期中公允价值计量，交割时一次性确认损益。
 """
@@ -16,7 +18,7 @@ S1 = 6.90       # 3 个月后人民币升值到 6.90
 USD_RECV = 10.0
 
 
-def main() -> Ledger:
+def main(s1: float = S1) -> Ledger:
     lg = Ledger(rates={"USD": 1.0, "CNY": 1 / S0})
     lg.add_entity("出口商", base="CNY")
     lg.add_entity("中资银行", base="CNY")
@@ -47,12 +49,13 @@ def main() -> Ledger:
         A("中资银行", "央行准备金", -cny_lent), A("中资银行", "同业拆出（人民币）", cny_lent),
     ], show=["中资银行"])
 
-    lg.fx_move("CNY", 1 / S1, f"3 个月后人民币升值：USDCNY {S0} → {S1}")
+    move = "人民币升值" if s1 < S0 else "美元升值"
+    lg.fx_move("CNY", 1 / s1, f"3 个月后{move}：USDCNY {S0} → {s1}")
 
     usd_int = pv_usd * R_USD * T
     cny_int = cny_lent * R_CNY * T
     lg.step("银行计提 3 个月利息", [
-        L("中资银行", "海外同业美元借款", usd_int, "USD"), E("中资银行", "利息支出", -usd_int * S1),
+        L("中资银行", "海外同业美元借款", usd_int, "USD"), E("中资银行", "利息支出", -usd_int * s1),
         A("中资银行", "同业拆出（人民币）", cny_int), E("中资银行", "利息收入", cny_int),
     ], show=["中资银行"])
 
@@ -62,7 +65,7 @@ def main() -> Ledger:
     ])
 
     settle_cny = USD_RECV * fwd
-    gain = settle_cny - USD_RECV * S1
+    gain = settle_cny - USD_RECV * s1
     lg.step("远期交割：出口商按锁定价卖出美元", [
         A("出口商", "美元存款", -USD_RECV, "USD"), A("出口商", "人民币存款", settle_cny),
         E("出口商", "远期交割收益", gain),
@@ -81,11 +84,12 @@ def main() -> Ledger:
     exp = lg.entity("出口商")
     bank = lg.entity("中资银行")
     print(f"""## 要点
-- 出口商最终拿到人民币 {settle_cny:,.4f}，和即期怎么走无关；不锁汇只能拿到 {USD_RECV * S1:,.2f}。
+- 出口商最终拿到人民币 {settle_cny:,.4f}，和即期怎么走无关；不锁汇会拿到 {USD_RECV * s1:,.2f}。
+- 应收账款汇兑损益 {USD_RECV * (s1 - S0):+,.4f}，远期交割损益 {gain:+,.4f}，两条腿合计 {USD_RECV * (s1 - S0) + gain:+,.4f} = 10 × (F − 即期 {S0})。
 - 出口商权益合计 {exp.total('equity'):,.4f} = 10 × F；比签单时的 72 少的部分就是远期点（美元利率更高所以远期贴水）。
 - 银行权益变动 {bank.total('equity') - 20:+,.4f}：用"借美元 + 即期换汇 + 拆人民币"完美复制了远期，赚的只是报价点差（此处未计）。
 - 所以远期价不是对未来汇率的预测，而是两种货币利率的差。
-- 练习：改成出口商买一个 7.10 行权价的美元看跌期权，算期权费并画出表。
+- 期权方案的期权费与三种方案对比见 scenarios.d04_hedge_choices。
 """)
     return lg
 

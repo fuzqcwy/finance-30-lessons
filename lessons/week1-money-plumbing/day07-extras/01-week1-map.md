@@ -45,8 +45,8 @@
 | 管道 | 核心问题 | 关键指标 | 补充讲义 |
 |---|---|---|---|
 | **利率与久期锚** | 长端利率变了，谁的资产缩水？ | `DGS30`、`DGS10`、`DFII10` | [D02](../day02-extras/README.md) |
-| **美元净流动性** | 美联储负债端的钱在准备金、TGA、ON RRP 之间怎么搬？ | `WRESBAL`、`WTREGEN`、`RRPONTSYD` | [D01](../day01-extras/README.md)、[D03](../day03-extras/README.md) |
-| **汇率与套息杠杆** | 美元和日元的价格、利差，谁在借、谁会被强平？ | `DEXJPUS`、`DTWEXBGS` | [D04](../day04-extras/README.md)、[D05](../day05-extras/README.md)、[D06](../day06-extras/README.md) |
+| **美元净流动性** | 美联储负债端的钱在准备金、TGA、ON RRP 之间怎么搬？ | `WRBWFRBL`、`WDTGAL`、`WLRRAOL`（周三时点值，可直接相加对账） | [D01](../day01-extras/README.md)、[D03](../day03-extras/README.md) |
+| **汇率与套息杠杆** | 美元和日元的价格、利差，谁在借、谁会被强平？海外缺不缺美元？ | `DEXJPUS`、`DTWEXBGS`、`SWPT`（美联储互换额度余额） | [D04](../day04-extras/README.md)、[D05](../day05-extras/README.md)、[D06](../day06-extras/README.md) |
 
 day07 验收第 1 题（TGA 回补 + 30Y 上行 + 日元急升同时发生）就是三条管道同时收紧。
 
@@ -77,16 +77,16 @@ day07 验收第 3 题要你从中举一个例子。能讲清楚其中两个，�
 | 贴现、现值 | [D02-02](../day02-extras/02-time-value-and-discounting.md) | `tools.pricing` |
 | 久期、凸性 | [D02-03](../day02-extras/03-duration-and-convexity.md) | `d02_bond_duration` |
 | 按市值计价、杠杆、SVB | [D02-04](../day02-extras/04-mark-to-market-and-leverage.md) | `d02_bond_duration` |
-| 财政部、TGA | [D03-01](../day03-extras/01-treasury-and-tga.md) | `d02_nonbank_plumbing`（D03 用） |
-| 美联储资产负债表、QT | [D03-02](../day03-extras/02-reading-the-fed-balance-sheet.md) | `d02_nonbank_plumbing` |
-| 非银、回购、SOFR | [D03-03](../day03-extras/03-nbfi-and-repo-market.md) | `d02_nonbank_plumbing` |
-| 汇率报价、pips | [D04-01](../day04-extras/01-reading-fx-quotes.md) | `tools.fx` |
-| 无套利、CIP、远期点 | [D04-02](../day04-extras/02-no-arbitrage-and-cip.md) | `d03_exporter_forward`（D04 用） |
-| 期权、表外项目 | [D04-03](../day04-extras/03-hedging-tools-and-off-balance-sheet.md) | `d03_exporter_forward` |
-| 离岸美元 | [D05-01](../day05-extras/01-offshore-dollar.md) | — |
-| FX Swap、Swap Lines | [D05-02](../day05-extras/02-fx-swap-and-swap-lines.md) | `d04_japanese_bank_fx_swap`（D05 用） |
-| 对冲成本、基差 | [D05-03](../day05-extras/03-hedging-cost-and-basis.md) | `d04_japanese_bank_fx_swap` |
-| 货币错配、D/E | [D05-04](../day05-extras/04-currency-mismatch.md) | `d05_corporate_usd_debt` |
+| 财政部、TGA、债务上限 | [D03-01](../day03-extras/01-treasury-and-tga.md) | `d03_who_buys_bills`、`d03_extras` |
+| 美联储资产负债表、QT、SRF | [D03-02](../day03-extras/02-reading-the-fed-balance-sheet.md) | `d03_qt_rolloff`、`d01_fed_h41`、`d03_extras` |
+| 非银、回购、利率走廊、SOFR | [D03-03](../day03-extras/03-nbfi-and-repo-market.md) | `d03_fed_plumbing`、`d03_extras` |
+| 汇率报价、交叉汇率、美元指数 | [D04-01](../day04-extras/01-reading-fx-quotes.md) | `d04_extras` |
+| 无套利、CIP、远期曲线、UIP | [D04-02](../day04-extras/02-no-arbitrage-and-cip.md) | `d04_forward_not_forecast`、`d04_extras` |
+| 期权、领子、表外与期中公允价值 | [D04-03](../day04-extras/03-hedging-tools-and-off-balance-sheet.md) | `d04_hedge_choices`、`d04_extras` |
+| 离岸美元、派生链、2008 美元缺口 | [D05-01](../day05-extras/01-offshore-dollar.md) | `d05_offshore_layers`、`d05_extras` |
+| FX Swap、续借、Swap Lines、FIMA | [D05-02](../day05-extras/02-fx-swap-and-swap-lines.md) | `d05_japanese_bank_fx_swap`、`d05_swap_line`、`d05_dollar_stress`、`d05_extras` |
+| 对冲成本、基差、部分对冲 | [D05-03](../day05-extras/03-hedging-cost-and-basis.md) | `d05_lifer_choices`、`d05_extras` |
+| 货币错配、D/E、CCS 追保、债务条款 | [D05-04](../day05-extras/04-currency-mismatch.md) | `d05_corporate_usd_debt`、`d05_extras` |
 | 杠杆、保证金、强平 | [D06-01](../day06-extras/01-leverage-margin-liquidation.md) | `d06_yen_carry_trade` |
 | 套息、盈亏平衡汇率 | [D06-02](../day06-extras/02-carry-trade-pnl.md) | `d06_yen_carry_trade` |
 | 反身性、2024-08 | [D06-03](../day06-extras/03-reflexivity-and-2024-08.md) | `tools.data` |
@@ -112,7 +112,7 @@ day07 验收第 3 题要你从中举一个例子。能讲清楚其中两个，�
 <details><summary>看答案</summary>
 
 1. 央行流动性互换额度（Swap Lines）和 FIMA 回购便利（[D05-02](../day05-extras/02-fx-swap-and-swap-lines.md)）。
-2. `WRESBAL`（准备金）、`WTREGEN`（TGA）、`RRPONTSYD`（ON RRP）。美联储总资产不变时，TGA 或 ON RRP 增加，准备金就减少（[D03-02](../day03-extras/02-reading-the-fed-balance-sheet.md)）。
+2. `WRBWFRBL`（准备金）、`WDTGAL`（TGA）、`WLRRAOL`（ON RRP），都用 H.4.1 周三时点值，别和周均值 `WRESBAL`、`WTREGEN` 或单位为十亿的日度 `RRPONTSYD` 混用。美联储总资产不变时，TGA 或 ON RRP 增加，准备金就减少（[D03 主文 M4](../day03.md#m4)）。
 3. 例如日资银行：表内只有美债资产，看起来没借美元；危险在于 FX Swap 远端的美元义务在表外，且每 3 个月要续借。
 </details>
 

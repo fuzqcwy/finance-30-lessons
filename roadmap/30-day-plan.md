@@ -18,9 +18,9 @@
 | **第 1 周** | **货币管道与利率锚** · [大纲](../lessons/week1-money-plumbing/00-outline.md) · [便携提示词](../lessons/week1-money-plumbing/roleplay-prompts.md) | AI 角色：对手方与复式记账会计 | |
 | [D01](../lessons/week1-money-plumbing/day01.md) | 钱是谁的负债：贷款创造存款与准备金边界 | `scenarios.d01_bank_basics` | 理解流动性分层与三大资产关系 + 3 题验收 |
 | [D02](../lessons/week1-money-plumbing/day02.md) | 利率与债券价格直觉（基础缓冲课）：贴现、票息、久期与反向变动 | `scenarios.d02_bond_duration` + `tools.pricing bond` | 理解 30Y 美债上行如何压制纳指与黄金 + 3 题验收 |
-| [D03](../lessons/week1-money-plumbing/day03.md) | 美联储流动性管道：TGA、ON RRP 与净流动性【可选进阶：国债期现基差】 | `scenarios.d02_nonbank_plumbing` + `tools.data` | 核实净流动性对 BTC 与美股的顺逆风传导 |
-| [D04](../lessons/week1-money-plumbing/day04.md) | 汇率与远期锁汇：出口商锁汇、CIP 利差合成定价 | `scenarios.d03_exporter_forward` + `tools.fx` | 掌握远期价非预测本质及美元强弱对黄金/跨国美股影响 |
-| [D05](../lessons/week1-money-plumbing/day05.md) | 离岸美元与货币错配：表外 FX Swap 与美元债错配【可选进阶：交叉货币基差 −30bp 与 CCS 追保】 | `scenarios.d04_japanese_bank_fx_swap` + `d05_corporate_usd_debt` | 理解海外机构美债需求变化与汇率→信用风险传导 |
+| [D03](../lessons/week1-money-plumbing/day03.md) | 美联储流动性管道：TGA、谁买国债、QT 对账与回购【🔍 国债期现基差】 | `scenarios.d03_fed_plumbing` + `d03_who_buys_bills` + `d03_qt_rolloff` + `d01_fed_h41` + `d03_extras` | 核实净流动性对 BTC 与美股的顺逆风传导 |
+| [D04](../lessons/week1-money-plumbing/day04.md) | 汇率与远期锁汇：读报价、CIP 三步合成、远期不是预测、三种锁汇方案与表外 | `scenarios.d04_exporter_forward` + `d04_forward_not_forecast` + `d04_hedge_choices` + `d04_my_fx_exposure` + `d04_extras` | 掌握远期价非预测本质及美元强弱对黄金/跨国美股影响 |
+| [D05](../lessons/week1-money-plumbing/day05.md) | 离岸美元与货币错配：离岸美元三层、表外 FX Swap、对冲成本与基差、货币错配、美联储互换额度（分 4 段学） | `scenarios.d05_offshore_layers`、`d05_japanese_bank_fx_swap`、`d05_lifer_choices`、`d05_corporate_usd_debt`、`d05_swap_line`、`d05_dollar_stress`、`d05_extras` | 理解海外机构美债需求变化与汇率→信用风险传导 |
 | [D06](../lessons/week1-money-plumbing/day06.md) | 套息交易与去杠杆反身性：2024-08 日元套息平仓链条 | `scenarios.d06_yen_carry_trade` + `tools.data DEXJPUS/DGS30` | 理解杠杆平仓期风险资产同步下跌机制 |
 | [D07](../lessons/week1-money-plumbing/day07.md) | 第 1 周复盘：全球美元流动图 + 周度宏观状态表 v0 + 首份概率预测 | `tools.data` + `journal/predictions.md` | 全球美元流动图 + 状态表 v0 + 首份可证伪预测 |
 | **第 2 周** | **三大资产定价与预期差** · [大纲](../lessons/week2-asset-pricing/00-outline.md) | AI 角色：苏格拉底定价导师 | |
