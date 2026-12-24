@@ -54,15 +54,16 @@ def review(t: Ticket) -> dict[str, object]:
 
 # 标的 → 止损次数，20 个交易日后收盘高于止损成交价的比例，变化中位，最差一成，最差一次
 AFTER_STOP = {"SPY": (215, .670, .016, -.035, -.306), "GLD": (103, .544, .004, -.047, -.179), "BTC": (68, .529, .010, -.090, -.191)}
+ANY_DAY = {"SPY": .652, "GLD": .551, "BTC": .549}  # 对照：全部历史里随便一天，20 个交易日后收盘更高的比例
 
 
-def live() -> dict[str, tuple[float, ...]]:
+def live() -> dict[str, object]:
     import pandas as pd
 
     from scenarios import _w3 as w
     from tools.backtest import run_trend_backtest
 
-    out = {}
+    out: dict[str, object] = {}
     for k in w.TICKERS:
         b = w.bars(k)
         log = run_trend_backtest(b, fee_bps=w.COST_BPS[k], slippage_bps=0)["trade_log"]
@@ -70,6 +71,8 @@ def live() -> dict[str, tuple[float, ...]]:
         spots = [(b.index.get_loc(pd.Timestamp(d)), px) for d, px in zip(log["exit_date"], log["exit_price"], strict=True)]
         later = pd.Series([b["Close"].iloc[i + 20] / px - 1 for i, px in spots if i + 20 < len(b)])
         out[k] = (len(later), *(round(float(x), 3) for x in ((later > 0).mean(), later.median(), later.quantile(.1), later.min())))
+        after = (b["Close"].shift(-20) / b["Close"] - 1).dropna()
+        out[f"{k} 随便一天"] = round(float((after > 0).mean()), 3)
     return out
 
 
@@ -79,9 +82,9 @@ def main() -> None:
     for k, t in TICKETS.items():
         r = review(t)
         print(f"| {k} | {t.name} | {t.macro:.0%} | {r['risk']:.2%} | {r['total']:.2%} | {r['day_r']:+.1f}R | {'；'.join(r['reasons']) or '通过'} |")
-    print("\n### ② 按计划止损之后 20 个交易日，价格在哪里\n\n| 标的 | 止损次数 | 高于卖出价的比例 | 变化中位 | 最差一成 | 最差一次 |\n|---|---:|---:|---:|---:|---:|")
+    print("\n### ② 按计划止损之后 20 个交易日，价格在哪里\n\n| 标的 | 止损次数 | 高于卖出价的比例 | 对照：随便一天 | 变化中位 | 最差一成 | 最差一次 |\n|---|---:|---:|---:|---:|---:|---:|")
     for k, (n, up, med, q, worst) in AFTER_STOP.items():
-        print(f"| {k} | {n} | {up:.0%} | {med:+.1%} | ≤ {q:.1%} | {worst:.0%} |")
+        print(f"| {k} | {n} | {up:.0%} | {ANY_DAY[k]:.0%} | {med:+.1%} | ≤ {q:.1%} | {worst:.0%} |")
 
 
 if __name__ == "__main__":

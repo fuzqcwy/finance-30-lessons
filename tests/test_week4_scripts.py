@@ -11,7 +11,8 @@ def test_d22_only_the_last_ticket_passes_and_each_of_the_others_fails_for_one_re
     assert [len(v) for v in got.values()] == [1, 1, 1, 0]
     assert got["甲"][0].startswith("③") and got["乙"][0].startswith("④") and "停手" in got["丙"][0]
     assert d22_desk.review(d22_desk.TICKETS["乙"])["total"] == pytest.approx(.0268, abs=1e-4)
-    assert all(up > .5 for _, up, *_ in d22_desk.AFTER_STOP.values())  # 止损后回来的次数过半
+    # 止损后回来的次数过半，但和随便一天差不多
+    assert all(up > .5 and abs(up - d22_desk.ANY_DAY[k]) < .03 for k, (_, up, *_) in d22_desk.AFTER_STOP.items())
 
 
 def test_debrief_tables_agree_with_each_other_and_with_the_engine():
