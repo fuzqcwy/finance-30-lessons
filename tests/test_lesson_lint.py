@@ -119,3 +119,12 @@ def test_double_dollar_formula_and_blind_window_dates_are_flagged(tmp_path):
     assert "2024-01" in blind[2][0] and "2020 年 3 月" in blind[2][0]
     (tmp_path / "lessons/week3-x/day97.md").write_text("股价 $500，成本 $480，2026-12-03 跳空，2020–2026 年\n", encoding="utf-8")
     assert lint.lint("D97", tmp_path)[1] == []
+
+
+def test_week4_may_only_name_window_dates_in_the_debrief(tmp_path):
+    week = tmp_path / "lessons/week4-x"
+    (week / "day96-extras").mkdir(parents=True)
+    (week / "day96.md").write_text("第一天是 2022-01-03\n", encoding="utf-8")
+    (week / "day96-extras/01-debrief.md").write_text("2022-01-03 起\n", encoding="utf-8")
+    errors = lint.lint("D96", tmp_path)[0]
+    assert len(errors) == 1 and errors[0].startswith("day96.md") and "剧透" in errors[0]

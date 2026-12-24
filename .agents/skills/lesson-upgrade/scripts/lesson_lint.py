@@ -34,9 +34,10 @@ DECIMAL_RE = re.compile(r"(?<![\d.])\d+\.\d+(?![\d.])")
 # D26 盲测窗口（2023-11 → 2024-03）：第 2 周讲义不能写出其中的走势
 BLIND_RE = re.compile(r"2023-1[12](?!\d)|2024-0[1-3](?!\d)|2023 年 1[12] 月|2024 年 ?(?:[1-3] 月|初|一季度)")
 # 第 3 周紧挨着盲测：D23–D26 四个窗口里的月份都要提醒（2020-02~04、2022-01~10、2023-11~2024-03、2024-07~08）
-BLIND_W3_RE = re.compile(
+BLIND_W3_RE = re.compile(  # 第 4 周也用它，而且算错误
     BLIND_RE.pattern + r"|2020-0[2-4](?!\d)|2020 年 ?[2-4] 月|2022-(?:0[1-9]|10)(?!\d)|2022 年 ?(?:[1-9]|10) 月"
     r"|2024-0[78](?!\d)|2024 年 ?[78] 月")
+DEBRIEF = "01-debrief.md"  # 第 4 周的复盘：盲测走完才打开，只有它可以写日期和走势
 FENCE_RE = re.compile(r"^```.*?^```", re.M | re.S)
 
 
@@ -124,6 +125,9 @@ def check_file(path: Path, root: Path, tracked: set[str] | None) -> tuple[list[s
                    "week3": (BLIND_W3_RE, "第 4 周盲测窗口")}.get(week, (None, ""))
     if rule and (hits := sorted(set(rule.findall(text)))):
         warns.append(f"提到了{where}里的日期，检查是否剧透：{'、'.join(hits)}")
+    if week == "week4" and path.name != DEBRIEF:
+        if hits := sorted(set(BLIND_W3_RE.findall(text))):
+            errors.append(f"剧透：第 4 周除了 {DEBRIEF}，不能写盲测窗口里的日期：{'、'.join(hits)}")
     return errors, warns
 
 
