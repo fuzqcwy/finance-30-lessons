@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.(?:com|org|net|io|cn|edu|gov)\b")
-ALLOWED_EMAILS = {"noreply@anthropic.com"}
+ALLOWED_EMAILS = {"noreply@anthropic.com", "opensource-contacts@janestreet.com"}  # 后一个在第三方技能的许可证里
 LOCAL_PATH = re.compile(r"/(?:Users|home)/[a-z][\w.-]+/")
 SECRET = re.compile(r"\b(?:sk-[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b")
 PRIVATE_PREFIXES = ("private/", "methods/", "journal/replay/", ".idea/", "data/", "build/")
