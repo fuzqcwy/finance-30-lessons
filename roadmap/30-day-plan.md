@@ -1,6 +1,6 @@
 # 30 课路线图（轻代码、对话优先 + 后台确定性引擎）
 
-> 30 课不等于 30 个日历天。**第 1 周**必修 20 次、每次 25–55 分钟，按每周 9 次约 2.2 周，用 `开始 DXX 第 N 段` 一段一段学，顺序见 [第 1 周大纲](../lessons/week1-money-plumbing/00-outline.md#path)。**第 2 周**同样必修 20 次、每次 35–55 分钟，顺序见 [第 2 周大纲](../lessons/week2-asset-pricing/00-outline.md#path)。**第 3–4 周**目前每课 1 次、45–60 分钟：短讲义 → `开始 DXX 对练` → 3 题验收（时长待实测）。零手写代码。
+> 30 课不等于 30 个日历天。**第 1 周**必修 20 次、每次 25–55 分钟，按每周 9 次约 2.2 周，用 `开始 DXX 第 N 段` 一段一段学，顺序见 [第 1 周大纲](../lessons/week1-money-plumbing/00-outline.md#path)。**第 2 周**同样必修 20 次、每次 35–55 分钟，顺序见 [第 2 周大纲](../lessons/week2-asset-pricing/00-outline.md#path)。**第 3 周**也是必修 20 次、每次 40–55 分钟，顺序见 [第 3 周大纲](../lessons/week3-trading-toolkit/00-outline.md#path)。**第 4 周**目前每课 1 次、45–60 分钟：短讲义 → `开始 DXX 对练` → 3 题验收（时长待实测）。零手写代码。
 > 路线逻辑：**先懂货币管道与利率锚 → 再懂三大资产定价与预期差 → 再建华尔街双层交易与风控系统 → 最后通过 4 场历史盲测与当下例程检验纪律**。
 
 ```text
@@ -8,7 +8,7 @@
         ↓
 第 2 周（D08–D14） 三大资产定价与预期差  美股 / 黄金 / BTC 驱动因子 + Priced-in + 宏观评分表 v1
         ↓
-第 3 周（D15–D21） 双层交易与风控系统    工具选型 + 交易成本 + 相关性缩仓 + 回测审计 → 《交易计划 v1》
+第 3 周（D15–D21） 把想法写成计划        工具 + 成本 + 进场规则 + 仓位 + 审回测 → 《交易计划 v1》
         ↓
 第 4 周（D22–D30） 历史盲测与实盘例程    4 场极端行情盲测 + 当下市场推演 + 校准统计 → 《交易计划 v2》
 ```
@@ -33,14 +33,15 @@
 | [D13](../lessons/week2-asset-pricing/day13.md) | 分散与相关性：三笔 1R、一起跌不等于相关性高、宏观状态表的用法 | `scenarios.d13_portfolio_risk`、`d13_real_cases` + `tools.pricing corr` | 组合体检：风险在谁身上 |
 | [D14](../lessons/week2-asset-pricing/day14.md) | 检验假设与评分表 v1：布里尔打分、自己设计检验、写死的阈值 | `scenarios.d14_hypothesis_tests`、`d14_scorecard` + `tools.risk brier` | 周度评分表 v1（100% / 70% / 40% / 20%）+ 第 2 轮预测 |
 | [周末复习](../lessons/week2-asset-pricing/week2-review.md) | 第 2 周边学边练：诊断 → 综合案例 → 给说法贴标签（必修 2 次）；+7 天做 10 题总自测 | `scenarios.w2_review_shock` | 诊断 10/12 + 错题重测表 |
-| **第 3 周** | **华尔街双层交易与风控系统** · [大纲](../lessons/week3-trading-toolkit/00-outline.md) | AI 角色：投委会反方质询官与回测审计员 | |
-| [D15](../lessons/week3-trading-toolkit/day15.md) | 交易工具选型：ETF（SPY/QQQ/GLD/IBIT）、期货、现货与永续合约边界 | 对练对比与质询 | 选定美股/黄金/BTC 三大标的的新手友好交易工具 |
-| [D16](../lessons/week3-trading-toolkit/day16.md) | 市场微结构与真实交易成本：买卖价差、滑点、跳空时段止损单成交偏差 | 成本与滑点敏感度核算 | 三大标的往返真实摩擦成本清单 |
-| [D17](../lessons/week3-trading-toolkit/day17.md) | 价格信号作为可检验假设：趋势与突破规则在三大标的上的收益分布检验 | `tools.backtest hypothesis` | 三大标的 200 日均线状态下的收益/波动率实证 |
-| [D18](../lessons/week3-trading-toolkit/day18.md) | 相关性折算仓位与风险管理：单笔 1% 规则、ATR 止损、R 倍数与自动缩仓 | `tools.risk size` | 掌握相关性趋近 1 时的自动缩仓计算与风控上限 |
-| [D19](../lessons/week3-trading-toolkit/day19.md) | 回测审计与六大陷阱：100 组均线参数扫描过拟合与样本外退化实测 | `tools.backtest overfit` | 回测防坑审计清单与样本外退化证据 |
-| [D20](../lessons/week3-trading-toolkit/day20.md) | 双层策略回测：宏观风险预算档位 + 同一套趋势/ATR 规则三标的对比 | `tools.backtest run` | 三大标的统一参数回测报告（对比买入持有） |
-| [D21](../lessons/week3-trading-toolkit/day21.md) | 第 3 周复盘：定稿《交易计划 v1》 | `journal/trading-plan.md` | 填完含宏观档位、入出场、相关性缩仓与熔断的 v1 计划 |
+| **第 3 周** | **把想法写成能执行、能检验的计划** · [大纲](../lessons/week3-trading-toolkit/00-outline.md) · [便携提示词](../lessons/week3-trading-toolkit/roleplay-prompts.md) | AI 角色：投委会反方质询官与回测审计员 | |
+| [D15](../lessons/week3-trading-toolkit/day15.md) | 用什么买：三倍基金的损耗看路径，期货先看名义价值，永续、费用、税与出事找谁 | `scenarios.d15_vehicles`、`d15_real_cases` | 三张工具卡 |
+| [D16](../lessons/week3-trading-toolkit/day16.md) | 按下按钮之后：四种订单、看不见的成本、换算成 R、跳空时的止损 | `scenarios.d16_orders`、`d16_real_cases` | 下单卡 |
+| [D17](../lessons/week3-trading-toolkit/day17.md) | 「站上均线就做多」：先写标准再检验，换时间段和资产；期望值与连亏 | `tools.backtest hypothesis` + `scenarios.d17_ma_filter`、`d17_expectancy` | 规则卡（进、出、停用条件） |
+| [D18](../lessons/week3-trading-toolkit/day18.md) | 买多少：一道除法、ATR、相关性折算和它的四个盲区、坏情形直接相加 | `tools.risk size` + `scenarios.d18_sizing`、`d18_real_cases` | 仓位卡，由「坏一天」倒推单笔风险 |
+| [D19](../lessons/week3-trading-toolkit/day19.md) | 审回测：偷看一天的代价、随机数据里的冠军、样本外和谁比、六个问题 | `tools.backtest overfit` + `scenarios.d19_audit`、`d19_overfit` | 准入红线 |
+| [D20](../lessons/week3-trading-toolkit/day20.md) | 给自己的计划做体检：三把尺子、换时间段、宏观档位有没有用 | `tools.backtest run` + `scenarios.d20_checkup` | 诚实结论卡 |
+| [D21](../lessons/week3-trading-toolkit/day21.md) | 定稿《交易计划 v1》：陌生人测试、依据栏、停手规则、三个压力局面 | `tools.risk breaker` + `scenarios.d21_stress` | [交易计划 v1](../journal/trading-plan.md)，冻结到 D30 |
+| [周末复习](../lessons/week3-trading-toolkit/week3-review.md) | 第 3 周边学边练：诊断 → 一笔交易从头走到尾 → 给说法贴标签（必修 2 次）；+7 天做 10 题总自测 | `scenarios.w3_review_trade` | 诊断 10/12 + 错题重测表 |
 | **第 4 周** | **历史极端行情盲测与交易员例程** · [大纲](../lessons/week4-live-practice/00-outline.md) | AI 角色：历史盲测主持人与风控官 | |
 | [D22](../lessons/week4-live-practice/day22.md) | 战前准备：下单前 5 项风控清单、重大事件规避日历与历史盲测协议 | `tools.replay --list-scenarios` + `tools.risk breaker` | 熟悉盲测硬规则与 5 项下单前检查 |
 | [D23](../lessons/week4-live-practice/day23.md) | 历史盲测一（2020-02~04 美元流动性危机）：压力期相关性缩仓与熔断检验 | `tools.replay --as-of` + `--settle` | 完成 5 节点盲测与危机风控复盘 |
