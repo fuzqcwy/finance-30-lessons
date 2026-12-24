@@ -1,6 +1,6 @@
 # 30 课路线图（轻代码、对话优先 + 后台确定性引擎）
 
-> 30 课不等于 30 个日历天。**第 1 周**必修 20 次、每次 25–55 分钟，按每周 9 次约 2.2 周，用 `开始 DXX 第 N 段` 一段一段学，顺序见 [第 1 周大纲](../lessons/week1-money-plumbing/00-outline.md#path)。**第 2–4 周**目前每课 1 次、45–60 分钟：短讲义 → `开始 DXX 对练` → 3 题验收（时长待实测）。零手写代码。
+> 30 课不等于 30 个日历天。**第 1 周**必修 20 次、每次 25–55 分钟，按每周 9 次约 2.2 周，用 `开始 DXX 第 N 段` 一段一段学，顺序见 [第 1 周大纲](../lessons/week1-money-plumbing/00-outline.md#path)。**第 2 周**同样必修 20 次、每次 35–55 分钟，顺序见 [第 2 周大纲](../lessons/week2-asset-pricing/00-outline.md#path)。**第 3–4 周**目前每课 1 次、45–60 分钟：短讲义 → `开始 DXX 对练` → 3 题验收（时长待实测）。零手写代码。
 > 路线逻辑：**先懂货币管道与利率锚 → 再懂三大资产定价与预期差 → 再建华尔街双层交易与风控系统 → 最后通过 4 场历史盲测与当下例程检验纪律**。
 
 ```text
@@ -24,14 +24,15 @@
 | [D06](../lessons/week1-money-plumbing/day06.md) | 套息交易与去杠杆反身性：杠杆与保证金、套息损益、加息与日元、反身性、2024-08 时间线 | `scenarios.d06_carry_choices`、`d06_yen_carry_trade`、`d06_deleveraging`、`d06_real_cases`、`d06_margin_account` | 算出自己账户的触线跌幅；说清被迫减仓怎样互相放大 |
 | [D07](../lessons/week1-money-plumbing/day07.md) | 宏观状态表 v0 + 首份概率预测：读数、对账、布里尔分数、基础概率 | `scenarios.d07_dashboard`、`d07_forecasts` + `journal/predictions.md` | 状态表 v0 + 4 条可证伪预测 |
 | [周末复习](../lessons/week1-money-plumbing/week1-review.md) | 第 1 周边学边练：诊断 → 按错题补漏 → 综合案例（必修 2 次）；+7 天做 10 题总自测 | `scenarios.w1_review_shock` | 全球美元流动图 + 必修诊断 9/11 + 错题重测表 |
-| **第 2 周** | **三大资产定价与预期差** · [大纲](../lessons/week2-asset-pricing/00-outline.md) | AI 角色：苏格拉底定价导师 | |
-| [D08](../lessons/week2-asset-pricing/day08.md) | 美股（上）：无风险利率、股权风险溢价（ERP）与现金流久期敏感度 | `tools.pricing dcf` | 近期价值股 vs 远期成长股利率敏感度对比 |
-| [D09](../lessons/week2-asset-pricing/day09.md) | 美股（下）：市值加权集中度、EPS 增长与估值扩张拆解、回购与被动资金 | `tools.pricing`（回报拆解） | 美股指数回报来源拆解与集中度风险笔记 |
-| [D10](../lessons/week2-asset-pricing/day10.md) | 黄金：10Y 实际利率（TIPS）、美元信用、央行购金与 2022 年后定价权重变化 | `tools.pricing corr --split 2022-01-01` + `tools.data DFII10` | 黄金定价机制切换实证结论 |
-| [D11](../lessons/week2-asset-pricing/day11.md) | BTC：全球流动性弹性、现货 ETF 资金流、减半周期与永续合约资金费率 | `tools.data --yf BTC-USD` | BTC 驱动因子与杠杆拥挤度观测清单 |
-| [D12](../lessons/week2-asset-pricing/day12.md) | 预期差与仓位拥挤度（华尔街核心课）：Priced-in、事件催化与止损踩踏 | `tools.pricing surprise` | 判断「利好兑现反跌」与「利空出尽反涨」的框架 |
-| [D13](../lessons/week2-asset-pricing/day13.md) | 跨资产宏观状态与动态相关性：增长×通胀×流动性状态表 + 60 日滚动相关性 | `tools.pricing corr` | 压力期跨资产相关性收敛实证与状态矩阵 |
-| [D14](../lessons/week2-asset-pricing/day14.md) | 第 2 周复盘：预测校准打分 + 检验课程工作假设 + 周度宏观状态评分表 v1 | `tools.pricing regime` + `tools.risk brier` | 输出本周总风险预算档位（100%/70%/40%/20%） |
+| **第 2 周** | **三大资产定价与预期差** · [大纲](../lessons/week2-asset-pricing/00-outline.md) · [便携提示词](../lessons/week2-asset-pricing/roleplay-prompts.md) · [假设总账](../lessons/week2-asset-pricing/hypotheses.md) | AI 角色：苏格拉底定价导师 | |
+| [D08](../lessons/week2-asset-pricing/day08.md) | 美股（上）：从利润到 PE、贴现率的两个零件、现金流久期、反推隐含增长 | `scenarios.d08_share_value`、`d08_discount_rate`、`d08_real_cases` + `tools.pricing dcf` | 看到 PE 能反推「假设了多少增长」 |
+| [D09](../lessons/week2-asset-pricing/day09.md) | 美股（下）：盈利与估值拆分、回购、市值加权集中度与宽度 | `scenarios.d09_return_split`、`d09_index_weight`、`d09_real_cases` | 一张自己指数基金的成分账 |
+| [D10](../lessons/week2-asset-pricing/day10.md) | 黄金：实际利率与机会成本、水平与变化、第一次事件检验、央行与 ETF 买家 | `scenarios.d10_opportunity_cost`、`d10_real_cases` + `tools.pricing event` | 一套可重复用的六步检验 |
+| [D11](../lessons/week2-asset-pricing/day11.md) | BTC：边际定价、减半样本、现货 ETF 管道、资金费率、流动性检验 | `scenarios.d11_marginal_price`、`d11_funding`、`d11_real_cases` | 能算出杠杆多头每月付多少钱 |
+| [D12](../lessons/week2-asset-pricing/day12.md) | 预期差与拥挤：概率加权、数据方向、302 次财报、拥挤与抢跑预期 | `scenarios.d12_expectations`、`d12_crowding`、`d12_real_cases` + `tools.pricing surprise` | 一张事件前检查卡 |
+| [D13](../lessons/week2-asset-pricing/day13.md) | 分散与相关性：三笔 1R、一起跌不等于相关性高、宏观状态表的用法 | `scenarios.d13_portfolio_risk`、`d13_real_cases` + `tools.pricing corr` | 组合体检：风险在谁身上 |
+| [D14](../lessons/week2-asset-pricing/day14.md) | 检验假设与评分表 v1：布里尔打分、自己设计检验、写死的阈值 | `scenarios.d14_hypothesis_tests`、`d14_scorecard` + `tools.risk brier` | 周度评分表 v1（100% / 70% / 40% / 20%）+ 第 2 轮预测 |
+| [周末复习](../lessons/week2-asset-pricing/week2-review.md) | 第 2 周边学边练：诊断 → 综合案例 → 给说法贴标签（必修 2 次）；+7 天做 10 题总自测 | `scenarios.w2_review_shock` | 诊断 10/12 + 错题重测表 |
 | **第 3 周** | **华尔街双层交易与风控系统** · [大纲](../lessons/week3-trading-toolkit/00-outline.md) | AI 角色：投委会反方质询官与回测审计员 | |
 | [D15](../lessons/week3-trading-toolkit/day15.md) | 交易工具选型：ETF（SPY/QQQ/GLD/IBIT）、期货、现货与永续合约边界 | 对练对比与质询 | 选定美股/黄金/BTC 三大标的的新手友好交易工具 |
 | [D16](../lessons/week3-trading-toolkit/day16.md) | 市场微结构与真实交易成本：买卖价差、滑点、跳空时段止损单成交偏差 | 成本与滑点敏感度核算 | 三大标的往返真实摩擦成本清单 |
