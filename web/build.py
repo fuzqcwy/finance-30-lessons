@@ -136,6 +136,7 @@ def build(out: Path = OUT) -> int:
         if name == "lessons/core-path.md":
             text = fill_core_path(text, lessons)
         text = demote(text)
+        text = re.sub(r"^(!\[[^\]]*\]\(([^)]*charts/[^)]*\.svg)\))$", r"[\1](\2)", text, flags=re.M)  # 手机上点图看大图
         if name.startswith("lessons/"):
             text = f"{text.rstrip()}\n\n[在 GitHub 上看这一页]({repo}/blob/main/{name}) · [这里有错或没看懂]({repo}/issues/new/choose)\n{{ .page-source }}\n"
         if page.name == "01-debrief.md":

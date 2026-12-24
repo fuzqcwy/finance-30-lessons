@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" role="img" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<title>买一样多的钱，不等于冒一样多的风险</title>
+<rect width="720" height="270" fill="#ffffff"/>
+<text x="24.0" y="32.0" text-anchor="start" font-size="20.4" fill="#191919" font-weight="600">买一样多的钱，不等于冒一样多的风险</text>
+<text x="24.0" y="256.0" text-anchor="start" font-size="11" fill="#666666" font-weight="400">2026-12-18 收盘，止损放在 2 倍 ATR。来源：yfinance；scenarios.d18_real_cases</text>
+<text x="24.0" y="66.0" text-anchor="start" font-size="15.6" fill="#191919" font-weight="600">各买 30,000 美元，会亏多少</text>
+<text x="60.0" y="106.5" text-anchor="end" font-size="15.6" fill="#191919" font-weight="400">SPY</text>
+<path d="M70.0,92.0h47.1q4.0,0 4.0,4.0v12.0q0,4.0 -4.0,4.0h-47.1z" fill="#f47230"/>
+<text x="129.1" y="106.5" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">997</text>
+<text x="60.0" y="144.5" text-anchor="end" font-size="15.6" fill="#191919" font-weight="400">GLD</text>
+<path d="M70.0,130.0h61.8q4.0,0 4.0,4.0v12.0q0,4.0 -4.0,4.0h-61.8z" fill="#f47230"/>
+<text x="143.8" y="144.5" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">1,284</text>
+<text x="60.0" y="182.5" text-anchor="end" font-size="15.6" fill="#191919" font-weight="400">IBIT</text>
+<path d="M70.0,168.0h193.2q4.0,0 4.0,4.0v12.0q0,4.0 -4.0,4.0h-193.2z" fill="#f47230"/>
+<text x="275.2" y="182.5" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">3,846</text>
+<line x1="70.0" y1="84.0" x2="70.0" y2="196.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="384.0" y="66.0" text-anchor="start" font-size="15.6" fill="#191919" font-weight="600">都只愿意亏 1,000 美元，能买多少</text>
+<text x="420.0" y="106.5" text-anchor="end" font-size="15.6" fill="#191919" font-weight="400">SPY</text>
+<path d="M430.0,92.0h190.1q4.0,0 4.0,4.0v12.0q0,4.0 -4.0,4.0h-190.1z" fill="#257de0"/>
+<text x="632.1" y="106.5" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">30,082</text>
+<text x="420.0" y="144.5" text-anchor="end" font-size="15.6" fill="#191919" font-weight="400">GLD</text>
+<path d="M430.0,130.0h146.8q4.0,0 4.0,4.0v12.0q0,4.0 -4.0,4.0h-146.8z" fill="#257de0"/>
+<text x="588.8" y="144.5" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">23,372</text>
+<text x="420.0" y="182.5" text-anchor="end" font-size="15.6" fill="#191919" font-weight="400">IBIT</text>
+<path d="M430.0,168.0h46.3q4.0,0 4.0,4.0v12.0q0,4.0 -4.0,4.0h-46.3z" fill="#257de0"/>
+<text x="488.3" y="182.5" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">7,801</text>
+<line x1="430.0" y1="84.0" x2="430.0" y2="196.0" stroke="#c2c2c2" stroke-width="1"/>
+</svg>

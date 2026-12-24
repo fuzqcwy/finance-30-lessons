@@ -119,6 +119,8 @@ description: "Use when auditing, restructuring or enriching one day's study mate
 
 **Mermaid**：只用 `flowchart` 和 `sequenceDiagram`；≤ 12 个节点；中文标签加引号；图后紧跟「> 读图要点：…」，手机版看不到图时只读它也能明白。分层用 `TB` + `subgraph`，资金流用 `sequenceDiagram`，会不会变用判定树，待检验因果用虚线。T 账继续用 ASCII。公式写成普通文字，不用 LaTeX（手机版不渲染）。
 
+**数据图**：用 `tools/charts.py` 从场景脚本已有的数字生成 SVG，不手填数据；标题直接写结论，所以图要放在「先猜」的答案之后；图后同样紧跟「> **读图要点**：…」。改完运行 `uv run python -m tools.charts` 和 `tests/test_charts.py`，再打开图看一眼有没有重叠。
+
 **demo**（学习者不写代码，AI 后台跑）：
 
 - `scenarios/dXX_<主题>.py`，一个 demo 只证明一个结论，docstring 写明对应模块、命令、单位、「示例数字」或数据来源。

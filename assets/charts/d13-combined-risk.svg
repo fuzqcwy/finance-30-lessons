@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<title>三笔各冒 1R，合起来是几 R，要看它们像不像</title>
+<rect width="720" height="420" fill="#ffffff"/>
+<text x="24.0" y="32.0" text-anchor="start" font-size="20.4" fill="#191919" font-weight="600">三笔各冒 1R，合起来是几 R，要看它们像不像</text>
+<text x="24.0" y="406.0" text-anchor="start" font-size="11" fill="#666666" font-weight="400">示例：两两相关性相同。计算：scenarios.d13_portfolio_risk.combined</text>
+<line x1="70.0" y1="340.0" x2="640.0" y2="340.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="62.0" y="344.0" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">0R</text>
+<line x1="70.0" y1="266.9" x2="640.0" y2="266.9" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="270.9" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">1R</text>
+<line x1="70.0" y1="193.7" x2="640.0" y2="193.7" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="197.7" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">2R</text>
+<line x1="70.0" y1="120.6" x2="640.0" y2="120.6" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="124.6" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">3R</text>
+<text x="70.0" y="359.0" text-anchor="middle" font-size="14.4" fill="#666666" font-weight="400">0</text>
+<text x="184.0" y="359.0" text-anchor="middle" font-size="14.4" fill="#666666" font-weight="400">0.2</text>
+<text x="298.0" y="359.0" text-anchor="middle" font-size="14.4" fill="#666666" font-weight="400">0.4</text>
+<text x="412.0" y="359.0" text-anchor="middle" font-size="14.4" fill="#666666" font-weight="400">0.6</text>
+<text x="526.0" y="359.0" text-anchor="middle" font-size="14.4" fill="#666666" font-weight="400">0.8</text>
+<text x="640.0" y="359.0" text-anchor="middle" font-size="14.4" fill="#666666" font-weight="400">1</text>
+<text x="70.0" y="72.0" text-anchor="start" font-size="14.4" fill="#666666" font-weight="400">合起来的风险</text>
+<text x="640.0" y="378.0" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">两两相关性</text>
+<line x1="70.0" y1="120.6" x2="640.0" y2="120.6" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="76.0" y="112.6" text-anchor="start" font-size="14.4" fill="#666666" font-weight="400">直接相加：3R</text>
+<path d="M70.0,213.3L81.4,210.8L92.8,208.3L104.2,205.9L115.6,203.6L127.0,201.2L138.4,198.9L149.8,196.7L161.2,194.4L172.6,192.3L184.0,190.1L195.4,188.0L206.8,185.9L218.2,183.8L229.6,181.8L241.0,179.8L252.4,177.8L263.8,175.8L275.2,173.9L286.6,171.9L298.0,170.0L309.4,168.2L320.8,166.3L332.2,164.5L343.6,162.6L355.0,160.8L366.4,159.1L377.8,157.3L389.2,155.5L400.6,153.8L412.0,152.1L423.4,150.4L434.8,148.7L446.2,147.0L457.6,145.4L469.0,143.7L480.4,142.1L491.8,140.5L503.2,138.9L514.6,137.3L526.0,135.7L537.4,134.2L548.8,132.6L560.2,131.1L571.6,129.5L583.0,128.0L594.4,126.5L605.8,125.0L617.2,123.5L628.6,122.0L640.0,120.6" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70.0" cy="213.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="80.0" y="235.3" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">1.73R</text>
+<circle cx="355.0" cy="160.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="355.0" y="186.8" text-anchor="middle" font-size="15.6" fill="#191919" font-weight="400">2.45R</text>
+<circle cx="640.0" cy="120.6" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="640.0" y="146.6" text-anchor="end" font-size="15.6" fill="#191919" font-weight="400">3.00R</text>
+</svg>

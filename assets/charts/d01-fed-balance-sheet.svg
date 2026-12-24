@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<title>四年里总资产少了 1.8 万亿，准备金几乎没动</title>
+<rect width="720" height="400" fill="#ffffff"/>
+<text x="24.0" y="32.0" text-anchor="start" font-size="20.4" fill="#191919" font-weight="600">四年里总资产少了 1.8 万亿，准备金几乎没动</text>
+<text x="24.0" y="386.0" text-anchor="start" font-size="11" fill="#666666" font-weight="400">单位：万亿美元，周三时点值。来源：FRED，美联储 H.4.1，2026-12-23 拉取；scenarios.d01_fed_h41</text>
+<rect x="24.0" y="52.0" width="12" height="12" rx="3" fill="#84b9f3"/>
+<text x="42.0" y="62.0" text-anchor="start" font-size="15.6" fill="#666666" font-weight="400">2022-12-28</text>
+<rect x="153.6" y="52.0" width="12" height="12" rx="3" fill="#1b64be"/>
+<text x="171.6" y="62.0" text-anchor="start" font-size="15.6" fill="#666666" font-weight="400">2026-12-16</text>
+<text x="110.0" y="110.0" text-anchor="end" font-size="15.6" fill="#191919" font-weight="400">总资产</text>
+<path d="M120.0,86.0h493.2q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-493.2z" fill="#84b9f3"/>
+<text x="625.2" y="99.5" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">8.55</text>
+<path d="M120.0,106.0h388.4q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-388.4z" fill="#1b64be"/>
+<text x="520.4" y="119.5" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">6.75</text>
+<text x="110.0" y="166.0" text-anchor="end" font-size="15.6" fill="#191919" font-weight="400">准备金</text>
+<path d="M120.0,142.0h169.2q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-169.2z" fill="#84b9f3"/>
+<text x="301.2" y="155.5" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">2.98</text>
+<path d="M120.0,162.0h165.7q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-165.7z" fill="#1b64be"/>
+<text x="297.7" y="175.5" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">2.92</text>
+<text x="110.0" y="222.0" text-anchor="end" font-size="15.6" fill="#191919" font-weight="400">现钞</text>
+<path d="M120.0,198.0h130.2q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-130.2z" fill="#84b9f3"/>
+<text x="262.2" y="211.5" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">2.31</text>
+<path d="M120.0,218.0h142.9q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-142.9z" fill="#1b64be"/>
+<text x="274.9" y="231.5" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">2.53</text>
+<text x="110.0" y="278.0" text-anchor="end" font-size="15.6" fill="#191919" font-weight="400">TGA</text>
+<path d="M120.0,254.0h19.8q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-19.8z" fill="#84b9f3"/>
+<text x="151.8" y="267.5" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">0.41</text>
+<path d="M120.0,274.0h49.7q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-49.7z" fill="#1b64be"/>
+<text x="181.7" y="287.5" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">0.92</text>
+<text x="110.0" y="334.0" text-anchor="end" font-size="15.6" fill="#191919" font-weight="400">ON RRP</text>
+<path d="M120.0,310.0h129.3q4.0,0 4.0,4.0v10.0q0,4.0 -4.0,4.0h-129.3z" fill="#84b9f3"/>
+<text x="261.3" y="323.5" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">2.29</text>
+<path d="M120.0,330.0h0.0q0.6,0 0.6,0.6v16.9q0,0.6 -0.6,0.6h-0.0z" fill="#1b64be"/>
+<text x="128.6" y="343.5" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">0.01</text>
+<line x1="120.0" y1="78.0" x2="120.0" y2="356.0" stroke="#c2c2c2" stroke-width="1"/>
+</svg>

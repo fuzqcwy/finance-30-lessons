@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<title>方向常常对，幅度完全对不上</title>
+<rect width="720" height="440" fill="#ffffff"/>
+<text x="24.0" y="32.0" text-anchor="start" font-size="20.4" fill="#191919" font-weight="600">方向常常对，幅度完全对不上</text>
+<text x="24.0" y="426.0" text-anchor="start" font-size="11" fill="#666666" font-weight="400">2026 年到 12-18；2021、2023 年实际利率几乎没动，未画。来源：FRED DFII10、yfinance GLD；scenarios.d10_real_cases</text>
+<line x1="70.0" y1="356.0" x2="660.0" y2="356.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="360.0" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">−40%</text>
+<line x1="70.0" y1="312.7" x2="660.0" y2="312.7" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="316.7" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">−20%</text>
+<line x1="70.0" y1="269.3" x2="660.0" y2="269.3" stroke="#c2c2c2" stroke-width="1"/>
+<text x="62.0" y="273.3" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">0%</text>
+<line x1="70.0" y1="226.0" x2="660.0" y2="226.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="230.0" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">20%</text>
+<line x1="70.0" y1="182.7" x2="660.0" y2="182.7" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="186.7" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">40%</text>
+<line x1="70.0" y1="139.3" x2="660.0" y2="139.3" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="143.3" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">60%</text>
+<line x1="70.0" y1="96.0" x2="660.0" y2="96.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="100.0" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">80%</text>
+<text x="135.6" y="375.0" text-anchor="middle" font-size="14.4" fill="#666666" font-weight="400">−1</text>
+<text x="266.7" y="375.0" text-anchor="middle" font-size="14.4" fill="#666666" font-weight="400">0</text>
+<text x="397.8" y="375.0" text-anchor="middle" font-size="14.4" fill="#666666" font-weight="400">+1</text>
+<text x="528.9" y="375.0" text-anchor="middle" font-size="14.4" fill="#666666" font-weight="400">+2</text>
+<text x="660.0" y="375.0" text-anchor="middle" font-size="14.4" fill="#666666" font-weight="400">+3</text>
+<text x="70.0" y="84.0" text-anchor="start" font-size="14.4" fill="#666666" font-weight="400">GLD 全年涨跌</text>
+<text x="660.0" y="394.0" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">实际利率一年的变化（百分点）</text>
+<line x1="266.7" y1="96.0" x2="266.7" y2="356.0" stroke="#c2c2c2" stroke-width="1"/>
+<circle cx="459.4" cy="330.6" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="470.4" y="334.6" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">2013</text>
+<circle cx="337.5" cy="273.5" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="348.5" y="277.5" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">2018</text>
+<circle cx="157.8" cy="230.6" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="168.8" y="234.6" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">2019</text>
+<circle cx="108.0" cy="215.6" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="119.0" y="219.6" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">2020</text>
+<circle cx="610.2" cy="271.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="621.2" y="275.1" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">2022</text>
+<circle cx="334.8" cy="211.5" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="345.8" y="215.5" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">2024</text>
+<circle cx="226.0" cy="131.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="237.0" y="135.3" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">2025</text>
+<circle cx="386.0" cy="303.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="397.0" y="307.4" text-anchor="start" font-size="15.6" fill="#191919" font-weight="400">2026</text>
+<rect x="24.0" y="52.0" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="42.0" y="62.0" text-anchor="start" font-size="15.6" fill="#666666" font-weight="400">和道理一致：利率升金价跌，或相反</text>
+<rect x="309.6" y="52.0" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="327.6" y="62.0" text-anchor="start" font-size="15.6" fill="#666666" font-weight="400">不一致</text>
+</svg>

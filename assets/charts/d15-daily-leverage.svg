@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<title>指数都涨 5%，三倍基金走出两个结果</title>
+<rect width="720" height="400" fill="#ffffff"/>
+<text x="24.0" y="32.0" text-anchor="start" font-size="20.4" fill="#191919" font-weight="600">指数都涨 5%，三倍基金走出两个结果</text>
+<text x="24.0" y="386.0" text-anchor="start" font-size="11" fill="#666666" font-weight="400">示例：20 个交易日，从 100 开始，不计费用。计算：scenarios.d15_vehicles</text>
+<line x1="60.0" y1="316.0" x2="280.0" y2="316.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="52.0" y="320.0" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">95</text>
+<line x1="60.0" y1="272.8" x2="280.0" y2="272.8" stroke="#e7e7e7" stroke-width="1"/>
+<text x="52.0" y="276.8" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">100</text>
+<line x1="60.0" y1="229.6" x2="280.0" y2="229.6" stroke="#e7e7e7" stroke-width="1"/>
+<text x="52.0" y="233.6" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">105</text>
+<line x1="60.0" y1="186.4" x2="280.0" y2="186.4" stroke="#e7e7e7" stroke-width="1"/>
+<text x="52.0" y="190.4" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">110</text>
+<line x1="60.0" y1="143.2" x2="280.0" y2="143.2" stroke="#e7e7e7" stroke-width="1"/>
+<text x="52.0" y="147.2" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">115</text>
+<line x1="60.0" y1="100.0" x2="280.0" y2="100.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="52.0" y="104.0" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">120</text>
+<text x="60.0" y="335.0" text-anchor="middle" font-size="14.4" fill="#666666" font-weight="400">0</text>
+<text x="170.0" y="335.0" text-anchor="middle" font-size="14.4" fill="#666666" font-weight="400">10 天</text>
+<text x="280.0" y="335.0" text-anchor="middle" font-size="14.4" fill="#666666" font-weight="400">20 天</text>
+<text x="60.0" y="82.0" text-anchor="start" font-size="15.6" fill="#191919" font-weight="600">来回震荡</text>
+<path d="M60.0,272.8L71.0,182.1L82.0,276.6L93.0,186.3L104.0,280.4L115.0,190.5L126.0,284.1L137.0,194.6L148.0,287.9L159.0,198.8L170.0,291.6L181.0,202.9L192.0,295.3L203.0,207.0L214.0,299.0L225.0,211.1L236.0,302.7L247.0,215.1L258.0,306.4L269.0,219.2L280.0,200.4" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="286.0" y="200.4" text-anchor="start" font-size="14.4" fill="#191919" font-weight="400">三倍 8.4%</text>
+<path d="M60.0,272.8L71.0,242.6L82.0,272.1L93.0,241.8L104.0,271.3L115.0,241.0L126.0,270.6L137.0,240.3L148.0,269.9L159.0,239.5L170.0,269.1L181.0,238.8L192.0,268.4L203.0,238.0L214.0,267.7L225.0,237.3L236.0,266.9L247.0,236.5L258.0,266.2L269.0,235.7L280.0,229.6" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="286.0" y="239.6" text-anchor="start" font-size="14.4" fill="#191919" font-weight="400">指数 5.0%</text>
+<line x1="400.0" y1="316.0" x2="620.0" y2="316.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="392.0" y="320.0" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">95</text>
+<line x1="400.0" y1="272.8" x2="620.0" y2="272.8" stroke="#e7e7e7" stroke-width="1"/>
+<text x="392.0" y="276.8" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">100</text>
+<line x1="400.0" y1="229.6" x2="620.0" y2="229.6" stroke="#e7e7e7" stroke-width="1"/>
+<text x="392.0" y="233.6" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">105</text>
+<line x1="400.0" y1="186.4" x2="620.0" y2="186.4" stroke="#e7e7e7" stroke-width="1"/>
+<text x="392.0" y="190.4" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">110</text>
+<line x1="400.0" y1="143.2" x2="620.0" y2="143.2" stroke="#e7e7e7" stroke-width="1"/>
+<text x="392.0" y="147.2" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">115</text>
+<line x1="400.0" y1="100.0" x2="620.0" y2="100.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="392.0" y="104.0" text-anchor="end" font-size="14.4" fill="#666666" font-weight="400">120</text>
+<text x="400.0" y="335.0" text-anchor="middle" font-size="14.4" fill="#666666" font-weight="400">0</text>
+<text x="510.0" y="335.0" text-anchor="middle" font-size="14.4" fill="#666666" font-weight="400">10 天</text>
+<text x="620.0" y="335.0" text-anchor="middle" font-size="14.4" fill="#666666" font-weight="400">20 天</text>
+<text x="400.0" y="82.0" text-anchor="start" font-size="15.6" fill="#191919" font-weight="600">匀速上涨</text>
+<path d="M400.0,272.8L411.0,266.5L422.0,260.1L433.0,253.7L444.0,247.2L455.0,240.7L466.0,234.1L477.0,227.5L488.0,220.8L499.0,214.1L510.0,207.4L521.0,200.6L532.0,193.7L543.0,186.8L554.0,179.8L565.0,172.8L576.0,165.7L587.0,158.6L598.0,151.5L609.0,144.2L620.0,137.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="626.0" y="137.0" text-anchor="start" font-size="14.4" fill="#191919" font-weight="400">三倍 15.7%</text>
+<path d="M400.0,272.8L411.0,270.7L422.0,268.6L433.0,266.5L444.0,264.3L455.0,262.2L466.0,260.1L477.0,257.9L488.0,255.8L499.0,253.6L510.0,251.5L521.0,249.3L532.0,247.1L543.0,245.0L554.0,242.8L565.0,240.6L576.0,238.4L587.0,236.2L598.0,234.0L609.0,231.8L620.0,229.6" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="626.0" y="239.6" text-anchor="start" font-size="14.4" fill="#191919" font-weight="400">指数 5.0%</text>
+</svg>
