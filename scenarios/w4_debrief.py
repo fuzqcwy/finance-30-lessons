@@ -32,6 +32,10 @@ PATH = {
 }
 TIER_DAYS = {"D23": {100: 11, 70: 33, 40: 8}, "D24": {100: 51, 70: 83, 40: 75}, "D25": {100: 5, 70: 25, 40: 14}, "D26": {100: 86, 70: 21}}  # 每档的交易日数
 
+# D25：USDJPY 两周跌 5% 以上（相隔 30 天内算同一次），1993-02 以来；之后 20 个交易日的 SPY。FRED DEXJPUS、yfinance，到 2026-12-18
+YEN = {"次数": 21, "20 天后更低": 6, "期间跌过 5%": 5}
+ANY_DAY_DROP = .166  # 随便一天，之后 20 个交易日里收盘跌过 5% 的比例
+
 
 def total(rule: str, skip: str | None = None) -> float:
     return sum(r for case, r in ACCOUNT_R[rule].items() if case != skip)
@@ -62,6 +66,23 @@ def live(case: str) -> dict[str, float]:
                                 run(market=replace(m, macro=m.macro * 0 + 1)), run(dip), run(early)), strict=True))
 
 
+def live_yen() -> tuple[dict[str, int], float]:
+    import pandas as pd
+
+    from scenarios import _w3 as w
+    from tools import data
+
+    spy, jpy = w.bars("SPY")["Close"], data.fred("DEXJPUS").dropna()
+    hit, starts, last = (jpy / jpy.shift(10) - 1).loc["1993-02-01":w.CUTOFF], [], None
+    for d in hit.index[hit <= -.05]:
+        if last is None or (d - last).days > 30:
+            starts.append(d)
+        last = d
+    path = pd.concat([spy.shift(-k) / spy - 1 for k in range(21)], axis=1).iloc[:-20]
+    got = path.iloc[[i for d in starts if (i := spy.index.searchsorted(d)) < len(path)]]
+    return dict(zip(YEN, (len(got), int((got.iloc[:, -1] < 0).sum()), int((got.min(axis=1) <= -.05).sum())), strict=True)), round(float((path.min(axis=1) <= -.05).mean()), 3)
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description="第 4 周复盘数字（剧透）")
     p.add_argument("case", type=str.upper, choices=list(RESULT))
@@ -72,6 +93,8 @@ def main(argv: list[str] | None = None) -> None:
         print("| 改法 | 写死的 | 重跑 |\n|---|---:|---:|")
         for k, v in got.items():
             print(f"| {k} | {ACCOUNT_R[k][a.case]:+.2f} | {v:+.2f} |")
+        if a.case == "D25":
+            print(f"\n日元急升：写死的 {YEN}、{ANY_DAY_DROP}；重跑 {live_yen()}")
         return
     plan, same, thirds, mdd, n, w = RESULT[a.case]
     print(f"### ① {a.case}：照计划执行\n\n{n} 笔，收益 {plan:+.2%}，最大回撤 {mdd:.2%}，平均仓位 {w:.0%}。同样少的仓位一直拿着 {same:+.2%}；三样各三分之一 {thirds:+.2%}。")
@@ -82,6 +105,9 @@ def main(argv: list[str] | None = None) -> None:
     print("\n### ③ 只改一条，账户 R 变成多少\n\n| 改法 | 账户 R |\n|---|---:|")
     for k, v in ACCOUNT_R.items():
         print(f"| {k} | {v[a.case]:+.2f} |")
+    if a.case == "D25":
+        n, down, drop = YEN.values()
+        print(f"\n### ④ 1993 年以来，日元两周急升 5% 以上共 {n} 次\n\n之后 20 个交易日 SPY 更低 {down} 次；期间跌过 5% 的 {drop} 次（{drop / n:.0%}），随便一天是 {ANY_DAY_DROP:.0%}。")
 
 
 if __name__ == "__main__":

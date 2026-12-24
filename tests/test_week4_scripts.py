@@ -34,6 +34,12 @@ def test_d27_overconfident_answers_lose_to_the_base_rate():
     assert .5 < d27_weekly.chance_to_show(.05, 16) < d27_weekly.chance_to_show(.05, 800)
 
 
+def test_yen_surges_are_not_a_reliable_warning_and_longer_windows_rise_more_often():
+    n, down, drop = w4_debrief.YEN.values()
+    assert down < n / 2 and drop / n < .3
+    assert all(list(v.values())[-1] >= max(list(v.values())[:-1]) for v in d27_weekly.UP.values())
+
+
 def test_d28_shares_add_up():
     for a, b, c, _ in d28_waiting.DAYS.values():
         assert a + b + c == pytest.approx(1, abs=.002)

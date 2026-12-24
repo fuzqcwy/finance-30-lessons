@@ -1,9 +1,12 @@
 """D27：每周例程要坚持多久，才看得出预测有没有长进。
 
 对应讲义：lessons/week4-live-practice/day27.md M2、M3；day27-extras/01
-运行：uv run python -m scenarios.d27_weekly
-① 是示例答卷；② 是模拟（固定种子）。基础概率来自 scenarios.d07_forecasts（2023-12 至 2026-12 的 156 周）和 scenarios.d14_scorecard。
+运行：uv run python -m scenarios.d27_weekly           # 离线可复现
+      uv run python -m scenarios.d27_weekly --live    # 从 yfinance 重算 ③
+① 是示例答卷；② 是模拟（固定种子）；③ 用全部历史（SPY 1993、GLD 2004、BTC 2014 起，到 2026-12-18，2026-12-24 计算）。基础概率来自 scenarios.d07_forecasts（2023-12 至 2026-12 的 156 周）和 scenarios.d14_scorecard。
 """
+
+import sys
 
 import numpy as np
 
@@ -14,6 +17,21 @@ from tools.risk import brier_score
 STAY = 1 - SWITCHES / (sum(HISTORY.values()) - 1)  # 下周仍是同一档的比例
 BASE = {"30Y 收益率更高": base_rate("30Y 美债收益率"), "USDJPY 更高": base_rate("USDJPY"), "GLD 更高": base_rate("黄金（GLD）"), "评分表不换档": STAY}
 SAMPLE = {"30Y 收益率更高": (.65, 0), "USDJPY 更高": (.60, 1), "GLD 更高": (.75, 0), "评分表不换档": (.75, 1)}  # 示例：（写的概率, 结果）
+
+# ③ 标的 → 几个交易日后更高的比例；分时段是 20 个交易日的（时段切法见 scenarios._w3）
+UP = {"SPY": {5: .586, 10: .616, 20: .652, 40: .692}, "GLD": {5: .551, 10: .554, 20: .551, 40: .573}, "BTC": {5: .538, 10: .548, 20: .549, 40: .577}}
+UP_BY_PERIOD = {"SPY": (.61, .65, .70, .67), "GLD": (.62, .45, .58), "BTC": (.63, .55, .51, .49)}
+
+
+def live() -> dict[str, object]:
+    from scenarios import _w3 as w
+
+    out: dict[str, object] = {}
+    for k in w.TICKERS:
+        c = w.bars(k)["Close"]
+        later = {h: (c.shift(-h) / c - 1).dropna() for h in (5, 10, 20, 40)}
+        out[k] = {h: round(float((x > 0).mean()), 3) for h, x in later.items()}, tuple(round(float((later[20].loc[a:b] > 0).mean()), 2) for _, a, b in w.PERIODS[k])
+    return out
 
 
 def chance_to_show(edge: float, n: int, paths: int = 20_000, seed: int = 0) -> float:
@@ -34,7 +52,10 @@ def main() -> None:
     print("\n### ② 真有本事的人，多久看得出来（每周 4 条，模拟）\n\n| 条数 | 约多久 | 每条比 50% 准 5 个点 | 准 10 个点 |\n|---:|---|---:|---:|")
     for n, t in ((16, "4 周"), (60, "15 周"), (208, "1 年"), (800, "近 4 年")):
         print(f"| {n} | {t} | {chance_to_show(.05, n):.0%} | {chance_to_show(.1, n):.0%} |")
+    print("\n### ③ 随便一天，之后更高的比例\n\n| 标的 | 5 个交易日 | 10 | 20 | 40 | 20 日，分时段 |\n|---|---:|---:|---:|---:|---|")
+    for k, v in UP.items():
+        print(f"| {k} | " + " | ".join(f"{x:.0%}" for x in v.values()) + " | " + "、".join(f"{x:.0%}" for x in UP_BY_PERIOD[k]) + " |")
 
 
 if __name__ == "__main__":
-    main()
+    print(live()) if "--live" in sys.argv else main()
