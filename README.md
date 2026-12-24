@@ -10,7 +10,7 @@
 
 | 你想 | 做什么 | 要装什么 |
 |---|---|---|
-| **先试 3 分钟** | 打开[在线版](https://OWNER.github.io/REPO/)，拖动首页的杠杆实验 | 不用 |
+| **先试 3 分钟** | 打开[在线版](https://OWNER.github.io/REPO/)，在首页猜一题，再拖动滑块验证 | 不用 |
 | **约 8 小时学到能用** | 走[核心路线](lessons/core-path.md)：11 次，学完有一份自己的一页计划 | 不用 |
 | **系统学完 30 课** | 看[课表](roadmap/30-day-plan.md)：必修 78 次，约 60 小时（讲义估时） | 第 4 周盲测需要装环境 |
 | **让 AI 一对一带你** | 按下面三步装好，对它说「开始 核心 第 1 次」 | git、uv、AI 助手 |
@@ -74,7 +74,7 @@ uv run python -m tools.replay cases                                    # 四场�
 uv run python -m scenarios.d14_scorecard --live                        # 每周宏观评分表
 ```
 
-最后四条会从 FRED 或 Yahoo Finance 拉数据。Yahoo 接口是非官方的，可能限流；拉不到就过一会儿再试。
+`tools.backtest`、`--live` 和盲测开场（`tools.replay start`）会从 FRED 或 Yahoo Finance 拉数据，其余不联网。Yahoo 接口是非官方的，可能限流；拉不到就过一会儿再试。
 
 </details>
 
