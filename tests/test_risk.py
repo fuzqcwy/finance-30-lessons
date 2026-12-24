@@ -1,5 +1,6 @@
 """tools.risk 集成测试：ATR、仓位计算、相关性折算缩仓、熔断校验、交易统计与 Brier 分数。"""
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -136,3 +137,24 @@ def test_breaker_unit_is_one_percent_of_the_account():
     assert risk.account_r([.007, .0038, .0026], [-1, -1, -1]) == pytest.approx(-1.34)
     with pytest.raises(ValueError):
         risk.account_r([.01], [-1, -1])
+
+
+def test_trade_stats_counts_discipline_on_every_row_and_never_assumes_blank_is_ok():
+    df = pd.DataFrame({"r_multiple": [1.0, -1.0, None, None], "followed_plan": ["yes", "no", "no", None]})
+    st = risk.trade_stats(df)
+    assert (st["count"], st["violation_count"], st["unfilled_count"]) == (2, 2, 1)  # 没有盈亏的违规也算，空白不算照做
+    assert st["compliance_rate"] == pytest.approx(1 / 3)
+    assert np.isnan(risk.trade_stats(pd.DataFrame({"r_multiple": [1.0]}))["compliance_rate"])
+
+
+def test_calibration_lines_put_each_forecast_in_one_bucket():
+    lines = risk.calibration_lines([(.3, 0), (.4, 1), (.6, 1), (.61, 0), (.9, 1)])
+    assert [x.split("：")[1].split(" 条")[0] for x in lines] == ["1", "2", "2"]
+
+
+def test_stats_cli_splits_by_mode(tmp_path, capsys):
+    p = tmp_path / "t.csv"
+    p.write_text("mode,r_multiple,followed_plan\nreplay_d23,1,yes\npaper,-1,\n")
+    assert risk.main(["stats", "--trades", str(p)]) == 0
+    out = capsys.readouterr().out
+    assert "**replay_d23**" in out and "**paper**" in out and "没填 1 行" in out

@@ -208,60 +208,32 @@ def check_circuit_breaker(
 
 
 def trade_stats(trades_df: pd.DataFrame) -> dict[str, float | int]:
-    """根据 journal/trades.csv 口径统计绩效与纪律指标。"""
-    if trades_df.empty or "r_multiple" not in trades_df.columns:
-        return {
-            "count": 0,
-            "win_rate": 0.0,
-            "avg_win_r": 0.0,
-            "avg_loss_r": 0.0,
-            "expectancy_r": 0.0,
-            "total_r": 0.0,
-            "max_consecutive_losses": 0,
-            "violation_count": 0,
-            "compliance_rate": 1.0,
-        }
+    """根据 journal/trades.csv 口径统计绩效与纪律指标。
 
-    r_vals = pd.to_numeric(trades_df["r_multiple"], errors="coerce").dropna()
+    盈亏只数有 r_multiple 的行；纪律数全部行，「空仓但违规」这种没有盈亏的行也算。
+    followed_plan 没填的单独计数，不当成「照做了」；一行都没填时遵守率是 nan。
+    """
+    has = lambda col: col in trades_df.columns and not trades_df.empty  # noqa: E731
+    r_vals = pd.to_numeric(trades_df["r_multiple"], errors="coerce").dropna() if has("r_multiple") else pd.Series(dtype=float)
+    flags = trades_df["followed_plan"].astype(str).str.strip().str.lower() if has("followed_plan") else pd.Series(dtype=str)
+    kept, broken = int(flags.isin(["yes", "true", "1", "是", "y"]).sum()), int(flags.isin(["no", "false", "0", "否", "n"]).sum())
     n = int(len(r_vals))
-    if n == 0:
-        return {
-            "count": 0,
-            "win_rate": 0.0,
-            "avg_win_r": 0.0,
-            "avg_loss_r": 0.0,
-            "expectancy_r": 0.0,
-            "total_r": 0.0,
-            "max_consecutive_losses": 0,
-            "violation_count": 0,
-            "compliance_rate": 1.0,
-        }
-
-    wins = r_vals[r_vals > 0]
-    losses = r_vals[r_vals <= 0]
+    wins, losses = r_vals[r_vals > 0], r_vals[r_vals <= 0]
     max_streak, cur = 0, 0
     for v in r_vals:
-        if v <= 0:
-            cur += 1
-            max_streak = max(max_streak, cur)
-        else:
-            cur = 0
-
-    violations = 0
-    if "followed_plan" in trades_df.columns:
-        flags = trades_df.loc[r_vals.index, "followed_plan"].astype(str).str.strip().str.lower()
-        violations = int(flags.isin(["no", "false", "0", "否", "n"]).sum())
-
+        cur = cur + 1 if v <= 0 else 0
+        max_streak = max(max_streak, cur)
     return {
         "count": n,
-        "win_rate": float(len(wins) / n),
+        "win_rate": float(len(wins) / n) if n else 0.0,
         "avg_win_r": float(wins.mean()) if len(wins) else 0.0,
         "avg_loss_r": float(losses.mean()) if len(losses) else 0.0,
-        "expectancy_r": float(r_vals.mean()),
+        "expectancy_r": float(r_vals.mean()) if n else 0.0,
         "total_r": float(r_vals.sum()),
         "max_consecutive_losses": max_streak,
-        "violation_count": violations,
-        "compliance_rate": float((n - violations) / n),
+        "violation_count": broken,
+        "unfilled_count": int(len(trades_df)) - kept - broken,
+        "compliance_rate": float(kept / (kept + broken)) if kept + broken else float("nan"),
     }
 
 
@@ -274,6 +246,16 @@ def brier_score(probs: list[float], outcomes: list[int]) -> float:
     if any(o not in (0, 1) for o in outcomes):
         raise ValueError("结果必须为 0 或 1")
     return float(sum((p - o) ** 2 for p, o in zip(probs, outcomes)) / len(probs))
+
+
+def calibration_lines(pairs: list[tuple[float, int]]) -> list[str]:
+    """按写下的概率分三档，看实际发生了多少。写的是「会涨」的概率，低于 50% 表示觉得会跌。"""
+    out = []
+    for name, lo, hi in (("40% 以下", 0.0, .4), ("40%–60%", .4, .6), ("60% 以上", .6, 1.01)):
+        got = [(p, o) for p, o in pairs if (lo <= p < hi if name != "40%–60%" else lo <= p <= hi) and not (name == "60% 以上" and p <= .6)]
+        if got:
+            out.append(f"{name}：{len(got)} 条，平均写 {sum(p for p, _ in got) / len(got):.0%}，实际发生 {sum(o for _, o in got) / len(got):.0%}")
+    return out
 
 
 def _parse_floats(text: str) -> list[float]:
@@ -338,11 +320,15 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "stats":
         df = pd.read_csv(args.trades)
-        st = trade_stats(df)
-        print("### 交易绩效与纪律统计\n")
-        print(f"- 交易笔数：{st['count']} | 胜率：{st['win_rate']:.1%} | 最大连亏：{st['max_consecutive_losses']} 笔")
-        print(f"- 平均盈利：{st['avg_win_r']:+.2f}R | 平均亏损：{st['avg_loss_r']:+.2f}R | 期望值：{st['expectancy_r']:+.2f}R")
-        print(f"- 累计净盈亏：{st['total_r']:+.2f}R | 计划遵守率：{st['compliance_rate']:.1%}（违规 {st['violation_count']} 次）")
+        print("### 交易绩效与纪律统计")
+        groups = {"全部": df} | ({str(m): g for m, g in df.groupby("mode")} if "mode" in df.columns and df["mode"].nunique() > 1 else {})
+        for name, g in groups.items():
+            st = trade_stats(g)
+            rate = "没有填写" if math.isnan(st["compliance_rate"]) else f"{st['compliance_rate']:.1%}"
+            print(f"\n**{name}**\n")
+            print(f"- 交易笔数：{st['count']} | 胜率：{st['win_rate']:.1%} | 最大连亏：{st['max_consecutive_losses']} 笔")
+            print(f"- 平均盈利：{st['avg_win_r']:+.2f}R | 平均亏损：{st['avg_loss_r']:+.2f}R | 期望值：{st['expectancy_r']:+.2f}R")
+            print(f"- 累计净盈亏：{st['total_r']:+.2f}R | 计划遵守率：{rate}（违规 {st['violation_count']} 次，没填 {st['unfilled_count']} 行）")
         return 0
 
     if args.cmd == "brier":
