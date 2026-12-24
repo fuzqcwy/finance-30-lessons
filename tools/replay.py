@@ -8,6 +8,7 @@
   uv run python -m tools.replay show D23
   uv run python -m tools.replay decide D23 --orders SPY=buy --probs SPY=0.6,GLD=0.5,BTC=0.4 --mood 4
   uv run python -m tools.replay finish D23 --recognized no --trades journal/trades.csv   # 走完才能揭晓
+  uv run python -m tools.replay whatif D25 --day 18 --orders SPY=buy   # 揭晓之后：那一站照冲动做会怎样
   uv run python -m tools.replay summary                          # D29：四场合计
   uv run python -m tools.replay today                            # D28：同一张表，用今天的真实数据
 
@@ -175,6 +176,7 @@ class Prediction:
     name: str
     prob: float
     outcome: int
+    note: str = ""
 
 
 @dataclass(frozen=True)
@@ -380,7 +382,7 @@ def play(market: Market, decisions: Iterable[Decision] | Policy, cfg: Config) ->
             if set(d.probs) != set(st.assets) or not all(0 < p < 1 for p in d.probs.values()):
                 raise ValueError(f"这一站要给出每个标的的概率（0 到 1 之间）：{'、'.join(st.assets)}")
             nxt = min(x for x in market.nodes if x > st.today)
-            st.predictions += [Prediction(st.day, k, p, int(_last(market.bars[k]["Close"], nxt) > _last(market.bars[k]["Close"], st.today)))
+            st.predictions += [Prediction(st.day, k, p, int(_last(market.bars[k]["Close"], nxt) > _last(market.bars[k]["Close"], st.today)), d.note)
                                for k, p in d.probs.items()]
         bad = _check(st, d)
         if bad and not d.force:
@@ -408,6 +410,38 @@ def play(market: Market, decisions: Iterable[Decision] | Policy, cfg: Config) ->
             _exit(st, p, st.today, _last(market.bars[p.name]["Close"], st.today), "window_end")
         st.equity[-1] = st.cash
     return st
+
+
+def stop_days(market: Market, decisions: list[Decision], cfg: Config) -> list[int]:
+    """走过的每一站是第几天（从 0 数）。"""
+    seen: list[int] = []
+    queue = iter(decisions)
+
+    def policy(st: State) -> Decision:
+        seen.append(st.day)
+        return next(queue)
+
+    play(market, policy, cfg)
+    return seen
+
+
+def whatif(market: Market, decisions: list[Decision], cfg: Config, day: int, orders: dict[str, str]) -> tuple[State, State]:
+    """第 day 天（从 0 数）之前按记录走；那一站只多做 orders；之后两边都照计划。返回（那一站也照计划, 那一站照冲动做）。"""
+    if day not in (stops := stop_days(market, decisions, cfg)):
+        raise ValueError(f"第 {day + 1} 天没有停，可选：{'、'.join(str(d + 1) for d in stops)}")
+
+    def run(extra: dict[str, str]) -> State:
+        queue = iter(decisions)
+
+        def policy(st: State) -> Decision:
+            if st.day < day:
+                return next(queue)
+            plan = follow_plan(st)
+            return replace(plan, orders=plan.orders | (extra if st.day == day else {}), probs=dict.fromkeys(st.assets, .5), force=True, note="假设")
+
+        return play(market, policy, cfg)
+
+    return run({}), run(orders)
 
 
 # ---------- 显示 ----------
@@ -476,6 +510,10 @@ def report(st: State) -> str:
     out += [f"- 违规，第 {v.day + 1} 天：{v.why}" for v in st.violations]
     out += ["", "| 标的 | 买入 | 卖出 | 怎么出的 | R | 照计划 |", "|---|---|---|---|---:|---|"]
     out += [f"| {t.name} | {t.entry_date:%Y-%m-%d} | {t.exit_date:%Y-%m-%d} | {REASONS[t.reason]} | {t.r:+.2f} | {_yes(t.followed)} |" for t in st.trades]
+    out += ["", "| 预测写于 | " + " | ".join(st.assets) + " | 备注 |", "|---|" + "---|" * (len(st.assets) + 1)]
+    for day in sorted({p.day for p in st.predictions}):
+        row = {p.name: p for p in st.predictions if p.day == day}
+        out.append(f"| 第 {day + 1} 天 | " + " | ".join(f"{row[k].prob:.0%} → {'涨' if row[k].outcome else '没涨'}" for k in st.assets) + f" | {next(iter(row.values())).note} |")
     return "\n".join(out)
 
 
@@ -556,7 +594,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     for name, text in (("cases", "列出四场（不写是哪段行情）"), ("summary", "四场合计（D29）"), ("today", "用今天的真实数据出同一张表（D28）")):
         sub.add_parser(name, help=text, parents=[common])
-    one = {n: sub.add_parser(n, help=t, parents=[common]) for n, t in (("start", "开始一场"), ("show", "看当前这一站"), ("decide", "写下决定，走到下一站"), ("finish", "走完之后揭晓"))}
+    one = {n: sub.add_parser(n, help=t, parents=[common]) for n, t in (("start", "开始一场"), ("show", "看当前这一站"), ("decide", "写下决定，走到下一站"), ("finish", "走完之后揭晓"),
+                                                                                    ("whatif", "揭晓之后：某一站照冲动做会怎样，不改正式记录"))}
     for q in one.values():
         q.add_argument("case", type=str.upper, choices=list(_CASES))
     one["start"].add_argument("--cap", type=float, required=True, help="计划第 4 节：全部止损直接相加的上限，如 0.03")
@@ -568,6 +607,8 @@ def main(argv: list[str] | None = None) -> int:
     one["decide"].add_argument("--note", default="", help="一句话理由")
     one["finish"].add_argument("--recognized", choices=["yes", "no"], required=True, help="揭晓之前先回答：认出这段行情了吗")
     one["finish"].add_argument("--trades", type=Path, default=None, help="把成交写进这份 trades.csv")
+    one["whatif"].add_argument("--day", type=int, required=True, help="第几天（屏幕上的数字）")
+    one["whatif"].add_argument("--orders", required=True, help="那一站想做的动作，如 SPY=buy")
     a = p.parse_args(argv)
 
     if a.cmd == "cases":
@@ -607,6 +648,19 @@ def main(argv: list[str] | None = None) -> int:
             print(e, file=sys.stderr)
             return 1
         save_session(path, a.case, cfg, [*decisions, d], seen)
+    if a.cmd == "whatif":
+        if not st.finished or seen is None:
+            print("先走完并揭晓这一场", file=sys.stderr)
+            return 1
+        try:
+            pair = whatif(market, decisions, cfg, a.day - 1, _pairs(a.orders, str.lower))
+        except ValueError as e:
+            print(e, file=sys.stderr)
+            return 1
+        print(f"第 {a.day} 天之前按你的记录走，之后都照计划，只差这一站：\n\n| | 账户 R | 最差一笔 | 最大回撤 |\n|---|---:|---:|---:|")
+        for name, x in zip(("这一站也照计划", "这一站照冲动做"), map(summarize, pair), strict=True):
+            print(f"| {name} | {x['account_r']:+.2f} | {x['worst_r']:+.2f}R | {x['mdd']:.2%} |")
+        return 0
     if a.cmd == "finish":
         if not st.finished:
             print("还没走完，不能揭晓", file=sys.stderr)

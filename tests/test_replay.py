@@ -203,3 +203,32 @@ def test_journal_header_matches_the_repo_file():
 
     head = (Path(__file__).parent.parent / "journal/trades.csv").read_text().splitlines()[0]
     assert head == ",".join(replay.TRADE_COLUMNS)
+
+
+def test_whatif_changes_only_the_chosen_stop(market):
+    """「照冲动做一遍」：那一站之前和原来一样，那一站加上动作，之后两边都照计划。"""
+    st = replay.play(market, _skip_all, CFG)
+    stops = [d for d in replay.stop_days(market, st.decisions, CFG)]
+    assert stops[0] == 0
+    base, alt = replay.whatif(market, st.decisions, CFG, stops[1], {"SPY": "buy"})
+    assert base.decisions[0] == alt.decisions[0] == st.decisions[0]
+    first = market.days[stops[1]]
+    assert not [t for t in base.trades + alt.trades if t.entry_date <= first]
+    assert any(t.name == "SPY" and t.entry_date > first for t in alt.trades)
+    with pytest.raises(ValueError, match="没有停"):
+        replay.whatif(market, st.decisions, CFG, stops[1] + 1 if stops[1] + 1 not in stops else stops[1] + 2, {"SPY": "buy"})
+
+
+def test_whatif_cli_needs_a_finished_case_and_the_report_lists_predictions(csv_dir, tmp_path, capsys):
+    ses, m = tmp_path / "ses", replay.load_market("D23", csv_dir)
+    base = ["--csv-dir", str(csv_dir), "--sessions", str(ses)]
+    replay.save_session(ses / "D23.json", "D23", CFG, [])
+    assert replay.main(["whatif", "D23", "--day", "1", "--orders", "SPY=buy", *base]) == 1  # 没走完就不能看后面
+    st = replay.play(m, lambda v: replace(_skip_all(v), note="SPY G"), CFG)
+    replay.save_session(ses / "D23.json", "D23", CFG, st.decisions, "no")
+    before = (ses / "D23.json").read_text()
+    assert replay.main(["whatif", "D23", "--day", "1", "--orders", "SPY=buy", *base]) == 0
+    assert "照冲动做" in capsys.readouterr().out and (ses / "D23.json").read_text() == before  # 不改正式记录
+    assert replay.main(["finish", "D23", "--recognized", "no", *base]) == 0
+    out = capsys.readouterr().out
+    assert "| 第 1 天 | 60% " in out and "SPY G" in out
