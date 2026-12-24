@@ -1,0 +1,35 @@
+name: 学习反馈
+description: 我学了某一段，想告诉你哪里顺、哪里卡住
+title: "[反馈] D"
+labels: ["学习反馈"]
+body:
+  - type: markdown
+    attributes:
+      value: 这是对我们最有用的一种 issue。请不要写账户号码、持仓金额等个人信息；第 4 周的盲测，也请不要写出你认为是哪段历史。
+  - type: input
+    id: session
+    attributes: { label: 学的是哪一段, placeholder: "例如：核心第 3 次，或 D18 第 1 段" }
+    validations: { required: true }
+  - type: dropdown
+    id: how
+    attributes:
+      label: 怎么学的
+      options: [网站, AI 助手带学, 只读讲义]
+    validations: { required: true }
+  - type: input
+    id: minutes
+    attributes: { label: 实际用了多少分钟, placeholder: "例如：55" }
+    validations: { required: true }
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: 有多难
+      options: ["1 太简单", "2 偏简单", "3 刚好", "4 偏难", "5 跟不上"]
+    validations: { required: true }
+  - type: textarea
+    id: stuck
+    attributes: { label: 卡在哪一句，或哪一题, description: 直接复制原文最好。没有就写「没有」。 }
+    validations: { required: true }
+  - type: textarea
+    id: retell
+    attributes: { label: 用一两句话讲讲你学到了什么（选填）, description: 讲得和我们想的不一样，说明是我们没讲清楚。 }

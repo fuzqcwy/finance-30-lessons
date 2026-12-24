@@ -1,0 +1,21 @@
+name: 内容纠错
+description: 事实、数字、公式、题目答案或链接有错
+title: "[纠错] D"
+labels: ["内容纠错"]
+body:
+  - type: input
+    id: where
+    attributes: { label: 在哪里, placeholder: "例如：D06 M2 第 2.2 节，或题目 d18-3-2" }
+    validations: { required: true }
+  - type: textarea
+    id: wrong
+    attributes: { label: 原文是什么 }
+    validations: { required: true }
+  - type: textarea
+    id: right
+    attributes: { label: 你认为应该是什么, description: 算式请写全。第 4 周的盲测内容，不要在标题里写出日期或事件名。 }
+    validations: { required: true }
+  - type: textarea
+    id: source
+    attributes: { label: 依据, description: 优先给官方或原始来源的链接。不确定也可以提，写「不确定」就行。 }
+    validations: { required: true }
