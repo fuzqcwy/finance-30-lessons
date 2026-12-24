@@ -63,3 +63,13 @@ def test_main_empty_window_fails_loudly(monkeypatch, capsys):
 def test_main_rejects_bad_date():
     with pytest.raises(SystemExit):
         data.main(["DEXJPUS", "--start", "not-a-date"])
+
+
+def test_cache_is_kept_separately_for_non_default_period(monkeypatch, tmp_path):
+    """默认 5 年缓存新鲜时，要 10 年的调用不能静默拿到 5 年数据。"""
+    monkeypatch.setattr(data, "CACHE_DIR", tmp_path)
+    (tmp_path / "yf_GC_F.csv").write_text("date,GC=F\n2021-12-20,1800\n", encoding="utf-8")
+    (tmp_path / "yf_GC_F_10y.csv").write_text("date,GC=F\n2016-12-23,1130\n2021-12-20,1800\n", encoding="utf-8")
+    assert len(data.yf_close("GC=F")) == 1
+    long = data.yf_close("GC=F", period="10y")
+    assert str(long.index[0].date()) == "2016-12-23" and long.name == "GC=F"

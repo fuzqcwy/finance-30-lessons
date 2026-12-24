@@ -31,6 +31,7 @@ CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "cache"
 PLOT_DIR = CACHE_DIR.parent / "plots"
 FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}"
 DEFAULT_MAX_AGE_HOURS = 12
+DEFAULT_YF_PERIOD = "5y"
 
 
 def parse_fred_csv(text: str, series: str) -> pd.Series:
@@ -82,8 +83,9 @@ def fred(series: str, max_age_hours: float = DEFAULT_MAX_AGE_HOURS) -> pd.Series
     return parse_fred_csv(path.read_text(encoding="utf-8"), series)
 
 
-def yf_close(ticker: str, period: str = "5y", max_age_hours: float = DEFAULT_MAX_AGE_HOURS) -> pd.Series:
-    path = _cache_path(f"yf_{ticker}")
+def yf_close(ticker: str, period: str = DEFAULT_YF_PERIOD, max_age_hours: float = DEFAULT_MAX_AGE_HOURS) -> pd.Series:
+    # 默认跨度沿用旧文件名；其他跨度单独缓存，避免要 10 年却拿到 5 年
+    path = _cache_path(f"yf_{ticker}" if period == DEFAULT_YF_PERIOD else f"yf_{ticker}_{period}")
     if not _fresh(path, max_age_hours):
         import yfinance as yf  # 延迟导入：只用 FRED 时不依赖它
 

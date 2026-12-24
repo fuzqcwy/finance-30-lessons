@@ -128,3 +128,88 @@ def test_bond_shock_table_applies_the_full_down_shock_below_zero():
     row = pricing.bond_shock_table(face=100.0, coupon_rate=0.005, ytm=0.005, years_list=[10], shock_bps=100).iloc[0]
     assert row["price_down"] == pytest.approx(pricing.bond_price(100.0, 0.005, -0.005, 10))
     assert row["pct_change_down"] > -row["pct_change_up"] > 0  # 正凸性在负利率区间同样成立
+
+
+# ---- 第 2 周升级：变换方式、事件检验、方向、反推增长 ----
+
+def _daily(values, name, start="2020-01-01"):
+    return pd.Series(np.asarray(values, dtype=float), index=pd.bdate_range(start, periods=len(values)), name=name)
+
+
+def test_yield_series_use_differences_so_crossing_zero_is_not_nan():
+    """实际利率穿过 0 时，百分比变化会出现无穷大；收益率要用差值。"""
+    rng = np.random.default_rng(7)
+    dy = rng.normal(0, 0.05, 300)
+    y = _daily(np.cumsum(dy), "DFII10")
+    y.iloc[100] = 0.0  # 恰好为 0
+    gold = _daily(100 * np.exp(np.cumsum(-0.1 * np.concatenate([[0], np.diff(y)]))), "GLD")
+    s = pricing.regime_correlation_summary(y, gold, split_date="2020-08-01")
+    assert s["before_corr"] < -0.99 and s["after_corr"] < -0.99
+
+
+@pytest.mark.parametrize("name,kind", [
+    ("DGS30", "diff"), ("fred_DFII10", "diff"), ("SOFR", "diff"), ("T10Y2Y", "diff"),
+    ("DEXJPUS", "pct"), ("GLD", "pct"), ("yf_BTC-USD", "pct"), ("WRBWFRBL", "pct"),
+])
+def test_default_change_kind_by_series_name(name, kind):
+    assert pricing.change_kind(name) == kind
+
+
+def test_percent_change_on_non_positive_series_fails_loudly():
+    with pytest.raises(ValueError, match="百分比"):
+        pricing.rolling_correlation(_daily([1, 0, -1, 2] * 10, "X"), _daily(range(1, 41), "Y"), window=5)
+
+
+def test_event_study_counts_overlapping_and_independent_episodes():
+    # 触发序列：两次 5 天内 +50bp 的跳升，中间隔很久；目标在第一次下跌、第二次上涨
+    y = np.full(120, 4.0); y[30:] += 0.5; y[80:] += 0.5
+    p = np.full(120, 100.0); p[30:] *= 0.9; p[80:] *= 1.2
+    r = pricing.event_study(_daily(y, "DGS30"), _daily(p, "GLD"), horizon=5, threshold=0.5)
+    assert r["events"] == 10 and r["independent"] == 2
+    assert r["event_down_share"] == pytest.approx(0.5)
+    assert r["other_down_share"] == 0.0
+    assert r["episodes"] == [str(pd.bdate_range("2020-01-01", periods=120)[i].date()) for i in (30, 80)]
+
+
+def test_event_study_downside_threshold_and_following_window():
+    j = np.full(60, 150.0); j[20:] = 140.0
+    p = np.full(60, 100.0); p[25:] = 110.0  # 触发之后的窗口才涨
+    same = pricing.event_study(_daily(j, "DEXJPUS"), _daily(p, "SPY"), horizon=5, threshold=-0.05)
+    after = pricing.event_study(_daily(j, "DEXJPUS"), _daily(p, "SPY"), horizon=5, threshold=-0.05, following=True)
+    assert same["events"] == 5 and same["event_median"] == pytest.approx(0.0)
+    assert after["event_median"] == pytest.approx(0.10)
+
+
+def test_event_study_without_events_reports_zero_not_a_fake_share():
+    r = pricing.event_study(_daily([4.0] * 30, "DGS30"), _daily(range(1, 31), "SPY"), horizon=5, threshold=0.3)
+    assert r["events"] == 0 and np.isnan(r["event_down_share"])
+
+
+def test_surprise_direction_flips_for_inflation_data():
+    """CPI 越低越好：3.4 高于一致预期 3.3，但没有抢跑预期 3.6 那么糟，是利空出尽。"""
+    r = pricing.expectation_surprise(3.4, 3.3, 3.6, higher_is_better=False)
+    assert r["vs_consensus"] == pytest.approx(0.1)  # 原始差值不变号
+    assert "利空" in str(r["regime"])
+    assert "利好" in str(pricing.expectation_surprise(3.4, 3.3, 3.6)["regime"])
+
+
+def test_implied_growth_inverts_dcf():
+    cf = [5.0, 5.5, 6.0]
+    price = pricing.dcf_value(cf, 0.09, 0.04)
+    assert pricing.implied_terminal_growth(cf, 0.09, price) == pytest.approx(0.04, abs=1e-6)
+    with pytest.raises(ValueError):
+        pricing.implied_terminal_growth(cf, 0.09, 1.0)  # 比不增长时还便宜
+
+
+def test_new_cli_options(tmp_path, capsys):
+    assert pricing.main(["surprise", "--actual", "3.4", "--consensus", "3.3", "--whisper", "3.6", "--lower-is-better"]) == 0
+    assert "利空出尽" in capsys.readouterr().out
+    assert pricing.main(["dcf", "--rf", "0.05", "--erp", "0.04", "--terminal-growth", "0.03"]) == 0
+    out = capsys.readouterr().out
+    assert "9.00%" in out and "终值" in out
+    y = np.full(120, 4.0); y[30:] += 0.5
+    a, b = tmp_path / "fred_DGS30.csv", tmp_path / "yf_GLD.csv"
+    _daily(y, "DGS30").to_csv(a, index_label="date"); _daily(np.linspace(100, 90, 120), "GLD").to_csv(b, index_label="date")
+    assert pricing.main(["event", "--csv-a", str(a), "--csv-b", str(b), "--horizon", "5", "--threshold", "0.5"]) == 0
+    out = capsys.readouterr().out
+    assert "互不重叠" in out and "100%" in out

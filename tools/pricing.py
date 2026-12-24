@@ -4,13 +4,18 @@
   uv run python -m tools.pricing bond --coupon 0.04 --ytm 0.04 --years 2,10,30 --shock-bps 100
   uv run python -m tools.pricing dcf --base-rate 0.08 --shock-bps 100
   uv run python -m tools.pricing surprise --actual 2.1 --consensus 2.0 --whisper 2.3
-  uv run python -m tools.pricing corr --csv-a data/cache/yf__GSPC.csv --csv-b data/cache/yf_GC_F.csv --window 60
+  uv run python -m tools.pricing dcf --rf 0.05 --erp 0.04 --terminal-growth 0.03
+  uv run python -m tools.pricing surprise --actual 3.4 --consensus 3.3 --whisper 3.6 --lower-is-better
+  uv run python -m tools.pricing corr --yf-a SPY --yf-b GLD --period 10y --window 60
+  uv run python -m tools.pricing corr --fred-a DFII10 --yf-b GLD --period max --freq W-FRI --split 2022-01-01
+  uv run python -m tools.pricing event --fred-a DFII10 --yf-b GLD --period max --freq W-FRI --horizon 4 --threshold 0.3
   uv run python -m tools.pricing regime --growth 1 --inflation 0 --liquidity 1 --rates -1
 """
 
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -93,6 +98,17 @@ def dcf_value(cash_flows: list[float], discount_rate: float, terminal_growth: fl
     return float(pv)
 
 
+def implied_terminal_growth(cash_flows: list[float], discount_rate: float, price: float) -> float:
+    """反向 DCF：要让估值等于现价，永续增长率必须是多少（二分求解）。"""
+    lo, hi = 1e-9, discount_rate - 1e-6
+    if not dcf_value(cash_flows, discount_rate, lo) <= price <= dcf_value(cash_flows, discount_rate, hi):
+        raise ValueError("现价低于零增长时的估值，或高到没有对应的增长率")
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if dcf_value(cash_flows, discount_rate, mid) < price else (lo, mid)
+    return (lo + hi) / 2
+
+
 def dcf_rate_sensitivity(
     cash_flows: list[float],
     base_rate: float,
@@ -142,19 +158,26 @@ def expectation_surprise(
     consensus: float,
     whisper: float | None = None,
     std: float | None = None,
+    higher_is_better: bool = True,
 ) -> dict[str, float | str]:
-    """衡量市场预期差（Expectations vs. Reality / Priced-in）。"""
+    """衡量市场预期差（Expectations vs. Reality / Priced-in）。
+
+    通胀、失业率这类「越低越好」的数据要传 higher_is_better=False，否则利好和利空会判反。
+    返回的差值保持原始正负号，只有判定结论考虑方向。
+    """
     vs_cons = actual - consensus
     vs_whisp = (actual - whisper) if whisper is not None else vs_cons
     z = (vs_cons / std) if (std is not None and std > 0) else float("nan")
+    sign = 1.0 if higher_is_better else -1.0
+    good_cons, good_whisp = sign * vs_cons, sign * vs_whisp
 
-    if whisper is not None and vs_cons > 0 and vs_whisp < 0:
+    if whisper is not None and good_cons > 0 and good_whisp < 0:
         regime = "名义利好但低于抢跑预期（Priced-in 兑现，易出现 Buy the rumor, sell the news）"
-    elif whisper is not None and vs_cons < 0 and vs_whisp > 0:
+    elif whisper is not None and good_cons < 0 and good_whisp > 0:
         regime = "名义利空但好于悲观定价（利空出尽，易出现空头回补反弹）"
-    elif vs_whisp > 0:
+    elif good_whisp > 0:
         regime = "全面超预期（上修定价锚）"
-    elif vs_whisp < 0:
+    elif good_whisp < 0:
         regime = "全面不及预期（下修定价锚）"
     else:
         regime = "完全符合预期（波动率回落，关注指引）"
@@ -170,11 +193,37 @@ def expectation_surprise(
     }
 
 
-def _align_series(s1: pd.Series, s2: pd.Series, use_returns: bool = True) -> pd.DataFrame:
+YIELD_NAME = re.compile(r"^(?:fred_)?(?:DGS|DFII|DTB|T\d+Y|SOFR|IORB|IOER|IRLT|IR3T|IRST|BAML)")
+
+
+def change_kind(name: object) -> str:
+    """收益率、利差用差值（diff，百分点），价格和汇率用百分比变化（pct）。"""
+    return "diff" if YIELD_NAME.match(str(name)) else "pct"
+
+
+def _change(s: pd.Series, periods: int = 1, kind: str | None = None) -> pd.Series:
+    kind = kind or change_kind(s.name)
+    if kind == "diff":
+        return s.diff(periods)
+    if kind != "pct":
+        raise ValueError(f"未知的变换方式：{kind}")
+    if (s.dropna() <= 0).any():
+        raise ValueError(f"{s.name} 含 0 或负值，不能算百分比变化；收益率请用差值")
+    return s.pct_change(periods)
+
+
+def _align_levels(s1: pd.Series, s2: pd.Series, freq: str | None = None) -> tuple[pd.Series, pd.Series]:
+    if freq:
+        s1, s2 = (s.dropna().resample(freq).last() for s in (s1, s2))
     df = pd.concat([s1.rename("a"), s2.rename("b")], axis=1, sort=True).dropna()
+    return df["a"].rename(s1.name), df["b"].rename(s2.name)
+
+
+def _align_series(s1: pd.Series, s2: pd.Series, use_returns: bool = True, freq: str | None = None) -> pd.DataFrame:
+    a, b = _align_levels(s1, s2, freq)
     if use_returns:
-        df = df.pct_change().dropna()
-    return df
+        a, b = _change(a), _change(b)
+    return pd.concat([a.rename("a"), b.rename("b")], axis=1).dropna()
 
 
 def rolling_correlation(
@@ -182,9 +231,10 @@ def rolling_correlation(
     s2: pd.Series,
     window: int = 60,
     use_returns: bool = True,
+    freq: str | None = None,
 ) -> pd.Series:
-    """计算两个时间序列的滚动相关性（默认基于日收益率）。"""
-    df = _align_series(s1, s2, use_returns=use_returns)
+    """计算两个时间序列的滚动相关性（默认基于日变化：价格用百分比，收益率用差值）。"""
+    df = _align_series(s1, s2, use_returns=use_returns, freq=freq)
     return df["a"].rolling(window).corr(df["b"]).rename(f"corr_{window}d")
 
 
@@ -193,9 +243,10 @@ def regime_correlation_summary(
     s2: pd.Series,
     split_date: str,
     use_returns: bool = True,
+    freq: str | None = None,
 ) -> dict[str, float]:
     """按日期切分两段时期，对比相关性变化（例如检验 2022 年前后黄金与实际利率关系）。"""
-    df = _align_series(s1, s2, use_returns=use_returns)
+    df = _align_series(s1, s2, use_returns=use_returns, freq=freq)
     ts = pd.Timestamp(split_date)
     before = df.loc[df.index < ts]
     after = df.loc[df.index >= ts]
@@ -207,6 +258,46 @@ def regime_correlation_summary(
         "before_corr": c_before,
         "after_corr": c_after,
         "shift": c_after - c_before if not (np.isnan(c_before) or np.isnan(c_after)) else float("nan"),
+    }
+
+
+def event_study(
+    trigger: pd.Series,
+    target: pd.Series,
+    horizon: int,
+    threshold: float,
+    following: bool = False,
+    freq: str | None = None,
+    start: str | None = None,
+    end: str | None = None,
+) -> dict[str, object]:
+    """「触发序列在 horizon 期内变动达到阈值」时，目标资产表现如何，并和其他时期对照。
+
+    threshold 为正：变动 ≥ 阈值算触发；为负：变动 ≤ 阈值。收益率的单位是百分点（0.3 = 30bp），价格是比例（−0.05 = −5%）。
+    following=False 看同一窗口，True 看紧接着的下一个窗口（检验能不能用来预测）。
+    相邻窗口互相重叠，不是独立样本：independent 是间隔至少 horizon 期的触发次数，下结论时看它。
+    """
+    if horizon <= 0 or threshold == 0:
+        raise ValueError("horizon 必须为正，threshold 不能为 0")
+    a, b = _align_levels(trigger, target, freq)
+    move, ret = _change(a, horizon), _change(b, horizon)
+    if following:
+        ret = ret.shift(-horizon)
+    df = pd.concat([move.rename("move"), ret.rename("ret")], axis=1).dropna().loc[start:end]
+    eps = 1e-9
+    hit = df["move"] >= threshold - eps if threshold > 0 else df["move"] <= threshold + eps
+    last, episodes = None, []
+    for i in np.flatnonzero(hit.to_numpy()):
+        if last is None or i - last >= horizon:
+            episodes.append(str(df.index[i].date()))
+            last = i
+    ev, other = df.loc[hit, "ret"], df.loc[~hit, "ret"]
+    share = lambda s: float((s < 0).mean()) if len(s) else float("nan")  # noqa: E731
+    median = lambda s: float(s.median()) if len(s) else float("nan")  # noqa: E731
+    return {
+        "events": int(len(ev)), "independent": len(episodes), "episodes": episodes, "others": int(len(other)),
+        "event_down_share": share(ev), "other_down_share": share(other),
+        "event_median": median(ev), "other_median": median(other),
     }
 
 
@@ -271,20 +362,31 @@ def main(argv: list[str] | None = None) -> int:
     p_dcf = sub.add_parser("dcf", help="对比近期现金流（价值股）与远期现金流（成长股）贴现敏感度")
     p_dcf.add_argument("--base-rate", type=float, default=0.08)
     p_dcf.add_argument("--shock-bps", type=float, default=100.0)
+    p_dcf.add_argument("--rf", type=float, default=None, help="无风险利率；和 --erp 同时给出时代替 --base-rate")
+    p_dcf.add_argument("--erp", type=float, default=None, help="股权风险溢价")
+    p_dcf.add_argument("--terminal-growth", type=float, default=0.0, help="第 5 年之后的永续增长率，默认不算终值")
 
     p_surp = sub.add_parser("surprise", help="预期差（Actual vs Consensus vs Whisper）分析")
     p_surp.add_argument("--actual", type=float, required=True)
     p_surp.add_argument("--consensus", type=float, required=True)
     p_surp.add_argument("--whisper", type=float, default=None)
     p_surp.add_argument("--std", type=float, default=None)
+    p_surp.add_argument("--lower-is-better", action="store_true", help="CPI、失业率等越低越好的数据")
 
     p_corr = sub.add_parser("corr", help="双序列滚动相关性与分期对比")
-    p_corr.add_argument("--csv-a", type=Path, help="序列 A 的 CSV 路径")
-    p_corr.add_argument("--csv-b", type=Path, help="序列 B 的 CSV 路径")
-    p_corr.add_argument("--fred-a", type=str, help="FRED 代码 A")
-    p_corr.add_argument("--yf-a", type=str, help="yfinance 代码 A")
-    p_corr.add_argument("--fred-b", type=str, help="FRED 代码 B")
-    p_corr.add_argument("--yf-b", type=str, help="yfinance 代码 B")
+    p_event = sub.add_parser("event", help="事件检验：A 大幅变动时，B 怎么走")
+    for q in (p_corr, p_event):
+        for x in ("a", "b"):
+            q.add_argument(f"--csv-{x}", type=Path, help=f"序列 {x.upper()} 的 CSV 路径")
+            q.add_argument(f"--fred-{x}", type=str, help=f"FRED 代码 {x.upper()}")
+            q.add_argument(f"--yf-{x}", type=str, help=f"yfinance 代码 {x.upper()}")
+        q.add_argument("--period", type=str, default=data_tool.DEFAULT_YF_PERIOD, help="yfinance 数据跨度，如 10y、max")
+        q.add_argument("--freq", type=str, default=None, help="先降频再计算，如 W-FRI")
+    p_event.add_argument("--horizon", type=int, required=True, help="窗口长度（期数；配合 --freq W-FRI 时单位是周）")
+    p_event.add_argument("--threshold", type=float, required=True, help="触发阈值：收益率用百分点（0.3），价格用比例（-0.05）")
+    p_event.add_argument("--following", action="store_true", help="看触发之后的下一个窗口")
+    p_event.add_argument("--start", type=str, default=None)
+    p_event.add_argument("--end", type=str, default=None)
     p_corr.add_argument("--window", type=int, default=60)
     p_corr.add_argument("--split", type=str, default=None, help="分期日期，如 2022-01-01")
     p_corr.add_argument("--levels", action="store_true", help="直接用原值而非收益率算相关")
@@ -315,9 +417,14 @@ def main(argv: list[str] | None = None) -> int:
         near_cf = [35.0, 32.0, 28.0, 22.0, 18.0]
         far_cf = [0.0, 5.0, 15.0, 45.0, 120.0]
         shocks = [-args.shock_bps, 0.0, args.shock_bps]
-        t_near = dcf_rate_sensitivity(near_cf, args.base_rate, shocks)
-        t_far = dcf_rate_sensitivity(far_cf, args.base_rate, shocks)
-        print(f"### 股票现金流久期敏感度对比（基准贴现率 {args.base_rate:.2%}，冲击 ±{args.shock_bps:.0f}bp）\n")
+        if (args.rf is None) != (args.erp is None):
+            parser.error("--rf 和 --erp 要同时给出")
+        base = args.rf + args.erp if args.rf is not None else args.base_rate
+        g = args.terminal_growth
+        t_near = dcf_rate_sensitivity(near_cf, base, shocks, g)
+        t_far = dcf_rate_sensitivity(far_cf, base, shocks, g)
+        tail = f"，含终值，永续增长 {g:.1%}" if g > 0 else ""
+        print(f"### 股票现金流久期敏感度对比（基准贴现率 {base:.2%}，冲击 ±{args.shock_bps:.0f}bp{tail}）\n")
         print("| 贴现率冲击 | 近期价值型现值 | 近期价值型变动 | 远期成长型现值 | 远期成长型变动 |")
         print("|---:|---:|---:|---:|---:|")
         for i in range(len(shocks)):
@@ -330,7 +437,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "surprise":
-        res = expectation_surprise(args.actual, args.consensus, args.whisper, args.std)
+        res = expectation_surprise(args.actual, args.consensus, args.whisper, args.std, not args.lower_is_better)
         print("### 市场预期差核算\n")
         print(f"- 实际值：{res['actual']:.4g} | 一致预期：{res['consensus']:.4g} | 抢跑预期：{res['whisper']:.4g}")
         print(f"- 相对一致预期：{res['vs_consensus']:+.4g} | 相对抢跑预期：{res['vs_whisper']:+.4g}")
@@ -339,27 +446,32 @@ def main(argv: list[str] | None = None) -> int:
         print(f"- 判定结论：{res['regime']}")
         return 0
 
+    if args.cmd in ("corr", "event"):
+        s1, s2 = (
+            _load_csv_series(c) if c else data_tool.fred(f) if f else data_tool.yf_close(y, period=args.period)
+            for c, f, y in ((args.csv_a, args.fred_a, args.yf_a), (args.csv_b, args.fred_b, args.yf_b))
+        )
+
+    if args.cmd == "event":
+        r = event_study(s1, s2, args.horizon, args.threshold, args.following, args.freq, args.start, args.end)
+        print(f"### 事件检验：{s1.name} 在 {args.horizon} 期内变动{'≥' if args.threshold > 0 else '≤'}{args.threshold:g} → {s2.name}"
+              f"（{'随后' if args.following else '同一'}窗口）\n")
+        print("| | 窗口数 | 下跌比例 | 中位涨跌 |\n|---|---:|---:|---:|")
+        print(f"| 触发 | {r['events']}（互不重叠 {r['independent']}） | {r['event_down_share']:.0%} | {r['event_median']:+.1%} |")
+        print(f"| 其他时期 | {r['others']} | {r['other_down_share']:.0%} | {r['other_median']:+.1%} |")
+        return 0
+
     if args.cmd == "corr":
-        s1 = (
-            _load_csv_series(args.csv_a) if args.csv_a
-            else data_tool.fred(args.fred_a) if args.fred_a
-            else data_tool.yf_close(args.yf_a)
-        )
-        s2 = (
-            _load_csv_series(args.csv_b) if args.csv_b
-            else data_tool.fred(args.fred_b) if args.fred_b
-            else data_tool.yf_close(args.yf_b)
-        )
         use_ret = not args.levels
-        rc = rolling_correlation(s1, s2, window=args.window, use_returns=use_ret).dropna()
-        print(f"### {args.window} 日滚动相关性：{s1.name} vs {s2.name}\n")
+        rc = rolling_correlation(s1, s2, window=args.window, use_returns=use_ret, freq=args.freq).dropna()
+        print(f"### {args.window} {'期' if args.freq else '日'}滚动相关性：{s1.name} vs {s2.name}\n")
         if rc.empty:
             print("重叠样本不足，无法计算滚动相关性。")
             return 1
         print(f"- 最新相关性（{rc.index[-1].strftime('%Y-%m-%d')}）：{rc.iloc[-1]:+.3f}")
         print(f"- 区间均值：{rc.mean():+.3f} | 最低：{rc.min():+.3f} | 最高：{rc.max():+.3f}")
         if args.split:
-            sm = regime_correlation_summary(s1, s2, split_date=args.split, use_returns=use_ret)
+            sm = regime_correlation_summary(s1, s2, split_date=args.split, use_returns=use_ret, freq=args.freq)
             print(
                 f"- 分期对比（以 {args.split} 为界）：前期 {sm['before_corr']:+.3f}（n={sm['before_count']}）→ "
                 f"后期 {sm['after_corr']:+.3f}（n={sm['after_count']}），偏移 {sm['shift']:+.3f}"
