@@ -2,7 +2,7 @@
 
 对应讲义：lessons/week2-asset-pricing/day13.md M1–M3、M5
 运行：uv run python -m scenarios.d13_portfolio_risk
-全部是示例数字。R = 一笔交易最多愿意亏的钱（第 3 周 D15 起用它定仓位）。
+全部是示例数字。R = 一笔交易最多愿意亏的钱（第 3 周 D18 用它定仓位）。
 """
 
 import numpy as np
