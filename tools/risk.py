@@ -120,7 +120,10 @@ def correlation_adjusted_units(
 
     1. 先用宏观风险预算系数（macro_mult）调整基准单笔风险；
     2. 按新仓位与已有持仓的正向平均相关性 ρ 计算折算系数 1 / (1 + ρ × 已有同向持仓数)；
-    3. 再以组合等效风险上限（max_portfolio_risk_pct）做硬截断，确保压力期相关性趋近 1 时不爆总风险。
+    3. 再以组合等效风险上限（max_portfolio_risk_pct）做硬截断。
+
+    边界：只缩新仓，不动旧仓；先开的满额，后开的被缩；相关性由调用者给，算低了就缩得少。
+    三个标的、每笔 ≤1% 时等效风险最多 3%（经折算后更低），上限碰不到，所以同时返回 all_stopped_pct（直接相加）。
     """
     if len(existing_risks) != len(corrs_with_existing):
         raise ValueError("existing_risks 与 corrs_with_existing 长度必须一致")
@@ -170,7 +173,18 @@ def correlation_adjusted_units(
         "notional": float(notional),
         "pre_effective_risk_pct": float(pre_risk),
         "post_effective_risk_pct": float(post_risk),
+        "all_stopped_pct": float(sum(existing_risks) + allowed_r),
     }
+
+
+def account_r(risks: list[float], r_multiples: list[float], base_risk: float = 0.01) -> float:
+    """把每笔的盈亏倍数换成熔断用的统一单位：1R = 净值 × base_risk（默认 1%）。
+
+    risks 是每笔实际占净值的风险。缩过仓的交易止损一次，亏的不是 1 个账户 R。
+    """
+    if len(risks) != len(r_multiples):
+        raise ValueError("risks 与 r_multiples 长度必须一致")
+    return float(sum(k * r for k, r in zip(risks, r_multiples)) / base_risk)
 
 
 def check_circuit_breaker(
@@ -179,7 +193,7 @@ def check_circuit_breaker(
     daily_limit_r: float = -2.0,
     weekly_limit_r: float = -5.0,
 ) -> dict[str, object]:
-    """检查单日（-2R）与单周（-5R）熔断红线。"""
+    """检查单日（-2R）与单周（-5R）熔断红线。这里的 R 是净值的 1%，先用 account_r 换算。"""
     reasons = []
     if daily_r <= daily_limit_r:
         reasons.append(f"单日亏损 {daily_r:.2f}R 触及红线 {daily_limit_r:.2f}R")
@@ -313,6 +327,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"- 最终允许单笔风险：{res['final_risk_pct']:.2%}（风险金额 {res['risk_amount']:,.2f}）")
         print(f"- 建议仓位：{res['units']:,.4f} 单位（名义价值 {res['notional']:,.2f}）")
         print(f"- 组合等效总风险：{res['pre_effective_risk_pct']:.2%} → {res['post_effective_risk_pct']:.2%}（上限 {args.max_port_risk:.2%}）")
+        print(f"- 坏情形，全部止损且没有跳空：直接相加亏 {res['all_stopped_pct']:.2%}")
         return 0
 
     if args.cmd == "breaker":

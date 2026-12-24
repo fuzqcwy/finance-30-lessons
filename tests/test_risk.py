@@ -119,3 +119,20 @@ def test_risk_cli_end_to_end(tmp_path, capsys):
     rc4 = risk.main(["brier", "--pairs", "0.7:1,0.3:0"])
     out4 = capsys.readouterr().out
     assert rc4 == 0 and "0.0900" in out4
+
+
+def test_size_reports_plain_sum_and_three_positions_never_reach_the_cap():
+    """三个标的、每笔不超过 1%：就算完全同步，等效风险也碰不到 3% 上限，所以要另看「全部止损直接相加」。"""
+    risks: list[float] = []
+    for _ in range(3):
+        res = risk.correlation_adjusted_units(100_000, .01, 100, 95, risks, [1.0] * len(risks))
+        risks.append(res["final_risk_pct"])
+    assert res["post_effective_risk_pct"] < .03 and res["final_risk_pct"] == pytest.approx(.01 / 3)
+    assert res["all_stopped_pct"] == pytest.approx(sum(risks))
+
+
+def test_breaker_unit_is_one_percent_of_the_account():
+    """三笔都 −1 倍止损，按笔数是 −3；按净值的 1% 算只有 −1.34。"""
+    assert risk.account_r([.007, .0038, .0026], [-1, -1, -1]) == pytest.approx(-1.34)
+    with pytest.raises(ValueError):
+        risk.account_r([.01], [-1, -1])

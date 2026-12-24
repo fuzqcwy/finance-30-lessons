@@ -73,3 +73,11 @@ def test_cache_is_kept_separately_for_non_default_period(monkeypatch, tmp_path):
     assert len(data.yf_close("GC=F")) == 1
     long = data.yf_close("GC=F", period="10y")
     assert str(long.index[0].date()) == "2016-12-23" and long.name == "GC=F"
+
+
+def test_ohlc_cache_is_read_back_with_all_four_columns(monkeypatch, tmp_path):
+    monkeypatch.setattr(data, "CACHE_DIR", tmp_path)
+    (tmp_path / "yfohlc_SPY.csv").write_text("date,Open,High,Low,Close\n2026-12-17,1,3,0.5,2\n2026-12-18,2,4,1,3\n", encoding="utf-8")
+    d = data.yf_ohlc("SPY")
+    assert list(d.columns) == ["Open", "High", "Low", "Close"] and d.iloc[-1]["High"] == 4
+    assert str(d.index[-1].date()) == "2026-12-18"

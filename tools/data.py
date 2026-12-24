@@ -101,6 +101,22 @@ def yf_close(ticker: str, period: str = DEFAULT_YF_PERIOD, max_age_hours: float 
     return s.rename(ticker)
 
 
+def yf_ohlc(ticker: str, max_age_hours: float = DEFAULT_MAX_AGE_HOURS) -> pd.DataFrame:
+    """全部历史的开高低收，已按分红和拆股复权。算真实 ATR 和跳空要用它。"""
+    path = _cache_path(f"yfohlc_{ticker}")
+    if not _fresh(path, max_age_hours):
+        import yfinance as yf
+
+        df = yf.download(ticker, period="max", auto_adjust=True, progress=False)
+        if df is None or df.empty:
+            raise RuntimeError(f"yfinance 没有返回 {ticker} 的数据（可能被限流或代码有误）")
+        if isinstance(df.columns, pd.MultiIndex):
+            df.columns = df.columns.get_level_values(0)
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        df[["Open", "High", "Low", "Close"]].dropna().to_csv(path, index_label="date")
+    return pd.read_csv(path, index_col="date", parse_dates=True)
+
+
 def window(s: pd.Series, start: pd.Timestamp | None = None, end: pd.Timestamp | None = None) -> pd.Series:
     """截取 [start, end]（含两端）并去掉缺失值；不给边界就是整段。"""
     return s.loc[start:end].dropna()
