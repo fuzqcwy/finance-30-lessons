@@ -15,7 +15,7 @@ description: "Use when auditing, restructuring or enriching one day's study mate
 |---|---|
 | 当天 `dayXX.md`、`dayXX-extras/*`、本周 `00-outline.md`，前后各一天的主文 | 现状、递进关系、内容边界 |
 | `journal/daily/DXX.md` | **学习者实际卡在哪、每段用了多久**。这是最强的依据，优先于你的推断 |
-| `roadmap/learner-profile.md`、`AGENTS.md` | 难度、美国本地类比、标注规范、不给投资建议 |
+| `roadmap/audience.md`、`CONTRIBUTING.md` | 难度、美国本地类比、标注规范、不给投资建议 |
 | `scenarios/dXX_*.py`、`tests/`、相关 `tools/*.py` | 能复用什么，数字从哪来 |
 | `flashcards.md`、`roleplay-prompts.md` | 下游要同步的地方 |
 | `git status`、`git worktree list`、其他会话 | 有没有人正在改同一批文件；有就先划分文件再动手；别的工作区里已有这一天的未提交底稿时，先备份，再在底稿上改，不从旧版重写 |

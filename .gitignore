@@ -6,4 +6,9 @@ __pycache__/
 data/cache/
 data/plots/
 .DS_Store
-.gdrive-sync-state.json
+.idea/
+build/
+
+# 个人内容，不公开
+private/
+CLAUDE.local.md
