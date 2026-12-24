@@ -2,7 +2,7 @@
 
 > 本周目标：用你自己的[《交易计划 v1》](../../journal/trading-plan.md)走完**四场匿名的历史盲测**，再用今天的真实市场走一遍完整流程。最后根据自己的记录，而不是感觉，把计划改成 v2。
 >
-> 本周 AI 角色：**历史盲测主持人与风控官（Historical Replay Host & Risk Officer）**。你不写代码，对仓库 AI 发 `开始 D22 第 1 段` 就能开始。它负责喊停、记账和挡下违规的单子，数字由后台引擎（`tools/replay.py`、`tools/risk.py`、`scenarios/`）算出。
+> 本周 AI 角色：**历史盲测主持人与风控官（Historical Replay Host & Risk Officer）**。你不写代码，对 AI 助手发 `开始 D22 第 1 段` 就能开始。它负责喊停、记账和挡下违规的单子，数字由后台引擎（`tools/replay.py`、`tools/risk.py`、`scenarios/`）算出。
 
 配套入口：[第 4 周闪卡](flashcards.md) · [便携提示词](roleplay-prompts.md) · 进阶讲义：[D22](day22-extras/README.md) · [D23](day23-extras/README.md) · [D24](day24-extras/README.md) · [D25](day25-extras/README.md) · [D26](day26-extras/README.md) · [D27](day27-extras/README.md) · [D28](day28-extras/README.md) · [D29](day29-extras/README.md) · [D30](day30-extras/README.md)
 
@@ -46,7 +46,7 @@
 
 ## 学习路径：必修 18 次，约 14.5 小时
 
-每次对仓库 AI 发 `开始 DXX 第 N 段`。节奏和前三周一样：工作日一天一次，周末一天最多两次。讲义标注合计 870 分钟，**这是推断，按你前三周的实际用时调整**。
+每次对 AI 助手发 `开始 DXX 第 N 段`。节奏和前三周一样：工作日一天一次，周末一天最多两次。讲义标注合计 870 分钟，**这是推断，按你前三周的实际用时调整**。
 
 | 次 | 口令 | 模块 | 分钟 | 这几次只回答一个问题 |
 |---:|---|---|---:|---|

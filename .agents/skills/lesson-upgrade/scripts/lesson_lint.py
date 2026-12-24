@@ -11,12 +11,13 @@ import argparse
 import re
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 from urllib.parse import unquote
 
-MAX_FILE_LINES = 500  # 进阶篇单篇上限（用户 2026-12-23 确认）
+MAX_FILE_LINES = 500  # 进阶篇单篇上限
 MAX_SESSION_MINUTES = 60  # 主文每段上限，对应工作日一次的学习时间
-MAX_SESSION_LINES = 500  # 主文每段上限（用户 2026-12-23 从 300 放宽）；时长仍是硬约束
+MAX_SESSION_LINES = 500  # 主文每段上限；时长仍是硬约束
 MAX_SESSION_TABLES = 10  # 必修段表格上限；选修块不限
 MAX_TERMS = 6  # 每个模块首次出现的「**中文（English）**」术语数
 MAX_NODES = 12
@@ -50,6 +51,33 @@ def blocks(text: str, pattern: re.Pattern[str]) -> list[tuple[re.Match[str], str
 def skippable_removed(block: str) -> str:
     """去掉标了 🔍 的小节（第一遍可跳过，不计入新概念数）。"""
     return re.sub(r"^### [^\n]*🔍.*?(?=^#{2,3} |\Z)", "", block, flags=re.M | re.S)
+
+
+def broken_bold(text: str) -> list[str]:
+    """GitHub 上不会变粗、而是露出星号的加粗。返回出问题的片段。
+
+    常见原因：「**」里侧是标点、外侧紧贴文字，例如「**先看这里（重点）**然后」。把标点挪到外面，或在外侧加空格。
+    """
+    def punct(c: str) -> bool:
+        return unicodedata.category(c)[0] == "P" or c in "$+<=>^`|~"
+
+    bad = []
+    for para in re.split(r"\n\s*\n|\n(?=\s*(?:[-*|>#]|\d+\.) ?)", FENCE_RE.sub("", text)):
+        s = f" {re.sub(r'`[^`]*`', lambda m: '`' + 'x' * (len(m.group()) - 2) + '`', para)} "
+        opened: int | None = None
+        for m in re.finditer(r"\*\*+", s):
+            before, after = s[m.start() - 1], s[m.end()]
+            can_open = not after.isspace() and (not punct(after) or before.isspace() or punct(before))
+            can_close = not before.isspace() and (not punct(before) or after.isspace() or punct(after))
+            if opened is not None and can_close:
+                opened = None
+            elif opened is None and can_open:
+                opened = m.start()
+            else:
+                bad.append(s[max(0, m.start() - 12):m.end() + 6].strip())
+        if opened is not None:
+            bad.append(s[opened:opened + 18].strip())
+    return bad
 
 
 def check_main(text: str) -> tuple[list[str], list[str]]:
@@ -120,6 +148,7 @@ def check_file(path: Path, root: Path, tracked: set[str] | None) -> tuple[list[s
             warns.append(f"{rel} 还没有被 git 跟踪，提交时别漏掉")
     if re.search(r"\$\\|^\$\$|(?<![\w$])\$[A-Za-z](?:_\w)?\$", text, re.M):
         warns.append("含 LaTeX 公式：Google Docs 手机版不渲染，改用普通文字")
+    errors += [f"加粗在 GitHub 上不会生效：{x}" for x in broken_bold(text)]
     week = next((p.name[:5] for p in (path.parent, path.parent.parent) if p.name.startswith("week")), "")
     rule, where = {"week2": (BLIND_RE, "D26 盲测窗口（2023-11 至 2024-03）"),
                    "week3": (BLIND_W3_RE, "第 4 周盲测窗口")}.get(week, (None, ""))

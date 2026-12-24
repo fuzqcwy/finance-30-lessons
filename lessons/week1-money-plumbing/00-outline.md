@@ -1,8 +1,8 @@
 # 第 1 周 · 货币管道与利率锚
 
-> 本周目标：不死背金融定义，而是通过**复式记账（Double-Entry Bookkeeping）**与**利率贴现直觉**，看懂美元怎么流动、美债长端利率为什么是全球资产定价锚，以及离岸美元与套息杠杆平仓如何把冲击传导到美股、黄金和 BTC。
+> 本周目标：不死背金融定义，而是通过**复式记账**（Double-Entry Bookkeeping）与**利率贴现直觉**，看懂美元怎么流动、美债长端利率为什么是全球资产定价锚，以及离岸美元与套息杠杆平仓如何把冲击传导到美股、黄金和 BTC。
 >
-> 本周 AI 角色：**对手方与复式记账会计（Counterparty & Accountant）**。学习者无需手写代码，对当前仓库 AI 发送 `开始 D01 第 1 段` 就能开始，它会带着你一问一答并启动后台引擎（`tools/ledger.py`、`tools/fx.py`、`tools/pricing.py`、`scenarios/`）。外部 AI 用户请使用 [便携复制版提示词](roleplay-prompts.md)。
+> 本周 AI 角色：**对手方与复式记账会计（Counterparty & Accountant）**。学习者无需手写代码，对 AI 助手发送 `开始 D01 第 1 段` 就能开始，它会带着你一问一答并启动后台引擎（`tools/ledger.py`、`tools/fx.py`、`tools/pricing.py`、`scenarios/`）。外部 AI 用户请使用 [便携复制版提示词](roleplay-prompts.md)。
 
 配套入口：[便携复制版提示词](roleplay-prompts.md) · [第 1 周闪卡](flashcards.md) · [记账场景脚本](../../scenarios/) · 零基础补充讲义：[D01](day01-extras/README.md) · [D02](day02-extras/README.md) · [D03](day03-extras/README.md) · [D04](day04-extras/README.md) · [D05](day05-extras/README.md) · [D06](day06-extras/README.md) · [D07](day07-extras/README.md)
 
@@ -40,7 +40,7 @@
 
 ## 学习路径：必修 20 次，约 16 小时
 
-每次对仓库 AI 发 `开始 DXX 第 N 段`。工作日一天一次、周末一天最多两次，约 2.2 周学完。讲义标注合计 875 分钟（14.6 小时），加上对话来回按 16 小时估；**这是推断，学完 D01 后按你的实际用时重排**。
+每次对 AI 助手发 `开始 DXX 第 N 段`。工作日一天一次、周末一天最多两次，约 2.2 周学完。讲义标注合计 875 分钟（14.6 小时），加上对话来回按 16 小时估；**这是推断，学完 D01 后按你的实际用时重排**。
 
 | 次 | 口令 | 模块 | 分钟 | 这几次只回答一个问题 |
 |---:|---|---|---:|---|

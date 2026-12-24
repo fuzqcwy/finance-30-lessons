@@ -17,14 +17,14 @@
 | 外汇掉期 | FX Swap | 近端即期换汇 + 远端按约定价格换回 | 近端进表，远端偿付义务在表外 |
 | 交叉货币基差互换 | Cross-Currency Basis Swap (CCS) | 长期限货币互换，定期交换两种货币本息 | 名义本金表外，保证金与公允价值进表 |
 | 交叉货币基差 | Cross-Currency Basis | 实际远期相对 CIP 理论值的偏离；越负表示离岸美元越稀缺 | 推高非美机构美元对冲成本 |
-| 抛补利率平价 | Covered Interest Parity (CIP) | $F = S \times \frac{1 + r_{\text{quote}} t}{1 + r_{\text{base}} t}$，远期价是套利合成成本 | 远期汇率定价基准 |
-| 远期点 | Forward Points | 远期价与即期价之差 $(F - S)$ | 反映两国利差与基差 |
+| 抛补利率平价 | Covered Interest Parity (CIP) | F = S × (1 + 报价货币利率 × t) ÷ (1 + 基础货币利率 × t)，远期价是套利合成成本 | 远期汇率定价基准 |
+| 远期点 | Forward Points | 远期价与即期价之差（F − S） | 反映两国利差与基差 |
 | 对冲成本 | Hedging Cost | 持有外币资产并卖出远期锁汇的年化成本 | 决定日本寿险等海外买家是否购入美债 |
 | 货币错配 | Currency Mismatch | 收入或资产与负债的币种不一致 | 汇率冲击下把汇率风险转化为信用违约风险 |
 | 央行流动性互换额度 | Central Bank Liquidity Swap Lines | 美联储向主要外国央行提供紧急美元的通道 | 美联储资产：外币；负债：外国央行存款 |
 | FIMA 回购便利 | FIMA Repo Facility | 外国央行用持有的美债向美联储回购换取美元 | 离岸美元流动性安全阀 |
 | 非银金融中介 | NBFI (Non-Bank Financial Intermediation) | 银行以外的金融机构：货基、对冲基金、保险、养老金等 | 无美联储准备金账户，依赖银行与回购融资 |
-| 货币市场基金 | Money Market Fund (MMF) | 投资短期国库券、回购与 RRP 的低波动基金 | 基金份额为货基的负债 |
+| 货币市场基金 | Money Market Fund (MMF) | 投资短期国库券、回购与 RRP 的低波动基金 | 你买的份额是所有权，不是存款：没有存款保险，也不是货基欠你的固定金额 |
 | 国债期现基差交易 | Treasury Cash-Futures Basis Trade | 买现货国债 + 卖国债期货 + 高杠杆回购融资 | 这里的「基差」指期现价差，与交叉货币基差无关 |
 | 套息交易 | Carry Trade | 借入低息货币（如日元），换汇投资高息风险资产 | 顺风自我强化，逆风去杠杆引发反身性踩踏 |
 | 股权风险溢价 | Equity Risk Premium (ERP) | 股票预期回报超出无风险国债收益率的补偿部分 | 股票贴现率 = 无风险利率 + ERP |

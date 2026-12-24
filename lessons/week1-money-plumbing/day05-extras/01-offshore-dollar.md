@@ -196,7 +196,7 @@ flowchart LR
 
 ## 5. AI 追问口令与资源
 
-可以对仓库 AI 说：
+可以对 AI 助手说：
 
 - 「跑一下 `d05_extras.offshore_chain(stay=0.3)`，再画出前三轮的派生账。」
 - 「用 `d05_offshore_layers` 的框架，加一家香港银行，演示东京银行付给香港银行 5 美元时，两家代理行的账怎么变。」

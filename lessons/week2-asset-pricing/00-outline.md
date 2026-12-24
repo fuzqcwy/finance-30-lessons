@@ -2,7 +2,7 @@
 
 > 本周目标：把第 1 周的「利率、美元流动性、汇率」接到你会买的三样东西上：**美股、黄金、BTC**。学完能说清一个价格由什么撑着、里面已经假设了什么，并且会用历史数据检验一句「因为 A 所以 B」，而不是听谁讲得顺就信谁。
 >
-> 本周 AI 角色：**苏格拉底定价导师（Socratic Pricing Tutor）**。你不写代码，对仓库 AI 发 `开始 D08 第 1 段` 就能开始，它一次只问一个问题，数字由后台引擎（`tools/pricing.py`、`tools/data.py`、`scenarios/d08–d14`）算出。外部 AI 用户请用[便携提示词](roleplay-prompts.md)。
+> 本周 AI 角色：**苏格拉底定价导师（Socratic Pricing Tutor）**。你不写代码，对 AI 助手发 `开始 D08 第 1 段` 就能开始，它一次只问一个问题，数字由后台引擎（`tools/pricing.py`、`tools/data.py`、`scenarios/d08–d14`）算出。外部 AI 用户请用[便携提示词](roleplay-prompts.md)。
 
 配套入口：[第 2 周闪卡](flashcards.md) · [假设总账](hypotheses.md) · [第 2 周复习](week2-review.md) · [便携提示词](roleplay-prompts.md) · 进阶讲义：[D08](day08-extras/README.md) · [D09](day09-extras/README.md) · [D10](day10-extras/README.md) · [D11](day11-extras/README.md) · [D12](day12-extras/README.md) · [D13](day13-extras/README.md) · [D14](day14-extras/README.md)
 
@@ -46,7 +46,7 @@
 
 ## 学习路径：必修 20 次，约 16 小时
 
-每次对仓库 AI 发 `开始 DXX 第 N 段`。节奏和第 1 周一样：工作日一天一次，周末一天最多两次。讲义标注合计 945 分钟，**这是推断，按你在第 1 周的实际用时调整**。
+每次对 AI 助手发 `开始 DXX 第 N 段`。节奏和第 1 周一样：工作日一天一次，周末一天最多两次。讲义标注合计 945 分钟，**这是推断，按你在第 1 周的实际用时调整**。
 
 | 次 | 口令 | 模块 | 分钟 | 这几次只回答一个问题 |
 |---:|---|---|---:|---|

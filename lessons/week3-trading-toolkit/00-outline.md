@@ -2,7 +2,7 @@
 
 > 本周目标：写出你自己的[《交易计划 v1》](../../journal/trading-plan.md)：用什么工具、什么时候进、错了在哪里出、买多少、什么时候停手。每一条都要说得出依据，而且分得清**哪几条有数据支持，哪几条只是纪律**。
 >
-> 本周 AI 角色：**投委会反方质询官与回测审计员（IC Devil's Advocate & Backtest Auditor）**。你不写代码，对仓库 AI 发 `开始 D15 第 1 段` 就能开始。它负责挑刺，数字由后台引擎（`tools/risk.py`、`tools/backtest.py`、`scenarios/d15–d20`）算出。外部 AI 用户请用[便携提示词](roleplay-prompts.md)。
+> 本周 AI 角色：**投委会反方质询官与回测审计员（IC Devil's Advocate & Backtest Auditor）**。你不写代码，对 AI 助手发 `开始 D15 第 1 段` 就能开始。它负责挑刺，数字由后台引擎（`tools/risk.py`、`tools/backtest.py`、`scenarios/d15–d20`）算出。外部 AI 用户请用[便携提示词](roleplay-prompts.md)。
 
 配套入口：[第 3 周闪卡](flashcards.md) · [第 3 周复习](week3-review.md) · [便携提示词](roleplay-prompts.md) · 进阶讲义：[D15](day15-extras/README.md) · [D16](day16-extras/README.md) · [D17](day17-extras/README.md) · [D18](day18-extras/README.md) · [D19](day19-extras/README.md) · [D20](day20-extras/README.md) · [D21](day21-extras/README.md)
 
@@ -45,7 +45,7 @@
 
 ## 学习路径：必修 20 次，约 15 小时
 
-每次对仓库 AI 发 `开始 DXX 第 N 段`。节奏和前两周一样：工作日一天一次，周末一天最多两次。讲义标注合计 920 分钟，**这是推断，按你前两周的实际用时调整**。
+每次对 AI 助手发 `开始 DXX 第 N 段`。节奏和前两周一样：工作日一天一次，周末一天最多两次。讲义标注合计 920 分钟，**这是推断，按你前两周的实际用时调整**。
 
 | 次 | 口令 | 模块 | 分钟 | 这几次只回答一个问题 |
 |---:|---|---|---:|---|

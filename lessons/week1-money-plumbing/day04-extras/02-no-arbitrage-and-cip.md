@@ -140,7 +140,7 @@ UIP 失灵，正是**套息交易**（Carry Trade）存在的原因：借低息�
 
 ## 4. AI 追问口令与资源
 
-对仓库 AI 说：「**用 d04_forward_not_forecast 的 arbitrage_profit，给我出一个报价偏低的套利题，让我写出三步再核对利润。**」
+对 AI 助手说：「**用 d04_forward_not_forecast 的 arbitrage_profit，给我出一个报价偏低的套利题，让我写出三步再核对利润。**」
 
 | 渠道 | 资源 | 怎么用 |
 |---|---|---|
