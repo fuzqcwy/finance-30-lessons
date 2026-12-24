@@ -202,6 +202,32 @@ def _performance(ret: pd.Series, cash_ret: pd.Series, ppy: int) -> dict[str, flo
     }
 
 
+def plan_indicators(bars: pd.DataFrame, fast_ma: int = 20, slow_ma: int = 60, trend_ma: int | None = 200, atr_period: int = 14) -> pd.DataFrame:
+    """《交易计划》第 3 节用到的三个量，每一行只用到当天收盘为止的数据：真实 ATR、快线高于慢线、收盘在长期均线之上。"""
+    close = bars["Close"]
+    return pd.DataFrame({
+        "atr": risk_tool.atr(bars["High"], bars["Low"], close, period=atr_period),
+        "up": close.rolling(fast_ma).mean() > close.rolling(slow_ma).mean(),
+        "above": close > close.rolling(trend_ma).mean() if trend_ma else True,
+    }, index=close.index)
+
+
+def hold_day(
+    open_px: float, low: float, prev_close: float, prev_atr: float, prev_up: bool, trail: float, high_close: float, atr_mult: float = 2.0,
+) -> tuple[float, float, float | None, str | None]:
+    """已有多单怎样走过一天（回测和第 4 周盲测共用）。返回（止损价, 最高收盘价, 成交价或 None, 离场原因或 None）。
+
+    先用昨天收盘把止损上移；昨天收盘快线已跌破慢线，今天开盘离场；否则盘中碰到止损按止损价成交，跳空穿过按开盘价成交。
+    """
+    high_close = max(high_close, prev_close)
+    trail = max(trail, prev_close - atr_mult * prev_atr)
+    if not prev_up:
+        return trail, high_close, open_px, "trend_exit"
+    if low <= trail:
+        return trail, high_close, min(open_px, trail), "atr_stop"
+    return trail, high_close, None, None
+
+
 def run_trend_backtest(
     df: pd.DataFrame | pd.Series,
     fast_ma: int = 20,
@@ -233,12 +259,11 @@ def run_trend_backtest(
     if has_ohlc:
         bars = df[["Open", "High", "Low", "Close"]].dropna().astype(float)
         close = bars["Close"]
-        atr_s = risk_tool.atr(bars["High"], bars["Low"], close, period=atr_period)
-        opens, lows = bars["Open"].to_numpy(), bars["Low"].to_numpy()
+        ind = plan_indicators(bars, fast_ma, slow_ma, trend_ma, atr_period)
     else:
         close = _to_close_series(df)
-        atr_s = risk_tool.atr_from_close(close, period=atr_period)
-        opens = lows = close.to_numpy()
+        bars = pd.DataFrame({c: close for c in ("Open", "High", "Low", "Close")})
+        ind = plan_indicators(bars, fast_ma, slow_ma, trend_ma, atr_period).assign(atr=risk_tool.atr_from_close(close, period=atr_period))
 
     def daily(x: pd.Series | float) -> np.ndarray:
         if isinstance(x, pd.Series):
@@ -249,9 +274,8 @@ def run_trend_backtest(
     warmup = max(slow_ma, trend_ma or 0, atr_period + 1)
     if len(close) <= warmup + 1:
         raise ValueError(f"只有 {len(close)} 天数据，至少要 {warmup + 2} 天才能算出全部指标")
-    px, atr_v = close.to_numpy(), atr_s.to_numpy()
-    up = (close.rolling(fast_ma).mean() > close.rolling(slow_ma).mean()).to_numpy()
-    above = (close > close.rolling(trend_ma).mean()).to_numpy() if trend_ma else np.full(len(px), True)
+    px, opens, lows = close.to_numpy(), bars["Open"].to_numpy(), bars["Low"].to_numpy()
+    atr_v, up, above = ind["atr"].to_numpy(), ind["up"].to_numpy(), ind["above"].to_numpy()
     budget, interest = daily(macro_budget), daily(cash_yield) / ppy
     cost = (fee_bps + slippage_bps) / 10_000.0
 
@@ -285,10 +309,11 @@ def run_trend_backtest(
             if not up[j] or (wait_for_high is not None and px[j] > wait_for_high):
                 wait_for_high = None
             if units > 0:
-                high_close = max(high_close, px[j])
-                trail = max(trail, px[j] - atr_mult * atr_v[j])
-                if not up[j]:
-                    close_position(i, opens[i], "trend_exit")
+                trail, high_close, exit_px, reason = hold_day(opens[i], lows[i], px[j], atr_v[j], up[j], trail, high_close, atr_mult)
+                if exit_px is not None:
+                    close_position(i, exit_px, reason)
+                    if reason == "atr_stop":
+                        wait_for_high = high_close
             elif up[j] and above[j] and wait_for_high is None and atr_v[j] > 0 and budget[j] > 0:
                 entry_px = opens[i] * (1.0 + cost)
                 stop = max(entry_px * 0.5, entry_px - atr_mult * atr_v[j])
@@ -298,11 +323,10 @@ def run_trend_backtest(
                 trail, high_close = stop, opens[i]
                 entries.append(close.index[i])
                 pos = {"entry_date": close.index[i].strftime("%Y-%m-%d"), "entry_price": entry_px, "initial_stop": stop}
-            just_entered = bool(entries) and entries[-1] == close.index[i]
-            # 只有收盘价时，进场当天的成交价就是收盘价，当天不再判断止损
-            if units > 0 and lows[i] <= trail and (has_ohlc or not just_entered):
-                close_position(i, min(opens[i], trail) if has_ohlc else px[i], "atr_stop")
-                wait_for_high = high_close
+                # 只有收盘价时，进场当天的成交价就是收盘价，当天不再判断止损
+                if has_ohlc and lows[i] <= trail:
+                    close_position(i, min(opens[i], trail), "atr_stop")
+                    wait_for_high = high_close
         equity[i] = cash + units * px[i]
         exposure[i] = units * px[i] / equity[i]
 

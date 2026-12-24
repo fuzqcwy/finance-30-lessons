@@ -192,3 +192,17 @@ def test_price_csv_with_ohlc_columns_is_used_as_ohlc(tmp_path, capsys):
     _ohlc(c, c * 1.01, c * .99, c).to_csv(p, index_label="date")
     assert backtest.main(["run", "--csv", str(p), "--trend-ma", "0"]) == 0
     assert "真实 ATR" in capsys.readouterr().out
+
+
+def test_hold_day_is_the_single_rule_for_managing_an_open_position():
+    """回测和第 4 周盲测共用：跟踪止损只上移，跳空按开盘价成交，趋势离场优先于止损。"""
+    day = backtest.hold_day
+    # 昨收 110、ATR 2：止损从 95 上移到 106；今天最低 107，没碰到
+    assert day(109, 107, 110, 2.0, True, trail=95, high_close=108) == (106, 110, None, None)
+    # 昨收回落：止损不下移，最高收盘价不变
+    assert day(109, 107, 107, 2.0, True, trail=106, high_close=110)[:2] == (106, 110)
+    # 盘中碰到：按止损价成交；开盘就在止损之下：按开盘价成交
+    assert day(108, 105, 110, 2.0, True, trail=95, high_close=108)[2:] == (106, "atr_stop")
+    assert day(101, 99, 110, 2.0, True, trail=95, high_close=108)[2:] == (101, "atr_stop")
+    # 昨天收盘快线已跌破慢线：今天开盘离场
+    assert day(109, 90, 110, 2.0, False, trail=95, high_close=108)[2:] == (109, "trend_exit")
