@@ -104,3 +104,17 @@ def test_optional_block_time_is_not_charged_to_the_required_session():
     text = ("# 第 1 段 · 甲（约 10 分钟）\n## M1 · 甲（10 分钟）\n🤔 ✅ 闭卷检查\n"
             "# 选修 · 乙（约 15 分钟）\n## M2 · 乙（15 分钟）\n🤔 ✅ 闭卷检查\n")
     assert lint.check_main(text) == ([], [])
+
+
+def test_double_dollar_formula_and_blind_window_dates_are_flagged(tmp_path):
+    """$$ 公式手机版不渲染；第 2 周讲义写出 D26 盲测窗口里的日期要提醒，其他周不管。"""
+    for week in ("week2-x", "week3-x"):
+        (tmp_path / "lessons" / week).mkdir(parents=True)
+    text = "$$\nr = R_f\n$$\n到 2024-01-11 跌了\n"
+    (tmp_path / "lessons/week2-x/day98.md").write_text(text, encoding="utf-8")
+    (tmp_path / "lessons/week3-x/day97.md").write_text(text + "股价 $500，成本 $480\n", encoding="utf-8")
+    w2, w3 = lint.lint("D98", tmp_path)[1], lint.lint("D97", tmp_path)[1]
+    assert any("LaTeX" in w for w in w2) and any("盲测" in w and "2024-01" in w for w in w2)
+    assert any("LaTeX" in w for w in w3) and not any("盲测" in w for w in w3)
+    (tmp_path / "lessons/week3-x/day97.md").write_text("股价 $500，成本 $480\n", encoding="utf-8")
+    assert lint.lint("D97", tmp_path)[1] == []

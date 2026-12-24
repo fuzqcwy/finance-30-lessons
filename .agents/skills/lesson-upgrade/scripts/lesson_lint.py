@@ -31,6 +31,8 @@ LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
 TABLE_RE = re.compile(r"^\|(?: *:?-+:? *\|)+ *$", re.M)
 DETAILS_RE = re.compile(r"<details>.*?</details>", re.S)
 DECIMAL_RE = re.compile(r"(?<![\d.])\d+\.\d+(?![\d.])")
+# D26 盲测窗口（2023-11 → 2024-03）：第 2 周讲义不能写出其中的走势
+BLIND_RE = re.compile(r"2023-1[12](?!\d)|2024-0[1-3](?!\d)|2023 年 1[12] 月|2024 年 ?(?:[1-3] 月|初|一季度)")
 FENCE_RE = re.compile(r"^```.*?^```", re.M | re.S)
 
 
@@ -111,8 +113,11 @@ def check_file(path: Path, root: Path, tracked: set[str] | None) -> tuple[list[s
             errors.append(f"引用的脚本不存在：{rel}")
         elif tracked is not None and rel not in tracked:
             warns.append(f"{rel} 还没有被 git 跟踪，提交时别漏掉")
-    if re.search(r"\$\\", text):
+    if re.search(r"\$\\|^\$\$|(?<![\w$])\$[A-Za-z](?:_\w)?\$", text, re.M):
         warns.append("含 LaTeX 公式：Google Docs 手机版不渲染，改用普通文字")
+    if path.parent.name.startswith("week2") or path.parent.parent.name.startswith("week2"):
+        if hits := sorted(set(BLIND_RE.findall(text))):
+            warns.append(f"提到了 D26 盲测窗口（2023-11 至 2024-03）里的日期，检查是否剧透：{'、'.join(hits)}")
     return errors, warns
 
 
