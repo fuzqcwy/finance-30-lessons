@@ -10,7 +10,7 @@
 
 | 你想 | 做什么 | 要装什么 |
 |---|---|---|
-| **先试 3 分钟** | 打开[在线版](https://OWNER.github.io/REPO/)，在首页猜一题，再拖动滑块验证 | 不用 |
+| **先试 3 分钟** | 打开[在线版](https://fuzqcwy.github.io/finance-30-lessons/)，在首页猜一题，再拖动滑块验证 | 不用 |
 | **约 8 小时学到能用** | 走[核心路线](lessons/core-path.md)：11 次，学完有一份自己的一页计划 | 不用 |
 | **系统学完 30 课** | 看[课表](roadmap/30-day-plan.md)：必修 78 次，约 60 小时（讲义估时） | 第 4 周盲测需要装环境 |
 | **让 AI 一对一带你** | 按下面三步装好，对它说「开始 核心 第 1 次」 | git、uv、AI 助手 |
@@ -22,7 +22,7 @@
 1. 装 [uv](https://docs.astral.sh/uv/getting-started/installation/)，然后下载课程：
 
    ```bash
-   git clone https://github.com/OWNER/REPO.git && cd REPO && uv sync
+   git clone https://github.com/fuzqcwy/finance-30-lessons.git && cd finance-30-lessons && uv sync
    ```
 
 2. 用 AI 助手打开这个文件夹。

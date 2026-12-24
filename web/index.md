@@ -38,4 +38,4 @@ hide:
 - 进度只存在你这台设备的浏览器里，不上传，换设备就没有了。
 - 数字和案例截至 2026-12，讲义里写了来源。
 - 这是学习材料，**不构成投资建议**。交易可能亏掉全部本金，用杠杆可能亏得更多。
-- 想让 AI 一对一带你学，看 [GitHub 上的说明](https://github.com/OWNER/REPO#让-ai-带你学)。
+- 想让 AI 一对一带你学，看 [GitHub 上的说明](https://github.com/fuzqcwy/finance-30-lessons#让-ai-带你学)。

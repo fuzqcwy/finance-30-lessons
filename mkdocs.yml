@@ -2,8 +2,8 @@
 # 只用内置的搜索插件：Material 已进入维护期，预处理都放在 web/build.py，方便以后换工具。
 site_name: 金融新手 30 课
 site_description: 先猜，再验证。用美股、黄金、BTC 讲清钱怎么流动、价格假设了什么、错了会亏多少。
-site_url: https://OWNER.github.io/REPO/
-repo_url: https://github.com/OWNER/REPO
+site_url: https://fuzqcwy.github.io/finance-30-lessons/
+repo_url: https://github.com/fuzqcwy/finance-30-lessons
 docs_dir: build/docs
 site_dir: build/site
 
