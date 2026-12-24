@@ -33,6 +33,10 @@ DETAILS_RE = re.compile(r"<details>.*?</details>", re.S)
 DECIMAL_RE = re.compile(r"(?<![\d.])\d+\.\d+(?![\d.])")
 # D26 盲测窗口（2023-11 → 2024-03）：第 2 周讲义不能写出其中的走势
 BLIND_RE = re.compile(r"2023-1[12](?!\d)|2024-0[1-3](?!\d)|2023 年 1[12] 月|2024 年 ?(?:[1-3] 月|初|一季度)")
+# 第 3 周紧挨着盲测：D23–D26 四个窗口里的月份都要提醒（2020-02~04、2022-01~10、2023-11~2024-03、2024-07~08）
+BLIND_W3_RE = re.compile(
+    BLIND_RE.pattern + r"|2020-0[2-4](?!\d)|2020 年 ?[2-4] 月|2022-(?:0[1-9]|10)(?!\d)|2022 年 ?(?:[1-9]|10) 月"
+    r"|2024-0[78](?!\d)|2024 年 ?[78] 月")
 FENCE_RE = re.compile(r"^```.*?^```", re.M | re.S)
 
 
@@ -115,9 +119,11 @@ def check_file(path: Path, root: Path, tracked: set[str] | None) -> tuple[list[s
             warns.append(f"{rel} 还没有被 git 跟踪，提交时别漏掉")
     if re.search(r"\$\\|^\$\$|(?<![\w$])\$[A-Za-z](?:_\w)?\$", text, re.M):
         warns.append("含 LaTeX 公式：Google Docs 手机版不渲染，改用普通文字")
-    if path.parent.name.startswith("week2") or path.parent.parent.name.startswith("week2"):
-        if hits := sorted(set(BLIND_RE.findall(text))):
-            warns.append(f"提到了 D26 盲测窗口（2023-11 至 2024-03）里的日期，检查是否剧透：{'、'.join(hits)}")
+    week = next((p.name[:5] for p in (path.parent, path.parent.parent) if p.name.startswith("week")), "")
+    rule, where = {"week2": (BLIND_RE, "D26 盲测窗口（2023-11 至 2024-03）"),
+                   "week3": (BLIND_W3_RE, "第 4 周盲测窗口")}.get(week, (None, ""))
+    if rule and (hits := sorted(set(rule.findall(text)))):
+        warns.append(f"提到了{where}里的日期，检查是否剧透：{'、'.join(hits)}")
     return errors, warns
 
 
