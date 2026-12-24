@@ -113,7 +113,7 @@ description: "Use when auditing, restructuring or enriching one day's study mate
 
 用一组资产说明某个关系时，**至少保留一个不符合的**（D02：2022 年实际利率大涨，黄金几乎没跌），否则学习者会把假设记成规律。
 
-选案例的顺序：学习者自己账户里能查到的 → 他交易过的资产出过的事 → 当前正在发生的政策 → 历史危机。第 4 周的案例不得出现盲测截断日之后的任何信息。
+选案例的顺序：学习者自己账户里能查到的 → 他交易过的资产出过的事 → 当前正在发生的政策 → 历史危机。第 4 周除复盘外，不得出现盲测窗口的日期、事件名和走势。
 
 ## 6. 图与 demo
 
@@ -134,7 +134,7 @@ description: "Use when auditing, restructuring or enriching one day's study mate
 | W1 记账 | T 账、总量追踪、谁是谁的负债 | `ledger.py`、`fx.py`、`pricing.py` | 每笔交易所有主体都平衡 |
 | W2 定价 | 苏格拉底式追问，不直接给结论 | `pricing.py`、`data.py` | 宏观关联标「待检验」 |
 | W3 审计 | 反方质询、未来函数与过拟合反例 | `risk.py`、`backtest.py` | demo 要能演示一个错误回测被识破 |
-| W4 盲测 | 盲测流程与风控清单，不写结果 | `replay.py --as-of` | 讲义、demo、图、案例都不出现截断日之后的信息 |
+| W4 盲测 | 盲测流程、检查与统计，不写结果 | `replay.py`、`risk.py` | 盲测是匿名的：窗口日期、事件名、走势只能写在 `01-debrief.md` 和 `scenarios/w4_debrief.py`，由 lint 和 `tests/test_week4_blind.py` 检查 |
 
 ## 8. 交付前验证
 

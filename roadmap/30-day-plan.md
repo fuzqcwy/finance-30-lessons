@@ -1,6 +1,6 @@
 # 30 课路线图（轻代码、对话优先 + 后台确定性引擎）
 
-> 30 课不等于 30 个日历天。**第 1 周**必修 20 次、每次 25–55 分钟，按每周 9 次约 2.2 周，用 `开始 DXX 第 N 段` 一段一段学，顺序见 [第 1 周大纲](../lessons/week1-money-plumbing/00-outline.md#path)。**第 2 周**同样必修 20 次、每次 35–55 分钟，顺序见 [第 2 周大纲](../lessons/week2-asset-pricing/00-outline.md#path)。**第 3 周**也是必修 20 次、每次 40–55 分钟，顺序见 [第 3 周大纲](../lessons/week3-trading-toolkit/00-outline.md#path)。**第 4 周**目前每课 1 次、45–60 分钟：短讲义 → `开始 DXX 对练` → 3 题验收（时长待实测）。零手写代码。
+> 30 课不等于 30 个日历天。**第 1 周**必修 20 次、每次 25–55 分钟，按每周 9 次约 2.2 周，用 `开始 DXX 第 N 段` 一段一段学，顺序见 [第 1 周大纲](../lessons/week1-money-plumbing/00-outline.md#path)。**第 2 周**同样必修 20 次、每次 35–55 分钟，顺序见 [第 2 周大纲](../lessons/week2-asset-pricing/00-outline.md#path)。**第 3 周**也是必修 20 次、每次 40–55 分钟，顺序见 [第 3 周大纲](../lessons/week3-trading-toolkit/00-outline.md#path)。**第 4 周**必修 18 次、每次 40–50 分钟，顺序见 [第 4 周大纲](../lessons/week4-live-practice/00-outline.md#path)。零手写代码。
 > 路线逻辑：**先懂货币管道与利率锚 → 再懂三大资产定价与预期差 → 再建华尔街双层交易与风控系统 → 最后通过 4 场历史盲测与当下例程检验纪律**。
 
 ```text
@@ -10,7 +10,7 @@
         ↓
 第 3 周（D15–D21） 把想法写成计划        工具 + 成本 + 进场规则 + 仓位 + 审回测 → 《交易计划 v1》
         ↓
-第 4 周（D22–D30） 历史盲测与实盘例程    4 场极端行情盲测 + 当下市场推演 + 校准统计 → 《交易计划 v2》
+第 4 周（D22–D30） 历史盲测与当下例程    4 场匿名盲测 + 每周例程 + 一次决定 + 统计 → 《交易计划 v2》
 ```
 
 | 天 | 主题 | AI 后台引擎 / 脚本 | 每日产出与验收 |
@@ -42,16 +42,16 @@
 | [D20](../lessons/week3-trading-toolkit/day20.md) | 给自己的计划做体检：三把尺子、换时间段、宏观档位有没有用 | `tools.backtest run` + `scenarios.d20_checkup` | 诚实结论卡 |
 | [D21](../lessons/week3-trading-toolkit/day21.md) | 定稿《交易计划 v1》：陌生人测试、依据栏、停手规则、三个压力局面 | `tools.risk breaker` + `scenarios.d21_stress` | [交易计划 v1](../journal/trading-plan.md)，冻结到 D30 |
 | [周末复习](../lessons/week3-trading-toolkit/week3-review.md) | 第 3 周边学边练：诊断 → 一笔交易从头走到尾 → 给说法贴标签（必修 2 次）；+7 天做 10 题总自测 | `scenarios.w3_review_trade` | 诊断 10/12 + 错题重测表 |
-| **第 4 周** | **历史极端行情盲测与交易员例程** · [大纲](../lessons/week4-live-practice/00-outline.md) | AI 角色：历史盲测主持人与风控官 | |
-| [D22](../lessons/week4-live-practice/day22.md) | 战前准备：下单前 5 项风控清单、重大事件规避日历与历史盲测协议 | `tools.replay --list-scenarios` + `tools.risk breaker` | 熟悉盲测硬规则与 5 项下单前检查 |
-| [D23](../lessons/week4-live-practice/day23.md) | 历史盲测一（2020-02~04 美元流动性危机）：压力期相关性缩仓与熔断检验 | `tools.replay --as-of` + `--settle` | 完成 5 节点盲测与危机风控复盘 |
-| [D24](../lessons/week4-live-practice/day24.md) | 历史盲测二（2022-01~10 激进加息股债双杀）：逆风降仓与过滤抄底检验 | `tools.replay --as-of` + `--settle` | 完成 5 节点盲测，检验是否忍住逆势抄底 |
-| [D25](../lessons/week4-live-practice/day25.md) | 历史盲测三（2024-07~08 日元套息平仓冲击）：汇率预警与跳空风控检验 | `tools.replay --as-of` + `--settle` | 完成 5 节点盲测，检验事件日规避与跳空处理 |
-| [D26](../lessons/week4-live-practice/day26.md) | 历史盲测四（2023-10~2024-03 流动性顺风趋势期）：持仓耐心与跟踪止损 | `tools.replay --as-of` + `--settle` | 完成 5 节点盲测，检验顺风趋势持仓纪律 |
-| [D27](../lessons/week4-live-practice/day27.md) | 当下市场每周宏观例程：拉取最新数据更新宏观状态表 v2 与周度预测 | `tools.data` + `tools.pricing regime` | 最新宏观状态评分表 v2 + 本周预测 |
-| [D28](../lessons/week4-live-practice/day28.md) | 当下市场交易计划推演：接受 AI 投委会反方质询并记录开仓/空仓决策 | `tools.risk size` + `journal/trades.csv` | 一份经受反方质询的真实行情决策记录 |
-| [D29](../lessons/week4-live-practice/day29.md) | 绩效与纪律统计：交易次数、胜率、平均 R、期望值、违规次数与 Brier 校准 | `tools.risk stats` + `tools.risk brier` | 盲测与实操绩效统计表 + 预测校准报告 |
-| [D30](../lessons/week4-live-practice/day30.md) | 30 天总复盘与《交易计划 v2》：认知对比、规则修订依据与 60 天进阶路线 | `journal/trading-plan.md` | 《30 天总复盘》+《交易计划 v2》+ 60 天计划 |
+| **第 4 周** | **把计划拿到没见过的行情里** · [大纲](../lessons/week4-live-practice/00-outline.md) · [便携提示词](../lessons/week4-live-practice/roleplay-prompts.md) | AI 角色：历史盲测主持人与风控官 | |
+| [D22](../lessons/week4-live-practice/day22.md) | 开赛之前：五项检查、决定和结果分开看、匿名盲测的规则 | `scenarios.d22_desk` + `tools.risk size`、`breaker` | 一张填好的开赛卡 |
+| [D23](../lessons/week4-live-practice/day23.md) | 盲测一：把流程走顺，读懂成绩单 | `tools.replay` | 第一张成绩单 |
+| [D24](../lessons/week4-live-practice/day24.md) | 盲测二：概率怎么写，出发点和独立证据 | `tools.replay` | 一组说得出理由的概率 |
+| [D25](../lessons/week4-live-practice/day25.md) | 盲测三：先写冲动，再看规则 | `tools.replay`、`replay whatif` | 一份冲动记录 |
+| [D26](../lessons/week4-live-practice/day26.md) | 盲测四：自己主持，AI 只记账 | `tools.replay` | 六行主持稿 + 四场合计 |
+| [D27](../lessons/week4-live-practice/day27.md) | 每周例程：照阈值定档、给预测打分、写四条新预测、查大事日历 | `scenarios.d14_scorecard --live`、`d27_weekly` + `tools.risk brier` | 第 3 轮预测 + 固定下来的例程 |
+| [D28](../lessons/week4-live-practice/day28.md) | 今天做不做：等待是常态、三个标的各一句、反方质询 | `tools.replay today`、`tools.risk size` + `scenarios.d28_waiting` | 一份六行的决定记录（纸面） |
+| [D29](../lessons/week4-live-practice/day29.md) | 统计：小样本能说什么、数违规、概率校准、三类错误 | `tools.replay summary`、`tools.risk stats` + `scenarios.d29_small_sample` | 不超过三条的候选清单 |
+| [D30](../lessons/week4-live-practice/day30.md) | 改成 v2：五条变化、审修改的四个问题、以后 60 天 | `scenarios.d30_rule_change` | 《交易计划 v2》+ [30 天总复盘](../journal/30-day-review.md) |
 
 ## 不做什么（最小通路原则）
 - 30 课内不引入：期权希腊字母数学推导、高频微观做市、机器学习选股、复杂链上数据挖掘、第三方重型回测框架。
