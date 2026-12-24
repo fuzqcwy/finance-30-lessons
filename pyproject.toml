@@ -22,3 +22,7 @@ testpaths = ["tests"]
 dev = [
     "pytest>=9.2.0",
 ]
+web = [
+    "jieba>=0.42.1",
+    "mkdocs-material>=9.8.3,<10",
+]

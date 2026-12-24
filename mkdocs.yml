@@ -1,0 +1,138 @@
+# 网站配置。先运行 `uv run --group web python -m web.build` 生成 build/docs，再运行 mkdocs。
+# 只用内置的搜索插件：Material 已进入维护期，预处理都放在 web/build.py，方便以后换工具。
+site_name: 金融新手 30 课
+site_description: 先猜，再验证。用美股、黄金、BTC 讲清钱怎么流动、价格假设了什么、错了会亏多少。
+site_url: https://OWNER.github.io/REPO/
+repo_url: https://github.com/OWNER/REPO
+docs_dir: build/docs
+site_dir: build/site
+
+theme:
+  name: material
+  language: zh
+  font: false
+  icon:
+    logo: material/scale-balance
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: 换成深色
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: 换成浅色
+
+plugins:
+  - search:
+      lang: zh
+
+markdown_extensions:
+  - tables
+  - attr_list
+  - md_in_html
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+
+extra_css:
+  - assets/site.css
+extra_javascript:
+  - assets/quiz.js
+  - assets/labs.js
+
+validation:
+  omitted_files: info
+  anchors: warn
+  absolute_links: warn
+  unrecognized_links: warn
+
+nav:
+  - 首页: index.md
+  - 核心路线: lessons/core-path.md
+  - 第 1 周 · 钱的管道:
+      - 大纲: lessons/week1-money-plumbing/00-outline.md
+      - D01 钱是谁的负债: lessons/week1-money-plumbing/day01.md
+      - D02 利率与债券: lessons/week1-money-plumbing/day02.md
+      - D03 美联储管道: lessons/week1-money-plumbing/day03.md
+      - D04 汇率与远期: lessons/week1-money-plumbing/day04.md
+      - D05 离岸美元: lessons/week1-money-plumbing/day05.md
+      - D06 杠杆与套息: lessons/week1-money-plumbing/day06.md
+      - D07 读数据，写预测: lessons/week1-money-plumbing/day07.md
+      - 周末复习: lessons/week1-money-plumbing/week1-review.md
+      - 闪卡: lessons/week1-money-plumbing/flashcards.md
+      - 便携提示词: lessons/week1-money-plumbing/roleplay-prompts.md
+  - 第 2 周 · 资产定价:
+      - 大纲: lessons/week2-asset-pricing/00-outline.md
+      - D08 股票值多少: lessons/week2-asset-pricing/day08.md
+      - D09 谁在涨: lessons/week2-asset-pricing/day09.md
+      - D10 黄金: lessons/week2-asset-pricing/day10.md
+      - D11 BTC: lessons/week2-asset-pricing/day11.md
+      - D12 预期差: lessons/week2-asset-pricing/day12.md
+      - D13 分散与相关: lessons/week2-asset-pricing/day13.md
+      - D14 检验与评分: lessons/week2-asset-pricing/day14.md
+      - 周末复习: lessons/week2-asset-pricing/week2-review.md
+      - 假设总账: lessons/week2-asset-pricing/hypotheses.md
+      - 闪卡: lessons/week2-asset-pricing/flashcards.md
+      - 便携提示词: lessons/week2-asset-pricing/roleplay-prompts.md
+  - 第 3 周 · 写成计划:
+      - 大纲: lessons/week3-trading-toolkit/00-outline.md
+      - D15 用什么买: lessons/week3-trading-toolkit/day15.md
+      - D16 怎么下单: lessons/week3-trading-toolkit/day16.md
+      - D17 规则与检验: lessons/week3-trading-toolkit/day17.md
+      - D18 买多少: lessons/week3-trading-toolkit/day18.md
+      - D19 审回测: lessons/week3-trading-toolkit/day19.md
+      - D20 给规则体检: lessons/week3-trading-toolkit/day20.md
+      - D21 定稿计划: lessons/week3-trading-toolkit/day21.md
+      - 周末复习: lessons/week3-trading-toolkit/week3-review.md
+      - 闪卡: lessons/week3-trading-toolkit/flashcards.md
+      - 便携提示词: lessons/week3-trading-toolkit/roleplay-prompts.md
+  - 第 4 周 · 盲测和例程:
+      - 大纲: lessons/week4-live-practice/00-outline.md
+      - D22 挡单子: lessons/week4-live-practice/day22.md
+      - D23 盲测一: lessons/week4-live-practice/day23.md
+      - D24 盲测二: lessons/week4-live-practice/day24.md
+      - D25 盲测三: lessons/week4-live-practice/day25.md
+      - D26 盲测四: lessons/week4-live-practice/day26.md
+      - D27 每周例程: lessons/week4-live-practice/day27.md
+      - D28 今天做不做: lessons/week4-live-practice/day28.md
+      - D29 数一数: lessons/week4-live-practice/day29.md
+      - D30 定稿 v2: lessons/week4-live-practice/day30.md
+      - 闪卡: lessons/week4-live-practice/flashcards.md
+      - 便携提示词: lessons/week4-live-practice/roleplay-prompts.md
+  - 复习清单: review.md
+  - 工具箱:
+      - 一页计划: journal/one-page-plan.md
+      - 交易计划: journal/trading-plan.md
+      - 预测记录: journal/predictions.md
+      - 术语表: glossary.md
+      - 学习资源: roadmap/resources.md
+  - 关于:
+      - 为谁写: roadmap/audience.md
+      - 怎么学: roadmap/how-to-learn.md
+      - 30 课课表: roadmap/30-day-plan.md
+      - 参与和维护: CONTRIBUTING.md
+      - 许可: LICENSE-CONTENT.md
