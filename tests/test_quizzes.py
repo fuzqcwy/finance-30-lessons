@@ -56,10 +56,10 @@ def test_every_lesson_has_a_quiz_and_core_sessions_have_six():
         assert len(load(f)["questions"]) >= 4, f.name
 
 
-def test_every_required_session_in_week_one_has_practice():
+def test_every_required_session_in_weeks_one_and_two_has_practice():
     count = Counter((quiz["day"], q["session"]) for quiz, q in ALL)
     thin = {}
-    for quiz in map(load, FILES[:7]):
+    for quiz in map(load, FILES[:14]):
         lesson = (ROOT / quiz["lesson"]).read_text(encoding="utf-8")
         for n in map(int, re.findall(r"^# 第 (\d+) 段", lesson, re.M)):
             if count[quiz["day"], n] < 2:
