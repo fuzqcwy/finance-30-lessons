@@ -8,7 +8,7 @@
    "session": 1,
    "anchor": "m1",
    "type": "choice",
-   "q": "24 笔交易，平均 +0.3R，误差范围把 0 也包括在内。诚实的结论是：",
+   "q": "36 笔交易，平均 +0.25R，误差范围把 0 也包括在内。诚实的结论是：",
    "options": [
     {
      "text": "还看不出规则有没有用",
@@ -20,11 +20,11 @@
     },
     {
      "text": "规则有效，平均是正的",
-     "why": "没用的规则，做 24 笔也常常碰巧是正的。"
+     "why": "没用的规则，做 36 笔也常常碰巧是正的。"
     }
    ],
    "explain": "样本小的时候，大多数问题的答案都是「还不知道」。",
-   "check": "d29_small_sample.win_rate_range(11,24)[0]<0.5<d29_small_sample.win_rate_range(11,24)[1]"
+   "check": "d29_small_sample.win_rate_range(16,36)[0]<0.5<d29_small_sample.win_rate_range(16,36)[1]"
   },
   {
    "id": "d29-1-2",
