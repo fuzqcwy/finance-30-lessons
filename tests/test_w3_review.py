@@ -29,7 +29,7 @@ def test_answer_key_matches_lesson_text():
     a = dict(w3.answers())
     text = open("lessons/week3-trading-toolkit/week3-review.md", encoding="utf-8").read()
     for q, shown in (("诊断 1：指数 +5% 再 −4.76%，3 倍基金", "−1.4%"), ("诊断 5：胜率 35%，赢 3R，成本 0.05R", "+0.35R"),
-                     ("自测 1：指数 −10% 再 +11.1%，2 倍基金", "−2.2%"), ("自测 4：胜率 45%，赢 1.5R，成本 0.1R", "+0.025R")):
+                     ("自测 1：指数 −20% 再 +25%，2 倍基金", "−10%"), ("自测 4：胜率 45%，赢 1.5R，成本 0.1R", "+0.025R")):
         assert a[q].replace("-", "−") == shown and shown in text
 
 
