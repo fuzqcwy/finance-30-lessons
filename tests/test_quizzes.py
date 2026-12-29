@@ -4,6 +4,7 @@ import importlib
 import json
 import math
 import re
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -38,10 +39,11 @@ NS = namespace()
 
 
 def session_of(lesson: str, anchor: str) -> int | None:
-    """锚点落在第几段。"""
+    """锚点落在第几段。落在选修等其他块里时返回 None：必修段的练习不能考没学过的内容。"""
     head = lesson.split(f'<a id="{anchor}"></a>')[0]
-    found = re.findall(r"^# 第 (\d+) 段", head, re.M)
-    return int(found[-1]) if found else None
+    block = re.findall(r"^# [^\n]*约 \d+ 分钟[^\n]*", head, re.M)
+    number = re.match(r"# 第 (\d+) 段", block[-1]) if block else None
+    return int(number[1]) if number else None
 
 
 def test_every_lesson_has_a_quiz_and_core_sessions_have_six():
@@ -52,6 +54,17 @@ def test_every_lesson_has_a_quiz_and_core_sessions_have_six():
     assert {k: count.get(k) for k in CORE} == dict.fromkeys(CORE, 6)
     for f in FILES:
         assert len(load(f)["questions"]) >= 4, f.name
+
+
+def test_every_required_session_in_week_one_has_practice():
+    count = Counter((quiz["day"], q["session"]) for quiz, q in ALL)
+    thin = {}
+    for quiz in map(load, FILES[:7]):
+        lesson = (ROOT / quiz["lesson"]).read_text(encoding="utf-8")
+        for n in map(int, re.findall(r"^# 第 (\d+) 段", lesson, re.M)):
+            if count[quiz["day"], n] < 2:
+                thin[quiz["day"], n] = count[quiz["day"], n]
+    assert thin == {}
 
 
 def test_ids_are_unique():
